@@ -1,10 +1,17 @@
 <script setup>
 import { onLaunch } from '@dcloudio/uni-app'
 import { ensureOwnerKey } from '@/common/store.js'
+// #ifdef H5
+import { preloadH5Pages } from '@/common/preload-pages.js'
+// #endif
 
 onLaunch(() => {
 	// 首次启动时生成本地匿名身份标识（用于「我的柜子」与发布归属，无需登录）
 	ensureOwnerKey()
+	// #ifdef H5
+	// 启动后预热其余页面模块，避免开发环境首次切页按需编译失败落到异步错误页
+	preloadH5Pages()
+	// #endif
 })
 </script>
 
