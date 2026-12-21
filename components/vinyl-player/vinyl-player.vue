@@ -56,7 +56,7 @@
 			<view v-else-if="!lyricLines.length" class="vp__lyric-empty">纯音乐 / 暂无歌词，请静静聆听</view>
 			<view v-else class="vp__lyric-window">
 				<view class="vp__lyric-track" :style="{ transform: 'translateY(' + lyricOffset + 'rpx)' }">
-					<view v-for="(l, i) in lyricLines" :key="i" class="vp__lyric-line" :class="{ 'vp__lyric-line--active': i === activeLine }">
+					<view v-for="(l, i) in lyricLines" :key="i" class="vp__lyric-line" :class="{ 'vp__lyric-line--active': i === activeLine }" @tap="onLyricTap(i)">
 						{{ l.text }}
 					</view>
 				</view>
@@ -80,7 +80,55 @@
 			<view class="vp__ctrl vp__ctrl--side" hover-class="vp__hover" @tap="next"><text>⏭</text></view>
 		</view>
 		<view class="vp__queue">
-			<text>第 {{ playerState.index + 1 }} / {{ playerState.playlist.length }} 首 · 切换页面音乐不中断</text>
+			<view class="vp__qbtn" hover-class="vp__hover" @tap="onOpenQueue">
+				<text class="vp__qbtn-icon">☰</text>
+				<text>队列 {{ playerState.playlist.length }}</text>
+			</view>
+			<text class="vp__qmeta">第 {{ playerState.index + 1 }} / {{ playerState.playlist.length }} 首</text>
+			<view class="vp__qbtn" hover-class="vp__hover" @tap="onCycleMode">
+				<text>{{ modeInfo.icon }} {{ modeInfo.label }}</text>
+			</view>
+		</view>
+
+		<!-- 播放队列抽屉 -->
+		<view v-if="playerState.queueOpen" class="vp__qmask" @tap="closeQueue">
+			<view class="vp__qsheet" @tap.stop>
+				<view class="vp__qsheet-head">
+					<view class="vp__qsheet-titles">
+						<text class="mono vp__qsheet-k">PLAY QUEUE · 播放队列</text>
+						<text class="serif vp__qsheet-title">接下来听什么</text>
+						<text class="vp__qsheet-sub">第 {{ playerState.index + 1 }} / {{ playerState.playlist.length }} 首 · 切页不断音</text>
+					</view>
+					<view class="vp__pill" hover-class="vp__hover" @tap="closeQueue"><text class="vp__pill-icon">×</text></view>
+				</view>
+				<view class="vp__qtools">
+					<view class="vp__qtool" hover-class="vp__hover" @tap="onCycleMode"><text>{{ modeInfo.icon }} {{ modeInfo.label }}</text></view>
+					<view class="vp__qtool" hover-class="vp__hover" @tap="onShuffleQueue"><text>⤨ 打乱顺序</text></view>
+					<view class="vp__qtool vp__qtool--danger" hover-class="vp__hover" @tap="onClearQueue"><text>清空队列</text></view>
+				</view>
+				<scroll-view scroll-y class="vp__qlist" :scroll-into-view="queueAnchor" :show-scrollbar="false">
+					<view
+						v-for="(t, i) in playerState.playlist"
+						:key="(t._id || t.neteaseId || t.title) + '-' + i"
+						:id="'vpq-' + i"
+						class="vp__qitem"
+						:class="{ 'vp__qitem--on': i === playerState.index }"
+						@tap="onPickQueue(i)"
+					>
+						<image v-if="t.cover" class="vp__qitem-cover" :src="t.cover" mode="aspectFill" lazy-load />
+						<view v-else class="vp__qitem-cover vp__qitem-cover--ph"><text class="mono">GO</text></view>
+						<view class="vp__qitem-main">
+							<text class="vp__qitem-title ellipsis">{{ t.title }}</text>
+							<text class="vp__qitem-artist ellipsis">{{ t.artist }}<text v-if="t.category"> · {{ t.category }}</text></text>
+						</view>
+						<view class="vp__qitem-side">
+							<text v-if="i === playerState.index" class="mono vp__qitem-now">{{ playerState.playing ? 'PLAYING' : 'PAUSED' }}</text>
+							<view class="vp__qitem-x" hover-class="vp__hover" @tap.stop="onRemoveQueue(i)"><text>×</text></view>
+						</view>
+					</view>
+					<view class="vp__qpad"></view>
+				</scroll-view>
+			</view>
 		</view>
 	</view>
 </template>
@@ -90,8 +138,11 @@
  * VinylPlayer 全屏黑胶播放器（暖纸极简风）
  * 直接读写 common/player.js 全局 Store：切换页面 / 跳转详情时音频继续播放
  */
-import { ref, computed, watch } from 'vue'
-import { playerState, currentTrack, togglePlay, next, prev, seek, retry, closeFull } from '@/common/player.js'
+import { ref, computed, watch, nextTick } from 'vue'
+import {
+	playerState, currentTrack, togglePlay, next, prev, seek, retry, closeFull, currentMode,
+	cyclePlayMode, openQueue, closeQueue, playQueueAt, removeFromQueue, clearQueue, shuffleQueue
+} from '@/common/player.js'
 import { formatDuration } from '@/common/format.js'
 
 const props = defineProps({
@@ -156,7 +207,63 @@ function onClose() {
 function onDetail() {
 	const t = track.value
 	closeFull()
+	closeQueue()
 	if (t && t._id) uni.navigateTo({ url: `/pages/detail/detail?type=album&id=${t._id}` })
+}
+
+/* ---------------- 歌词点击跳转 ---------------- */
+function onLyricTap(i) {
+	const line = lyricLines.value[i]
+	if (!line) return
+	seek(Math.max(0, line.t))
+}
+
+/* ---------------- 2.0 队列 / 播放模式 ---------------- */
+const modeInfo = currentMode
+const queueAnchor = ref('')
+const queueTick = ref(0)
+
+function onOpenQueue() {
+	openQueue()
+	// 打开后滚动到当前播放曲目（延迟确保节点已渲染）
+	setTimeout(() => {
+		nextTick(() => { queueAnchor.value = 'vpq-' + playerState.index; queueTick.value++ })
+	}, 80)
+}
+
+function onCycleMode() {
+	const m = cyclePlayMode()
+	try { uni.showToast({ title: m.label, icon: 'none', duration: 1000 }) } catch (e) {}
+}
+
+function onShuffleQueue() {
+	shuffleQueue()
+	queueAnchor.value = 'vpq-0'
+	try { uni.showToast({ title: '队列已打乱', icon: 'none', duration: 1000 }) } catch (e) {}
+}
+
+function onPickQueue(i) {
+	closeQueue()
+	playQueueAt(i)
+}
+
+function onRemoveQueue(i) {
+	removeFromQueue(i)
+	queueAnchor.value = 'vpq-' + Math.max(0, Math.min(playerState.index, playerState.playlist.length - 1))
+	if (!playerState.playlist.length) closeFull()
+}
+
+function onClearQueue() {
+	uni.showModal({
+		title: '清空播放队列',
+		content: '将停止播放并清空当前队列，确定继续吗？',
+		confirmColor: '#141413',
+		success: (res) => {
+			if (!res.confirm) return
+			clearQueue()
+			closeFull()
+		}
+	})
 }
 </script>
 
@@ -617,9 +724,122 @@ function onDetail() {
 	position: relative;
 	z-index: 2;
 	margin-top: 20rpx;
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12rpx;
 	font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
 	font-size: 18rpx;
 	letter-spacing: 1rpx;
 	color: #87867f;
 }
+
+.vp__qbtn {
+	display: flex;
+	align-items: center;
+	gap: 8rpx;
+	padding: 12rpx 20rpx;
+	border: 1rpx solid #dedcd1;
+	border-radius: 999rpx;
+	background: #f5f4ed;
+	color: #30302e;
+	font-size: 20rpx;
+	letter-spacing: 0;
+	font-family: 'Inter', ui-sans-serif, system-ui, 'PingFang SC', sans-serif;
+}
+
+.vp__qbtn-icon { font-size: 22rpx; }
+
+.vp__qmeta {
+	font-size: 18rpx;
+	color: #87867f;
+	white-space: nowrap;
+}
+
+.vp__lyric-line { cursor: pointer; }
+
+/* 队列抽屉 */
+.vp__qmask {
+	position: absolute;
+	left: 0;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 20;
+	background: rgba(20, 20, 19, 0.4);
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+}
+
+.vp__qsheet {
+	background: #faf9f5;
+	border-radius: 32rpx 32rpx 0 0;
+	border-top: 1rpx solid #dedcd1;
+	height: 74%;
+	display: flex;
+	flex-direction: column;
+	padding: 28rpx 36rpx 0;
+	box-sizing: border-box;
+}
+
+.vp__qsheet-head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 20rpx;
+}
+
+.vp__qsheet-titles { display: flex; flex-direction: column; gap: 4rpx; }
+.vp__qsheet-k { font-size: 18rpx; color: #87867f; }
+.vp__qsheet-title { font-size: 36rpx; font-weight: 600; color: #141413; line-height: 1.3; }
+.vp__qsheet-sub { font-size: 21rpx; color: #5e5d59; }
+
+.vp__qtools {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10rpx;
+	margin: 20rpx 0 14rpx;
+}
+
+.vp__qtool {
+	padding: 10rpx 20rpx;
+	border-radius: 999rpx;
+	background: #f5f4ed;
+	border: 1rpx solid #dedcd1;
+	font-size: 22rpx;
+	color: #30302e;
+}
+
+.vp__qtool--danger { color: #b42318; border-color: rgba(180, 35, 24, 0.3); }
+
+.vp__qlist { flex: 1; height: 0; }
+
+.vp__qitem {
+	display: flex;
+	align-items: center;
+	gap: 16rpx;
+	padding: 16rpx 4rpx;
+	border-bottom: 1rpx solid #e8e6dc;
+}
+
+.vp__qitem--on {
+	background: #f5f4ed;
+	margin: 0 -16rpx;
+	padding: 16rpx 20rpx;
+	border-radius: 16rpx;
+	border-bottom-color: transparent;
+}
+
+.vp__qitem-cover { width: 78rpx; height: 78rpx; border-radius: 8rpx; background: #e8e6dc; flex-shrink: 0; }
+.vp__qitem-cover--ph { display: flex; align-items: center; justify-content: center; font-size: 18rpx; color: #87867f; }
+.vp__qitem-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4rpx; }
+.vp__qitem-title { font-size: 25rpx; font-weight: 500; color: #141413; }
+.vp__qitem--on .vp__qitem-title { font-weight: 700; }
+.vp__qitem-artist { font-size: 21rpx; color: #5e5d59; }
+.vp__qitem-side { display: flex; align-items: center; gap: 14rpx; flex-shrink: 0; }
+.vp__qitem-now { font-size: 16rpx; color: #141413; letter-spacing: 1rpx; }
+.vp__qitem-x { width: 44rpx; height: 44rpx; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #e8e6dc; color: #5e5d59; font-size: 26rpx; line-height: 1; }
+.vp__qpad { height: calc(40rpx + env(safe-area-inset-bottom)); }
 </style>

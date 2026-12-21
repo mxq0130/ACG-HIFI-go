@@ -15,7 +15,7 @@ export function isLocalMode() {
 	return localMode
 }
 
-export function callApi(action, payload = {}, timeoutMs = 2000) {
+export function callApi(action, payload = {}, timeoutMs = 6000) {
 	return new Promise((resolve, reject) => {
 		// 一旦降级为本地离线数据，后续请求直接走本地，不再每次都等待云函数超时
 		if (localMode) {
@@ -80,6 +80,22 @@ export function callApi(action, payload = {}, timeoutMs = 2000) {
 			useLocal(e && e.message)
 		}
 	})
+}
+
+/**
+ * 声学实验室数据：优先云端 acoustic 档案；
+ * 若云端函数尚未更新该 action（或处于离线状态），直接用内置种子数据兜底，保证实验功能永远可用。
+ */
+export async function fetchAcousticGears() {
+	try {
+		const data = await callApi('acoustic', {}, 6000)
+		if (data && Array.isArray(data.list) && data.list.length) return data.list
+	} catch (e) {}
+	try {
+		const res = await localCallFunction('acoustic', {})
+		if (res && res.code === 0 && res.data && Array.isArray(res.data.list)) return res.data.list
+	} catch (e) {}
+	return []
 }
 
 /** 简单错误提示 */

@@ -98,6 +98,13 @@
 					<view class="panel__title">频响曲线 <text class="panel__hint">31 个对数频点</text></view>
 					<freq-curve :fr="item.fr" :height-rpx="340" canvas-id="gearFreq" />
 					<view class="freq-note">横轴 20Hz–20kHz 对数刻度，纵轴 -15 ~ +15 dB；以 1kHz 为 0 dB 基准，共 31 个对数等距频点。越平直代表三频越均衡，峰值代表该频段能量越突出。</view>
+					<view class="lab-cta" hover-class="press" @tap="goLab">
+						<view class="lab-cta__main">
+							<text class="mono lab-cta__k">ACOUSTIC LAB · 声学实验室</text>
+							<text class="lab-cta__t">把这条曲线放进实验室：多机对比 / PEQ 模拟 / 同频推荐</text>
+						</view>
+						<text class="lab-cta__arrow">↗</text>
+					</view>
 				</view>
 
 				<view class="panel">
@@ -365,6 +372,10 @@ onLoad(async (query) => {
 onShow(() => {
 	setActivePage('detail')
 })
+
+function goLab() {
+	uni.navigateTo({ url: `/pages/lab/lab?id=${id.value}` })
+}
 
 async function loadAll() {
 	loading.value = true
@@ -915,6 +926,43 @@ function goBack() {
 	font-size: 21rpx;
 	line-height: 1.7;
 	color: #5e5d59;
+}
+
+.lab-cta {
+	margin-top: 20rpx;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16rpx;
+	padding: 22rpx 22rpx;
+	border-radius: 20rpx;
+	background: #141413;
+	color: #faf9f5;
+}
+
+.lab-cta__main {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 8rpx;
+}
+
+.lab-cta__k {
+	font-size: 17rpx;
+	color: #b0aea5;
+}
+
+.lab-cta__t {
+	font-size: 23rpx;
+	line-height: 1.5;
+	color: #faf9f5;
+}
+
+.lab-cta__arrow {
+	font-size: 30rpx;
+	color: #faf9f5;
+	flex-shrink: 0;
 }
 
 /* ===== 雷达 ===== */
