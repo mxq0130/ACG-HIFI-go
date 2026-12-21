@@ -18,7 +18,7 @@
 		"wearing": { "bsonType": "string", "title": "佩戴方式", "maxLength": 20 },
 		"specs": { "bsonType": "array", "title": "实测规格表", "description": "毁HiFi 评测档案规格项 [{k,v}]" },
 		"fr": { "bsonType": "array", "title": "频响曲线", "description": "31 点相对 1kHz 的 dB 数组，与 common/constants.js 的 FR_FREQS 对应" },
-		"source": { "bsonType": "string", "title": "数据来源", "description": "huihifi = 毁HiFi 实测档案；user = 用户发布" },
+		"source": { "bsonType": "string", "title": "数据来源", "description": "huihifi = 内置实测档案；user = 用户发布" },
 		"sourceUuid": { "bsonType": "string", "title": "毁HiFi 评测 UUID" },
 		"scores": {
 			"bsonType": "object",

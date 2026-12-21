@@ -227,7 +227,7 @@
 
 <script setup>
 /**
- * 详情页（装备 / 唱片共用）· Lovable 暖纸极简风
+ * 详情页（装备 / 唱片共用）· Anthropic 编辑排版风
  * 功能：详情展示、五维雷达图、点赞、收藏/心愿单、评论增删、本人编辑/删除
  * 播放：接入 common/player.js 全局单例，播放中跳转其他页面音乐不中断
  */
@@ -427,7 +427,7 @@ function onRemove() {
 	uni.showModal({
 		title: '确认删除',
 		content: '删除后不可恢复，关联的评论与收藏也会一并清理',
-		confirmColor: '#1c1c1c',
+		confirmColor: '#141413',
 		success: (res) => {
 			if (res.confirm) doRemove()
 		}
@@ -486,7 +486,7 @@ function removeComment(c) {
 	uni.showModal({
 		title: '删除评论',
 		content: '确定删除这条评论吗？',
-		confirmColor: '#1c1c1c',
+		confirmColor: '#141413',
 		success: async (res) => {
 			if (!res.confirm) return
 			try {
@@ -512,10 +512,10 @@ function goBack() {
 <style scoped>
 .detail-page {
 	min-height: 100vh;
-	background-color: #f7f4ed;
+	background-color: #faf9f5;
 	padding: 20rpx 32rpx 300rpx;
 	box-sizing: border-box;
-	color: #1c1c1c;
+	color: #141413;
 }
 
 .press {
@@ -531,15 +531,15 @@ function goBack() {
 	gap: 20rpx;
 	padding: 220rpx 0;
 	font-size: 25rpx;
-	color: #5f5f5d;
+	color: #5e5d59;
 }
 
 .loading-tip__spinner {
 	width: 48rpx;
 	height: 48rpx;
 	border-radius: 50%;
-	border: 4rpx solid #e5e2da;
-	border-top-color: #1c1c1c;
+	border: 4rpx solid #dedcd1;
+	border-top-color: #141413;
 	animation: spin 0.8s linear infinite;
 }
 
@@ -551,11 +551,10 @@ function goBack() {
 .hero {
 	position: relative;
 	height: 560rpx;
-	border-radius: 32rpx;
+	border-radius: 8rpx;
 	overflow: hidden;
-	border: 1rpx solid #eceae4;
-	background: linear-gradient(135deg, #f6c4a8, #f2ddb0 55%, #b9cdf2);
-	box-shadow: 0 8rpx 24rpx rgba(28, 28, 28, 0.08);
+	border: 1rpx solid #dedcd1;
+	background: #e8e6dc;
 }
 
 .hero__img {
@@ -589,7 +588,7 @@ function goBack() {
 	font-size: 34rpx;
 	font-weight: 600;
 	letter-spacing: 2rpx;
-	color: #1c1c1c;
+	color: #141413;
 }
 
 .hero__mask {
@@ -607,8 +606,8 @@ function goBack() {
 	top: 26rpx;
 	padding: 8rpx 22rpx;
 	border-radius: 999rpx;
-	background-color: rgba(252, 251, 248, 0.94);
-	color: #1c1c1c;
+	background-color: rgba(250, 249, 245, 0.94);
+	color: #141413;
 	font-size: 21rpx;
 	font-weight: 600;
 	letter-spacing: 0.5rpx;
@@ -628,23 +627,23 @@ function goBack() {
 	font-weight: 600;
 	letter-spacing: -1.2rpx;
 	line-height: 1.2;
-	color: #fcfbf8;
+	color: #f5f4ed;
 }
 
 .hero__sub {
 	margin-top: 10rpx;
 	font-size: 24rpx;
-	color: rgba(252, 251, 248, 0.82);
+	color: rgba(250, 249, 245, 0.82);
 	line-height: 1.5;
 }
 
 /* ===== 通用卡片 ===== */
 .panel {
 	margin-top: 22rpx;
-	padding: 30rpx;
-	border-radius: 28rpx;
-	background-color: #fcfbf8;
-	border: 1rpx solid #eceae4;
+	padding: 32rpx;
+	border-radius: 32rpx;
+	background-color: #f5f4ed;
+	border: 0;
 	box-sizing: border-box;
 }
 
@@ -656,24 +655,24 @@ function goBack() {
 	font-size: 30rpx;
 	font-weight: 600;
 	letter-spacing: -0.6rpx;
-	color: #1c1c1c;
+	color: #141413;
 	margin-bottom: 22rpx;
 }
 
 .panel__hint {
 	font-size: 20rpx;
 	font-weight: 400;
-	color: #5f5f5d;
+	color: #5e5d59;
 }
 
 .panel__count {
 	font-size: 21rpx;
 	font-weight: 600;
-	color: #5f5f5d;
+	color: #5e5d59;
 	padding: 2rpx 14rpx;
 	border-radius: 999rpx;
-	border: 1rpx solid #eceae4;
-	background-color: #f7f4ed;
+	border: 1rpx solid #e8e6dc;
+	background-color: #faf9f5;
 }
 
 /* ===== 唱片播放入口 ===== */
@@ -693,7 +692,6 @@ function goBack() {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	box-shadow: 0 10rpx 24rpx rgba(28, 28, 28, 0.2);
 	animation: disc-spin 14s linear infinite;
 	animation-play-state: paused;
 }
@@ -713,7 +711,7 @@ function goBack() {
 	height: 104rpx;
 	border-radius: 50%;
 	overflow: hidden;
-	border: 5rpx solid #eceae4;
+	border: 5rpx solid #e8e6dc;
 	background: linear-gradient(135deg, #f6c4a8, #f2ddb0 55%, #b9cdf2);
 }
 
@@ -731,8 +729,8 @@ function goBack() {
 	margin-left: -8rpx;
 	margin-top: -8rpx;
 	border-radius: 50%;
-	background-color: #1c1c1c;
-	border: 3rpx solid #fcfbf8;
+	background-color: #141413;
+	border: 3rpx solid #f5f4ed;
 }
 
 .play-panel__info {
@@ -746,20 +744,20 @@ function goBack() {
 	font-size: 32rpx;
 	font-weight: 600;
 	letter-spacing: -0.6rpx;
-	color: #1c1c1c;
+	color: #141413;
 	line-height: 1.3;
 }
 
 .play-panel__sub {
 	margin-top: 8rpx;
 	font-size: 23rpx;
-	color: #5f5f5d;
+	color: #5e5d59;
 }
 
 .play-panel__meta {
 	margin-top: 6rpx;
 	font-size: 20rpx;
-	color: rgba(28, 28, 28, 0.42);
+	color: rgba(20, 20, 19, 0.42);
 }
 
 .play-panel__btns {
@@ -777,7 +775,7 @@ function goBack() {
 	gap: 8rpx;
 	height: 68rpx;
 	padding: 0 26rpx;
-	border-radius: 999rpx;
+	border-radius: 20rpx;
 	font-size: 23rpx;
 	font-weight: 600;
 	white-space: nowrap;
@@ -785,9 +783,8 @@ function goBack() {
 }
 
 .play-panel__btn--main {
-	background-color: #1c1c1c;
-	color: #fcfbf8;
-	box-shadow: inset 0 1rpx 0 0 rgba(255, 255, 255, 0.2), inset 0 0 0 1rpx rgba(0, 0, 0, 0.2), 0 2rpx 4rpx 0 rgba(0, 0, 0, 0.05);
+	background-color: #141413;
+	color: #f5f4ed;
 }
 
 .play-panel__btn--off {
@@ -795,8 +792,8 @@ function goBack() {
 }
 
 .play-panel__btn--ghost {
-	border: 1rpx solid rgba(28, 28, 28, 0.4);
-	color: #1c1c1c;
+	border: 1rpx solid rgba(20, 20, 19, 0.4);
+	color: #141413;
 	background-color: transparent;
 }
 
@@ -817,7 +814,7 @@ function goBack() {
 	flex-direction: column;
 	align-items: flex-start;
 	padding-right: 26rpx;
-	border-right: 1rpx solid #eceae4;
+	border-right: 1rpx solid #e8e6dc;
 	flex-shrink: 0;
 }
 
@@ -826,7 +823,7 @@ function goBack() {
 	font-weight: 600;
 	letter-spacing: -3rpx;
 	line-height: 1;
-	color: #1c1c1c;
+	color: #141413;
 	font-variant-numeric: tabular-nums;
 }
 
@@ -837,7 +834,7 @@ function goBack() {
 .score-panel__label {
 	margin-top: 8rpx;
 	font-size: 21rpx;
-	color: #5f5f5d;
+	color: #5e5d59;
 }
 
 .score-panel__stats {
@@ -858,7 +855,7 @@ function goBack() {
 	font-size: 36rpx;
 	font-weight: 600;
 	letter-spacing: -0.8rpx;
-	color: #1c1c1c;
+	color: #141413;
 	line-height: 1.1;
 	font-variant-numeric: tabular-nums;
 }
@@ -866,7 +863,7 @@ function goBack() {
 .stat__label {
 	margin-top: 8rpx;
 	font-size: 21rpx;
-	color: #5f5f5d;
+	color: #5e5d59;
 }
 
 /* ===== 标签 ===== */
@@ -889,21 +886,21 @@ function goBack() {
 	flex-direction: column;
 	padding: 20rpx 22rpx;
 	border-radius: 18rpx;
-	background-color: #f7f4ed;
-	border: 1rpx solid #eceae4;
+	background-color: #faf9f5;
+	border: 1rpx solid #e8e6dc;
 	min-width: 0;
 }
 
 .spec__label {
 	font-size: 21rpx;
-	color: #5f5f5d;
+	color: #5e5d59;
 }
 
 .spec__value {
 	margin-top: 8rpx;
 	font-size: 26rpx;
 	font-weight: 600;
-	color: #1c1c1c;
+	color: #141413;
 	line-height: 1.4;
 	word-break: break-all;
 }
@@ -917,7 +914,7 @@ function goBack() {
 	margin-top: 18rpx;
 	font-size: 21rpx;
 	line-height: 1.7;
-	color: #5f5f5d;
+	color: #5e5d59;
 }
 
 /* ===== 雷达 ===== */
@@ -942,7 +939,7 @@ function goBack() {
 .dim__label {
 	width: 84rpx;
 	font-size: 23rpx;
-	color: #5f5f5d;
+	color: #5e5d59;
 	flex-shrink: 0;
 }
 
@@ -950,14 +947,14 @@ function goBack() {
 	flex: 1;
 	height: 10rpx;
 	border-radius: 999rpx;
-	background-color: #eceae4;
+	background-color: #e8e6dc;
 	overflow: hidden;
 }
 
 .dim__bar {
 	height: 100%;
 	border-radius: 999rpx;
-	background-color: #1c1c1c;
+	background-color: #141413;
 	transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -966,7 +963,7 @@ function goBack() {
 	text-align: right;
 	font-size: 24rpx;
 	font-weight: 600;
-	color: #1c1c1c;
+	color: #141413;
 	flex-shrink: 0;
 	font-variant-numeric: tabular-nums;
 }
@@ -978,7 +975,7 @@ function goBack() {
 	justify-content: space-between;
 	gap: 24rpx;
 	padding: 20rpx 0;
-	border-bottom: 1rpx solid #eceae4;
+	border-bottom: 1rpx solid #e8e6dc;
 }
 
 .info-row:last-child {
@@ -988,14 +985,14 @@ function goBack() {
 
 .info-row__label {
 	font-size: 23rpx;
-	color: #5f5f5d;
+	color: #5e5d59;
 	flex-shrink: 0;
 }
 
 .info-row__value {
 	font-size: 25rpx;
 	font-weight: 600;
-	color: #1c1c1c;
+	color: #141413;
 	text-align: right;
 	word-break: break-all;
 }
@@ -1007,8 +1004,8 @@ function goBack() {
 	gap: 12rpx;
 	padding: 24rpx;
 	border-radius: 18rpx;
-	background-color: #f7f4ed;
-	border: 1rpx solid #eceae4;
+	background-color: #faf9f5;
+	border: 1rpx solid #e8e6dc;
 	max-height: 520rpx;
 	overflow: hidden;
 }
@@ -1020,7 +1017,7 @@ function goBack() {
 .lyric-box__line {
 	font-size: 25rpx;
 	line-height: 1.6;
-	color: #5f5f5d;
+	color: #5e5d59;
 	text-align: center;
 }
 
@@ -1028,13 +1025,13 @@ function goBack() {
 	margin-top: 20rpx;
 	height: 68rpx;
 	border-radius: 999rpx;
-	border: 1rpx solid rgba(28, 28, 28, 0.35);
+	border: 1rpx solid rgba(20, 20, 19, 0.35);
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	font-size: 23rpx;
 	font-weight: 600;
-	color: #1c1c1c;
+	color: #141413;
 }
 
 /* ===== 点评 ===== */
@@ -1042,14 +1039,14 @@ function goBack() {
 	display: block;
 	font-size: 27rpx;
 	line-height: 1.8;
-	color: #1c1c1c;
+	color: #141413;
 	white-space: pre-wrap;
 }
 
 .review-meta {
 	margin-top: 18rpx;
 	font-size: 22rpx;
-	color: #5f5f5d;
+	color: #5e5d59;
 	text-align: right;
 }
 
@@ -1067,22 +1064,21 @@ function goBack() {
 	justify-content: center;
 	gap: 10rpx;
 	height: 92rpx;
-	border-radius: 16rpx;
-	border: 1rpx solid rgba(28, 28, 28, 0.35);
-	background-color: #fcfbf8;
+	border-radius: 20rpx;
+	border: 1rpx solid rgba(20, 20, 19, 0.35);
+	background-color: #f5f4ed;
 	font-size: 26rpx;
 	font-weight: 600;
-	color: #1c1c1c;
+	color: #141413;
 	white-space: nowrap;
 	box-sizing: border-box;
 	transition: all 0.18s ease;
 }
 
 .action-btn--on {
-	background-color: #1c1c1c;
-	border-color: #1c1c1c;
-	color: #fcfbf8;
-	box-shadow: inset 0 1rpx 0 0 rgba(255, 255, 255, 0.2), inset 0 0 0 1rpx rgba(0, 0, 0, 0.2), 0 2rpx 4rpx 0 rgba(0, 0, 0, 0.05);
+	background-color: #141413;
+	border-color: #141413;
+	color: #f5f4ed;
 }
 
 .action-btn__icon {
@@ -1109,8 +1105,8 @@ function goBack() {
 }
 
 .mine-actions__btn--ghost {
-	border: 1rpx solid rgba(28, 28, 28, 0.4);
-	color: #1c1c1c;
+	border: 1rpx solid rgba(20, 20, 19, 0.4);
+	color: #141413;
 	background-color: transparent;
 }
 
@@ -1126,7 +1122,7 @@ function goBack() {
 	align-items: flex-start;
 	gap: 18rpx;
 	padding: 22rpx 0;
-	border-bottom: 1rpx solid #eceae4;
+	border-bottom: 1rpx solid #e8e6dc;
 }
 
 .comment__avatar {
@@ -1134,13 +1130,13 @@ function goBack() {
 	height: 68rpx;
 	border-radius: 50%;
 	flex-shrink: 0;
-	background-color: #eceae4;
+	background-color: #e8e6dc;
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	font-size: 26rpx;
 	font-weight: 600;
-	color: #1c1c1c;
+	color: #141413;
 }
 
 .comment__main {
@@ -1160,12 +1156,12 @@ function goBack() {
 .comment__nick {
 	font-size: 25rpx;
 	font-weight: 600;
-	color: #1c1c1c;
+	color: #141413;
 }
 
 .comment__time {
 	font-size: 20rpx;
-	color: rgba(28, 28, 28, 0.42);
+	color: rgba(20, 20, 19, 0.42);
 	flex-shrink: 0;
 }
 
@@ -1173,7 +1169,7 @@ function goBack() {
 	margin-top: 10rpx;
 	font-size: 26rpx;
 	line-height: 1.7;
-	color: #1c1c1c;
+	color: #141413;
 	word-break: break-all;
 }
 
@@ -1181,7 +1177,7 @@ function goBack() {
 	margin-top: 10rpx;
 	align-self: flex-start;
 	font-size: 21rpx;
-	color: #5f5f5d;
+	color: #5e5d59;
 	text-decoration: underline;
 }
 
@@ -1196,12 +1192,12 @@ function goBack() {
 .comment-empty__title {
 	font-size: 27rpx;
 	font-weight: 600;
-	color: #1c1c1c;
+	color: #141413;
 }
 
 .comment-empty__desc {
 	font-size: 22rpx;
-	color: #5f5f5d;
+	color: #5e5d59;
 }
 
 .comment-input {
@@ -1217,15 +1213,15 @@ function goBack() {
 	height: 82rpx;
 	padding: 0 26rpx;
 	border-radius: 999rpx;
-	background-color: #f7f4ed;
-	border: 1rpx solid #e5e2da;
+	background-color: #faf9f5;
+	border: 1rpx solid #dedcd1;
 	font-size: 25rpx;
-	color: #1c1c1c;
+	color: #141413;
 	box-sizing: border-box;
 }
 
 .input-ph {
-	color: rgba(28, 28, 28, 0.38);
+	color: rgba(20, 20, 19, 0.38);
 }
 
 .comment-input__btn {
@@ -1233,15 +1229,14 @@ function goBack() {
 	height: 82rpx;
 	padding: 0 34rpx;
 	border-radius: 999rpx;
-	background-color: #1c1c1c;
-	color: #fcfbf8;
+	background-color: #141413;
+	color: #f5f4ed;
 	font-size: 24rpx;
 	font-weight: 600;
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	white-space: nowrap;
-	box-shadow: inset 0 1rpx 0 0 rgba(255, 255, 255, 0.2), inset 0 0 0 1rpx rgba(0, 0, 0, 0.2), 0 2rpx 4rpx 0 rgba(0, 0, 0, 0.05);
 }
 
 .comment-input__btn--disabled {
@@ -1251,7 +1246,7 @@ function goBack() {
 .comment-input__tip {
 	margin-top: 18rpx;
 	font-size: 20rpx;
-	color: rgba(28, 28, 28, 0.42);
+	color: rgba(20, 20, 19, 0.42);
 	text-align: center;
 }
 </style>

@@ -50,7 +50,7 @@ function draw() {
 			else ctx.lineTo(p.x, p.y)
 		}
 		ctx.closePath()
-		ctx.setStrokeStyle(lv === 1 ? 'rgba(28,28,28,0.30)' : 'rgba(28,28,28,0.08)')
+		ctx.setStrokeStyle(lv === 1 ? 'rgba(20,20,19,0.32)' : 'rgba(20,20,19,0.10)')
 		ctx.setLineWidth(1)
 		ctx.stroke()
 	})
@@ -61,7 +61,7 @@ function draw() {
 		ctx.beginPath()
 		ctx.moveTo(cx, cy)
 		ctx.lineTo(p.x, p.y)
-		ctx.setStrokeStyle('rgba(28,28,28,0.08)')
+		ctx.setStrokeStyle('rgba(20,20,19,0.10)')
 		ctx.setLineWidth(1)
 		ctx.stroke()
 	}
@@ -77,9 +77,9 @@ function draw() {
 		else ctx.lineTo(p.x, p.y)
 	}
 	ctx.closePath()
-	ctx.setFillStyle('rgba(28,28,28,0.12)')
+	ctx.setFillStyle('rgba(20,20,19,0.12)')
 	ctx.fill()
-	ctx.setStrokeStyle('#1c1c1c')
+	ctx.setStrokeStyle('#141413')
 	ctx.setLineWidth(2)
 	ctx.stroke()
 
@@ -91,7 +91,7 @@ function draw() {
 		const p = pointAt(i, ratio)
 		ctx.beginPath()
 		ctx.arc(p.x, p.y, 4, 0, 2 * Math.PI)
-		ctx.setFillStyle('#1c1c1c')
+		ctx.setFillStyle('#141413')
 		ctx.fill()
 	}
 
@@ -103,9 +103,9 @@ function draw() {
 		const dim = props.dims[i]
 		const p = pointAt(i, 1.32)
 		const raw = Number(props.scores && props.scores[dim.key])
-		ctx.setFillStyle('rgba(28,28,28,0.55)')
+		ctx.setFillStyle('rgba(20,20,19,0.58)')
 		ctx.fillText(dim.label, p.x, p.y - uni.upx2px(10))
-		ctx.setFillStyle('#1c1c1c')
+		ctx.setFillStyle('#141413')
 		ctx.fillText(isFinite(raw) ? raw.toFixed(1) : '—', p.x, p.y + uni.upx2px(18))
 	}
 

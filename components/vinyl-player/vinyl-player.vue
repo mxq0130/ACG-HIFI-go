@@ -1,8 +1,5 @@
 <template>
 	<view v-if="show && track" class="vp">
-		<!-- 暖色多层渐变氛围（Lovable 式轻柔色彩晕染） -->
-		<view class="vp__wash"></view>
-
 		<!-- 顶栏 -->
 		<view class="vp__top">
 			<view class="vp__pill" hover-class="vp__hover" @tap="onClose">
@@ -69,7 +66,7 @@
 		<!-- 进度 -->
 		<view class="vp__progress">
 			<text class="vp__time">{{ formatDuration(playerState.curSec * 1000) }}</text>
-			<slider class="vp__slider" :value="playerState.curSec" :max="playerState.durationSec || 1" activeColor="#1c1c1c" backgroundColor="#e5e2da" block-size="14" block-color="#1c1c1c" @change="onSeek" />
+			<slider class="vp__slider" :value="playerState.curSec" :max="playerState.durationSec || 1" activeColor="#141413" backgroundColor="#dedcd1" block-size="14" block-color="#141413" @change="onSeek" />
 			<text class="vp__time">{{ formatDuration((playerState.durationSec || 0) * 1000) }}</text>
 		</view>
 
@@ -175,24 +172,9 @@ function onDetail() {
 	flex-direction: column;
 	align-items: center;
 	padding: 32rpx 44rpx calc(32rpx + env(safe-area-inset-bottom));
-	background-color: #f7f4ed;
+	background-color: #faf9f5;
 	overflow: hidden;
-	color: #1c1c1c;
-}
-
-/* 柔和暖色渐变晕染 */
-.vp__wash {
-	position: absolute;
-	left: 0;
-	top: -20%;
-	right: 0;
-	height: 75%;
-	pointer-events: none;
-	background:
-		radial-gradient(60% 55% at 18% 18%, rgba(255, 176, 140, 0.42) 0%, rgba(255, 176, 140, 0) 70%),
-		radial-gradient(55% 50% at 82% 12%, rgba(255, 214, 140, 0.40) 0%, rgba(255, 214, 140, 0) 70%),
-		radial-gradient(60% 55% at 50% 40%, rgba(168, 196, 255, 0.32) 0%, rgba(168, 196, 255, 0) 72%);
-	filter: blur(10px);
+	color: #141413;
 }
 
 .vp__top {
@@ -205,21 +187,20 @@ function onDetail() {
 }
 
 .vp__pill {
-	width: 76rpx;
-	height: 76rpx;
-	border-radius: 50%;
-	background-color: #f7f4ed;
-	border: 1rpx solid #e5e2da;
-	box-shadow: inset 0 1rpx 0 0 rgba(255, 255, 255, 0.6), 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+	width: 72rpx;
+	height: 72rpx;
+	border-radius: 16rpx;
+	background-color: #f5f4ed;
+	border: 1rpx solid #e8e6dc;
 	display: flex;
 	align-items: center;
 	justify-content: center;
 }
 
 .vp__pill-icon {
-	font-size: 38rpx;
+	font-size: 36rpx;
 	line-height: 1;
-	color: #1c1c1c;
+	color: #141413;
 }
 
 .vp__now {
@@ -230,10 +211,10 @@ function onDetail() {
 }
 
 .vp__now-label {
-	font-size: 21rpx;
-	letter-spacing: 4rpx;
-	color: #5f5f5d;
-	font-weight: 600;
+	font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+	font-size: 19rpx;
+	letter-spacing: 3rpx;
+	color: #5e5d59;
 }
 
 .vp__eq {
@@ -246,8 +227,8 @@ function onDetail() {
 .vp__eq-bar {
 	width: 5rpx;
 	height: 22rpx;
-	border-radius: 4rpx;
-	background-color: #1c1c1c;
+	border-radius: 2rpx;
+	background-color: #141413;
 	transform-origin: 50% 100%;
 	animation: vp-eq 0.8s ease-in-out infinite alternate;
 }
@@ -264,21 +245,25 @@ function onDetail() {
 }
 
 .vp__ghost {
-	padding: 14rpx 26rpx;
-	border-radius: 999rpx;
-	font-size: 23rpx;
-	color: #1c1c1c;
-	border: 1rpx solid rgba(28, 28, 28, 0.4);
-	background-color: transparent;
+	height: 64rpx;
+	padding: 0 24rpx;
+	display: flex;
+	align-items: center;
+	border-radius: 16rpx;
+	font-size: 24rpx;
+	color: #30302e;
+	border: 1rpx solid #dedcd1;
+	background-color: #e8e6dc;
 }
 
 .vp__ghost--sm {
-	padding: 12rpx 30rpx;
-	font-size: 24rpx;
+	height: 68rpx;
+	padding: 0 32rpx;
+	font-size: 26rpx;
 }
 
 .vp__hover {
-	opacity: 0.8;
+	opacity: 0.75;
 }
 
 /* 唱机舞台 */
@@ -294,23 +279,12 @@ function onDetail() {
 	flex-shrink: 0;
 }
 
-.vp__shadow {
-	position: absolute;
-	width: 420rpx;
-	height: 80rpx;
-	bottom: 34rpx;
-	border-radius: 50%;
-	background: radial-gradient(ellipse at center, rgba(28, 28, 28, 0.22) 0%, rgba(28, 28, 28, 0) 70%);
-	filter: blur(6px);
-}
-
 .vp__disc {
 	position: relative;
 	width: 440rpx;
 	height: 440rpx;
 	border-radius: 50%;
-	background: repeating-radial-gradient(circle at 50% 50%, #161616 0rpx, #161616 5rpx, #242424 6rpx, #131313 11rpx);
-	box-shadow: 0 24rpx 60rpx rgba(28, 28, 28, 0.28), 0 0 0 2rpx rgba(28, 28, 28, 0.08);
+	background: repeating-radial-gradient(circle at 50% 50%, #141413 0rpx, #141413 5rpx, #262624 6rpx, #0e0e0d 11rpx);
 	animation: vp-spin 14s linear infinite;
 	animation-play-state: paused;
 }
@@ -327,11 +301,11 @@ function onDetail() {
 .vp__groove {
 	position: absolute;
 	border-radius: 50%;
-	border: 1rpx solid rgba(255, 255, 255, 0.06);
+	border: 1rpx solid rgba(250, 249, 245, 0.07);
 }
 
 .vp__groove--1 { left: 28rpx; top: 28rpx; right: 28rpx; bottom: 28rpx; }
-.vp__groove--2 { left: 64rpx; top: 64rpx; right: 64rpx; bottom: 64rpx; border-color: rgba(255, 255, 255, 0.1); }
+.vp__groove--2 { left: 64rpx; top: 64rpx; right: 64rpx; bottom: 64rpx; border-color: rgba(250, 249, 245, 0.12); }
 .vp__groove--3 { left: 100rpx; top: 100rpx; right: 100rpx; bottom: 100rpx; }
 
 .vp__label {
@@ -344,8 +318,8 @@ function onDetail() {
 	margin-top: -118rpx;
 	border-radius: 50%;
 	overflow: hidden;
-	border: 6rpx solid #eceae4;
-	background: linear-gradient(135deg, #f6c4a8, #f2ddb0 55%, #b9cdf2);
+	border: 6rpx solid #e8e6dc;
+	background: #e8e6dc;
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -357,10 +331,10 @@ function onDetail() {
 }
 
 .vp__label-fallback {
-	font-size: 54rpx;
-	font-weight: 600;
+	font-size: 52rpx;
+	font-weight: 700;
 	letter-spacing: 2rpx;
-	color: #1c1c1c;
+	color: #141413;
 }
 
 .vp__spindle {
@@ -372,8 +346,8 @@ function onDetail() {
 	margin-left: -11rpx;
 	margin-top: -11rpx;
 	border-radius: 50%;
-	background-color: #1c1c1c;
-	border: 4rpx solid #f7f4ed;
+	background-color: #141413;
+	border: 4rpx solid #faf9f5;
 }
 
 .vp__shine {
@@ -383,11 +357,11 @@ function onDetail() {
 	right: 0;
 	bottom: 0;
 	border-radius: 50%;
-	background: conic-gradient(from 20deg, rgba(255, 255, 255, 0) 0deg, rgba(255, 255, 255, 0.14) 26deg, rgba(255, 255, 255, 0) 62deg, rgba(255, 255, 255, 0) 180deg, rgba(255, 255, 255, 0.08) 208deg, rgba(255, 255, 255, 0) 244deg);
+	background: conic-gradient(from 20deg, rgba(255, 255, 255, 0) 0deg, rgba(250, 249, 245, 0.14) 26deg, rgba(255, 255, 255, 0) 62deg, rgba(255, 255, 255, 0) 180deg, rgba(250, 249, 245, 0.08) 208deg, rgba(255, 255, 255, 0) 244deg);
 	pointer-events: none;
 }
 
-/* 唱臂：细长炭黑 + 圆形底座 */
+/* 唱臂：细长墨黑 + 圆形底座 */
 .vp__arm {
 	position: absolute;
 	right: -12rpx;
@@ -412,9 +386,8 @@ function onDetail() {
 	width: 76rpx;
 	height: 76rpx;
 	border-radius: 50%;
-	background-color: #f7f4ed;
-	border: 1rpx solid rgba(28, 28, 28, 0.35);
-	box-shadow: inset 0 1rpx 0 0 rgba(255, 255, 255, 0.7), 0 6rpx 16rpx rgba(28, 28, 28, 0.14);
+	background-color: #f5f4ed;
+	border: 2rpx solid #c2c0b6;
 }
 
 .vp__arm-base::after {
@@ -427,7 +400,7 @@ function onDetail() {
 	margin-left: -10rpx;
 	margin-top: -10rpx;
 	border-radius: 50%;
-	background-color: #1c1c1c;
+	background-color: #141413;
 }
 
 .vp__arm-rod {
@@ -436,8 +409,8 @@ function onDetail() {
 	top: 46rpx;
 	width: 8rpx;
 	height: 128rpx;
-	border-radius: 8rpx;
-	background-color: #1c1c1c;
+	border-radius: 4rpx;
+	background-color: #141413;
 }
 
 .vp__arm-head {
@@ -446,10 +419,9 @@ function onDetail() {
 	top: 164rpx;
 	width: 34rpx;
 	height: 56rpx;
-	border-radius: 10rpx;
-	background-color: #1c1c1c;
-	border: 6rpx solid #f7f4ed;
-	box-shadow: 0 6rpx 14rpx rgba(28, 28, 28, 0.2);
+	border-radius: 8rpx;
+	background-color: #141413;
+	border: 6rpx solid #faf9f5;
 	box-sizing: border-box;
 }
 
@@ -466,11 +438,11 @@ function onDetail() {
 
 .vp__title {
 	max-width: 100%;
-	font-size: 42rpx;
-	font-weight: 600;
-	letter-spacing: -1rpx;
+	font-size: 40rpx;
+	font-weight: 700;
+	letter-spacing: -0.6rpx;
 	line-height: 1.2;
-	color: #1c1c1c;
+	color: #141413;
 	text-align: center;
 }
 
@@ -478,7 +450,7 @@ function onDetail() {
 	margin-top: 10rpx;
 	max-width: 100%;
 	font-size: 26rpx;
-	color: #5f5f5d;
+	color: #5e5d59;
 	text-align: center;
 }
 
@@ -493,12 +465,12 @@ function onDetail() {
 }
 
 .vp__badge {
-	padding: 4rpx 18rpx;
+	padding: 6rpx 18rpx;
 	border-radius: 999rpx;
-	font-size: 20rpx;
-	color: #5f5f5d;
-	border: 1rpx solid #e5e2da;
-	background-color: rgba(247, 244, 237, 0.8);
+	font-size: 21rpx;
+	color: #30302e;
+	border: 1rpx solid #e8e6dc;
+	background-color: #f5f4ed;
 	white-space: nowrap;
 }
 
@@ -535,7 +507,7 @@ function onDetail() {
 	line-height: 64rpx;
 	text-align: center;
 	font-size: 26rpx;
-	color: rgba(28, 28, 28, 0.3);
+	color: #b0aea5;
 	transition: color 0.35s ease, font-size 0.35s ease;
 	white-space: nowrap;
 	overflow: hidden;
@@ -544,10 +516,9 @@ function onDetail() {
 }
 
 .vp__lyric-line--active {
-	color: #1c1c1c;
+	color: #141413;
 	font-size: 32rpx;
 	font-weight: 600;
-	letter-spacing: -0.5rpx;
 }
 
 .vp__lyric-empty {
@@ -556,7 +527,7 @@ function onDetail() {
 	align-items: center;
 	justify-content: center;
 	font-size: 26rpx;
-	color: #5f5f5d;
+	color: #5e5d59;
 }
 
 .vp__error {
@@ -571,7 +542,7 @@ function onDetail() {
 
 .vp__error-text {
 	font-size: 24rpx;
-	color: #5f5f5d;
+	color: #5e5d59;
 	text-align: center;
 	line-height: 1.6;
 }
@@ -588,9 +559,10 @@ function onDetail() {
 }
 
 .vp__time {
-	font-size: 22rpx;
-	color: #5f5f5d;
-	width: 76rpx;
+	font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+	font-size: 20rpx;
+	color: #5e5d59;
+	width: 80rpx;
 	text-align: center;
 	font-variant-numeric: tabular-nums;
 }
@@ -600,53 +572,54 @@ function onDetail() {
 	margin: 0 6rpx;
 }
 
-/* 控制 */
+/* 控制：扁平方块按钮（10px 圆角） */
 .vp__controls {
 	position: relative;
 	z-index: 2;
-	margin-top: 14rpx;
+	margin-top: 16rpx;
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	gap: 56rpx;
+	gap: 40rpx;
 }
 
 .vp__ctrl {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	color: #1c1c1c;
+	color: #141413;
 }
 
 .vp__ctrl--side {
-	width: 92rpx;
-	height: 92rpx;
-	border-radius: 50%;
-	font-size: 34rpx;
-	border: 1rpx solid rgba(28, 28, 28, 0.4);
-	background-color: #f7f4ed;
+	width: 88rpx;
+	height: 88rpx;
+	border-radius: 20rpx;
+	font-size: 32rpx;
+	background-color: #e8e6dc;
+	border: 1rpx solid #dedcd1;
 }
 
 .vp__ctrl--main {
-	width: 128rpx;
-	height: 128rpx;
-	border-radius: 50%;
-	background-color: #1c1c1c;
-	color: #fcfbf8;
-	box-shadow: inset 0 1rpx 0 0 rgba(255, 255, 255, 0.2), inset 0 0 0 1rpx rgba(0, 0, 0, 0.2), 0 10rpx 28rpx rgba(28, 28, 28, 0.22);
+	width: 112rpx;
+	height: 112rpx;
+	border-radius: 20rpx;
+	background-color: #141413;
+	color: #faf9f5;
 }
 
 .vp__ctrl-icon {
-	font-size: 44rpx;
+	font-size: 40rpx;
 	line-height: 1;
-	color: #fcfbf8;
+	color: #faf9f5;
 }
 
 .vp__queue {
 	position: relative;
 	z-index: 2;
-	margin-top: 18rpx;
-	font-size: 21rpx;
-	color: rgba(28, 28, 28, 0.42);
+	margin-top: 20rpx;
+	font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+	font-size: 18rpx;
+	letter-spacing: 1rpx;
+	color: #87867f;
 }
 </style>

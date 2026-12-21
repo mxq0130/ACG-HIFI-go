@@ -59,6 +59,7 @@ function onOpen() {
 </script>
 
 <style scoped>
+/* 迷你播放条：象牙纸底 + 发丝线，无阴影，扁平贴底 */
 .mp {
 	position: fixed;
 	left: 24rpx;
@@ -67,11 +68,10 @@ function onOpen() {
 	z-index: 900;
 	display: flex;
 	align-items: center;
-	padding: 16rpx 20rpx;
-	background-color: rgba(252, 251, 248, 0.96);
-	border: 1rpx solid #eceae4;
-	border-radius: 28rpx;
-	box-shadow: 0 12rpx 32rpx rgba(28, 28, 28, 0.12), 0 2rpx 6rpx rgba(28, 28, 28, 0.05);
+	padding: 14rpx 16rpx;
+	background-color: #faf9f5;
+	border: 1rpx solid #dedcd1;
+	border-radius: 16rpx;
 	overflow: hidden;
 	box-sizing: border-box;
 }
@@ -92,27 +92,27 @@ function onOpen() {
 	top: 0;
 	right: 0;
 	height: 4rpx;
-	background-color: rgba(28, 28, 28, 0.06);
+	background-color: #e8e6dc;
 }
 
 .mp__progress-fill {
 	height: 100%;
-	background-color: #1c1c1c;
+	background-color: #141413;
 	transition: width 0.25s linear;
 }
 
 .mp__cover-wrap {
-	width: 84rpx;
-	height: 84rpx;
+	width: 80rpx;
+	height: 80rpx;
 	flex-shrink: 0;
 	margin-right: 18rpx;
 }
 
 .mp__cover {
-	width: 84rpx;
-	height: 84rpx;
-	border-radius: 14rpx;
-	border: 1rpx solid #eceae4;
+	width: 80rpx;
+	height: 80rpx;
+	border-radius: 8rpx;
+	border: 1rpx solid #dedcd1;
 	display: block;
 }
 
@@ -120,13 +120,13 @@ function onOpen() {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	background: linear-gradient(135deg, #f6c4a8, #f2ddb0 55%, #b9cdf2);
+	background-color: #e8e6dc;
 }
 
 .mp__cover-text {
-	font-size: 24rpx;
-	font-weight: 600;
-	color: #1c1c1c;
+	font-size: 22rpx;
+	font-weight: 700;
+	color: #141413;
 }
 
 .mp__info {
@@ -140,51 +140,48 @@ function onOpen() {
 .mp__title {
 	font-size: 27rpx;
 	font-weight: 600;
-	color: #1c1c1c;
-	letter-spacing: -0.3rpx;
+	color: #141413;
 	line-height: 1.3;
 }
 
 .mp__sub {
-	margin-top: 6rpx;
+	margin-top: 4rpx;
 	font-size: 21rpx;
-	color: #5f5f5d;
+	color: #5e5d59;
 	line-height: 1.3;
 }
 
 .mp__btn {
-	width: 72rpx;
-	height: 72rpx;
-	border-radius: 50%;
-	background-color: #1c1c1c;
-	color: #fcfbf8;
+	width: 64rpx;
+	height: 64rpx;
+	border-radius: 16rpx;
+	background-color: #141413;
+	color: #faf9f5;
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	flex-shrink: 0;
-	box-shadow: inset 0 1rpx 0 0 rgba(255, 255, 255, 0.2), 0 2rpx 6rpx rgba(28, 28, 28, 0.16);
 }
 
 .mp__btn--side {
-	margin-left: 12rpx;
-	background-color: #f7f4ed;
-	color: #1c1c1c;
-	border: 1rpx solid rgba(28, 28, 28, 0.35);
-	box-shadow: none;
+	margin-left: 10rpx;
+	background-color: #e8e6dc;
+	color: #30302e;
+	border: 1rpx solid #dedcd1;
 }
 
 .mp__icon {
-	font-size: 28rpx;
+	font-size: 26rpx;
 	line-height: 1;
-	color: #fcfbf8;
+	color: #faf9f5;
 }
 
 .mp__icon--side {
-	color: #1c1c1c;
-	font-size: 26rpx;
+	color: #30302e;
+	font-size: 24rpx;
 }
 
 .mp__hover {
-	opacity: 0.8;
+	opacity: 0.75;
 }
 </style>

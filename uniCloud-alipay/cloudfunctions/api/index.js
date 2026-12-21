@@ -164,7 +164,7 @@ exports.main = async (event = {}) => {
 			if (!isValidType(type)) throw new Error('参数错误：未知的内容类型');
 			const colName = COLLECTION[type];
 			const page = Math.max(1, parseInt(event.page, 10) || 1);
-			const pageSize = Math.min(30, Math.max(1, parseInt(event.pageSize, 10) || 8));
+			const pageSize = Math.min(500, Math.max(1, parseInt(event.pageSize, 10) || 8));
 
 			const base = {};
 			const category = cleanStr(event.category, 20);
@@ -203,10 +203,20 @@ exports.main = async (event = {}) => {
 				.limit(pageSize)
 				.get();
 
+			// 列表只返回展示所需字段，剔除歌词 / 频响数组 / 长点评，显著减小响应体、加快唱片墙首屏
+			const liteRows = (listRes.data || []).map((row) => {
+				const copy = Object.assign({}, row)
+				delete copy.lyrics
+				delete copy.fr
+				delete copy.specs
+				delete copy.review
+				return copy
+			});
+
 			return {
 				code: 0,
 				data: {
-					list: listRes.data || [],
+					list: liteRows,
 					total,
 					page,
 					pageSize,

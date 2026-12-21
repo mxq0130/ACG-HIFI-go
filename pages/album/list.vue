@@ -3,7 +3,7 @@
 		<!-- ===== 头部 ===== -->
 		<view class="wall-head">
 			<view class="wall-head__left">
-				<text class="wall-head__kicker">VINYL WALL · 网易云歌单</text>
+				<text class="wall-head__kicker">VINYL WALL · NETEASE PLAYLIST</text>
 				<text class="wall-head__title">二次元唱片墙</text>
 				<text class="wall-head__sub">流行 ACG OST · 共 {{ total }} 张 · 点封面即播</text>
 			</view>
@@ -38,7 +38,7 @@
 		</view>
 
 		<!-- ===== 骨架屏 ===== -->
-		<view v-if="loading && !list.length" class="grid">
+		<view v-if="loading && !list.length" class="grid grid--sk">
 			<view v-for="n in 9" :key="n" class="sk">
 				<view class="sk__cover"></view>
 				<view class="sk__line"></view>
@@ -49,26 +49,24 @@
 		<!-- ===== 空态 ===== -->
 		<empty-state v-else-if="!loading && !list.length" icon="💿" title="这面墙暂时是空的" desc="换个关键词或筛选条件，或者重置全部筛选" actionText="重置筛选" @action="resetFilters" />
 
-		<!-- ===== 唱片墙：按分类分区的整齐 3 列陈列 ===== -->
+		<!-- ===== 唱片墙：按分类分区的 3 列陈列 ===== -->
 		<view v-else class="sections">
-			<view v-for="g in groups" :key="g.name" class="group">
+			<view v-for="(g, gi) in groups" :key="g.name" class="group">
 				<view class="group__head">
+					<text class="group__no">{{ String(gi + 1).padStart(2, '0') }}</text>
 					<text class="group__name">{{ g.name }}</text>
-					<text class="group__count">{{ g.items.length }} 张</text>
+					<text class="group__count">{{ g.items.length }} TRACKS</text>
 					<view class="group__rule"></view>
 				</view>
 				<view class="grid">
 					<view v-for="row in g.items" :key="row.item._id" class="cell" :class="{ 'cell--playing': nowId === row.item._id && nowPlaying }" hover-class="cell--hover" @tap="openPlayer(row.index)">
 						<view class="cell__cover-wrap">
-							<image v-if="row.item.cover" class="cell__cover" :src="row.item.cover" mode="aspectFill" />
+							<image v-if="row.item.cover" class="cell__cover" :src="row.item.cover" mode="aspectFill" lazy-load />
 							<view v-else class="cell__cover cell__cover--fallback"><text>{{ (row.item.title || 'ACG').slice(0, 2) }}</text></view>
 							<view v-if="nowId === row.item._id" class="cell__now">
 								<view class="cell__eq" :class="{ 'cell__eq--paused': !nowPlaying }">
 									<view class="cell__eq-bar" v-for="n in 3" :key="n"></view>
 								</view>
-							</view>
-							<view class="cell__play">
-								<text class="cell__play-icon">▶</text>
 							</view>
 						</view>
 						<text class="cell__title ellipsis">{{ row.item.title }}</text>
@@ -77,14 +75,14 @@
 				</view>
 			</view>
 
-			<view v-if="loadingMore" class="loadmore"><text>加载更多唱片…</text></view>
-			<view v-else-if="!hasMore && list.length" class="loadmore"><text>— 已到墙底 · 共 {{ total }} 张 —</text></view>
+			<view v-if="list.length" class="wall-end"><text>{{ total }} TRACKS · 已到墙底</text></view>
 		</view>
 
 		<!-- 排序弹层 -->
 		<uni-popup ref="sortPopup" type="bottom" background-color="transparent" @change="onPopupChange">
 			<view class="sheet">
 				<view class="sheet__bar"></view>
+				<text class="sheet__label">SORT BY</text>
 				<text class="sheet__title">排序方式</text>
 				<view v-for="s in ALBUM_SORTS" :key="s.key" class="sheet__item" :class="{ 'sheet__item--on': sort === s.key }" @tap="chooseSort(s.key)">
 					<text>{{ s.label }}</text>
@@ -101,26 +99,21 @@
 
 <script setup>
 /**
- * 二次元唱片墙 · 陈列架版（Lovable 暖纸风格）
- * 摆放逻辑重构：
- *   - 不再把封套、探出黑胶、播放三角混排；改为「按分类分区的 3 列等宽方形封面网格」
- *   - 每个分类一条细线标题（分类名 + 张数），格子内只有封面 + 标题 + 歌手，视觉整齐统一
- *   - 正在播放的那一张在封面右上角显示 3 格律动条 + 深色播放标记
+ * 二次元唱片墙 · 分类陈列架（Anthropic 编辑排版风）
+ * - 一次拉取全部匹配唱片（列表接口只返回轻量字段），按分类分区后一次性完整呈现，不再依赖触底分页
+ * - 3 列等宽方形封面网格 + 4px 圆角 + 发丝线分隔，正在播放的封面显示墨色描边与律动条
+ * - 封面图片懒加载，187 张封面不再阻塞首屏
  * 播放：接入 common/player.js 全局单例，点封面即 playQueue(list, index) + 展开全屏黑胶，切页不中断
- * 保留：搜索 / 分类 / 年份 / 排序 / 分页 / 下拉刷新
  */
-import { ref, computed, watch, nextTick } from 'vue'
-import { onLoad, onShow, onReachBottom, onPullDownRefresh } from '@dcloudio/uni-app'
+import { ref, computed, watch } from 'vue'
+import { onLoad, onShow, onPullDownRefresh } from '@dcloudio/uni-app'
 import { callApi } from '@/common/api.js'
-import { ALBUM_CATEGORIES, YEAR_RANGES, ALBUM_SORTS, PAGE_SIZE, sortLabel } from '@/common/constants.js'
+import { ALBUM_CATEGORIES, YEAR_RANGES, ALBUM_SORTS, sortLabel } from '@/common/constants.js'
 import { playerState, currentTrack, playQueue, openFull, setActivePage } from '@/common/player.js'
 
 const list = ref([])
 const total = ref(0)
-const page = ref(1)
-const hasMore = ref(false)
 const loading = ref(true)
-const loadingMore = ref(false)
 
 const keyword = ref('')
 const category = ref('')
@@ -151,12 +144,13 @@ const groups = computed(() => {
 	return names.map((name) => ({ name, items: buckets[name] }))
 })
 
-function buildParams(pg) {
+function buildParams() {
 	const yr = YEAR_RANGES[yearIdx.value] || YEAR_RANGES[0]
 	return {
 		type: 'album',
-		page: pg,
-		pageSize: PAGE_SIZE,
+		page: 1,
+		// 唱片总量约 187 张，一次取全，避免分页导致分类区块重复/加载不全
+		pageSize: 500,
 		keyword: keyword.value.trim(),
 		category: category.value,
 		yearFrom: yr.min,
@@ -165,34 +159,29 @@ function buildParams(pg) {
 	}
 }
 
-async function fetchList(reset = true) {
-	if (reset) {
-		loading.value = true
-		page.value = 1
-	} else {
-		loadingMore.value = true
-	}
+let reqSeq = 0
+async function fetchList() {
+	const seq = ++reqSeq
+	loading.value = true
 	try {
-		const targetPage = reset ? 1 : page.value + 1
-		const res = await callApi('list', buildParams(targetPage))
-		const rows = (res && res.list) || []
-		if (reset) list.value = rows
-		else list.value = list.value.concat(rows)
+		const res = await callApi('list', buildParams())
+		if (seq !== reqSeq) return
+		list.value = (res && res.list) || []
 		total.value = (res && res.total) || 0
-		hasMore.value = !!(res && res.hasMore)
-		page.value = targetPage
+		dirty.value = false
 	} catch (e) {
+		if (seq !== reqSeq) return
 		console.warn('[album list] fetch failed:', e)
-		if (reset) { list.value = []; total.value = 0; hasMore.value = false }
+		list.value = []
+		total.value = 0
 		uni.showToast({ title: '加载失败，请稍后重试', icon: 'none' })
 	} finally {
-		loading.value = false
-		loadingMore.value = false
+		if (seq === reqSeq) loading.value = false
 	}
 }
 
 function applyFilters() {
-	fetchList(true)
+	fetchList()
 }
 
 function clearKeyword() {
@@ -265,24 +254,19 @@ function playRandom() {
 watch([keyword, category, yearIdx, sort], () => { dirty.value = true })
 
 onLoad(() => {
-	fetchList(true)
+	fetchList()
 })
 
 onShow(() => {
 	setActivePage('album')
 	if (dirty.value) {
 		dirty.value = false
-		fetchList(true)
+		fetchList()
 	}
 })
 
-onReachBottom(() => {
-	if (loading.value || loadingMore.value || !hasMore.value) return
-	fetchList(false)
-})
-
 onPullDownRefresh(async () => {
-	await fetchList(true)
+	await fetchList()
 	uni.stopPullDownRefresh()
 })
 </script>
@@ -290,10 +274,10 @@ onPullDownRefresh(async () => {
 <style scoped>
 .wall-page {
 	min-height: 100vh;
-	background-color: #f7f4ed;
-	padding: 12rpx 32rpx 340rpx;
+	background-color: #faf9f5;
+	padding: 16rpx 40rpx 360rpx;
 	box-sizing: border-box;
-	color: #1c1c1c;
+	color: #141413;
 }
 
 /* ===== 头部 ===== */
@@ -301,7 +285,8 @@ onPullDownRefresh(async () => {
 	display: flex;
 	align-items: flex-end;
 	justify-content: space-between;
-	padding: 12rpx 4rpx 28rpx;
+	padding: 12rpx 0 32rpx;
+	border-bottom: 1rpx solid #dedcd1;
 }
 
 .wall-head__left {
@@ -312,25 +297,25 @@ onPullDownRefresh(async () => {
 }
 
 .wall-head__kicker {
-	font-size: 20rpx;
-	font-weight: 600;
+	font-family: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+	font-size: 19rpx;
 	letter-spacing: 2.5rpx;
-	color: #5f5f5d;
+	color: #5e5d59;
 }
 
 .wall-head__title {
-	margin-top: 10rpx;
-	font-size: 56rpx;
-	font-weight: 600;
-	letter-spacing: -1.8rpx;
-	line-height: 1.1;
-	color: #1c1c1c;
+	margin-top: 14rpx;
+	font-size: 58rpx;
+	font-weight: 700;
+	letter-spacing: -1rpx;
+	line-height: 1.08;
+	color: #141413;
 }
 
 .wall-head__sub {
-	margin-top: 12rpx;
-	font-size: 23rpx;
-	color: #5f5f5d;
+	margin-top: 14rpx;
+	font-size: 24rpx;
+	color: #5e5d59;
 }
 
 .wall-head__random {
@@ -339,15 +324,14 @@ onPullDownRefresh(async () => {
 	display: flex;
 	align-items: center;
 	gap: 6rpx;
-	height: 68rpx;
-	padding: 0 26rpx;
-	border-radius: 999rpx;
-	background-color: #1c1c1c;
-	color: #fcfbf8;
-	font-size: 23rpx;
-	font-weight: 600;
+	height: 60rpx;
+	padding: 0 24rpx;
+	border-radius: 16rpx;
+	background-color: #141413;
+	color: #faf9f5;
+	font-size: 24rpx;
+	font-weight: 400;
 	white-space: nowrap;
-	box-shadow: inset 0 1rpx 0 0 rgba(255, 255, 255, 0.2), inset 0 0 0 1rpx rgba(0, 0, 0, 0.2), 0 2rpx 4rpx 0 rgba(0, 0, 0, 0.05);
 }
 
 .wall-head__random-icon {
@@ -356,58 +340,57 @@ onPullDownRefresh(async () => {
 }
 
 .press {
-	opacity: 0.8;
+	opacity: 0.78;
 }
 
 /* ===== 筛选 ===== */
 .filters {
 	display: flex;
 	flex-direction: column;
-	gap: 18rpx;
-	padding-bottom: 8rpx;
+	gap: 16rpx;
+	padding: 24rpx 0 8rpx;
 }
 
 .search {
 	display: flex;
 	align-items: center;
-	height: 84rpx;
-	padding: 0 24rpx;
-	border-radius: 999rpx;
-	background-color: #fcfbf8;
-	border: 1rpx solid #e5e2da;
-	box-shadow: inset 0 2rpx 6rpx rgba(28, 28, 28, 0.04);
+	height: 64rpx;
+	padding: 0 20rpx;
+	border-radius: 16rpx;
+	background-color: #f5f4ed;
+	border: 1rpx solid #e8e6dc;
 	box-sizing: border-box;
 }
 
 .search__icon {
-	font-size: 32rpx;
-	color: #1c1c1c;
-	margin-right: 12rpx;
+	font-size: 28rpx;
+	color: #5e5d59;
+	margin-right: 10rpx;
 	line-height: 1;
 }
 
 .search__input {
 	flex: 1;
 	min-width: 0;
-	height: 84rpx;
+	height: 64rpx;
 	font-size: 25rpx;
-	color: #1c1c1c;
+	color: #141413;
 }
 
 .search__ph {
-	color: rgba(28, 28, 28, 0.38);
+	color: #87867f;
 }
 
 .search__clear {
-	width: 48rpx;
-	height: 48rpx;
+	width: 40rpx;
+	height: 40rpx;
 	border-radius: 50%;
-	background-color: #eceae4;
+	background-color: #e8e6dc;
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	font-size: 26rpx;
-	color: #5f5f5d;
+	font-size: 24rpx;
+	color: #5e5d59;
 	flex-shrink: 0;
 }
 
@@ -443,36 +426,37 @@ onPullDownRefresh(async () => {
 .chip {
 	display: inline-flex;
 	align-items: center;
-	height: 60rpx;
+	height: 56rpx;
 	padding: 0 24rpx;
 	margin-right: 12rpx;
 	border-radius: 999rpx;
-	background-color: #f7f4ed;
-	border: 1rpx solid #eceae4;
-	font-size: 23rpx;
-	color: #5f5f5d;
-	font-weight: 600;
+	background-color: #f5f4ed;
+	border: 1rpx solid #e8e6dc;
+	font-size: 24rpx;
+	color: #30302e;
+	font-weight: 400;
 	vertical-align: middle;
 	box-sizing: border-box;
 	white-space: nowrap;
 }
 
 .chip--sm {
-	height: 54rpx;
+	height: 52rpx;
 	padding: 0 20rpx;
-	font-size: 21rpx;
+	font-size: 22rpx;
 }
 
 .chip--active {
-	background-color: #1c1c1c;
-	border-color: #1c1c1c;
-	color: #fcfbf8;
-	box-shadow: inset 0 1rpx 0 0 rgba(255, 255, 255, 0.2), 0 2rpx 4rpx rgba(0, 0, 0, 0.06);
+	background-color: #e8e6dc;
+	border-color: #dedcd1;
+	color: #30302e;
+	font-weight: 600;
 }
 
 .chip--sort {
-	border-color: rgba(28, 28, 28, 0.35);
-	color: #1c1c1c;
+	border-color: #c2c0b6;
+	color: #141413;
+	background-color: #faf9f5;
 }
 
 .chip__caret {
@@ -482,44 +466,47 @@ onPullDownRefresh(async () => {
 
 /* ===== 分区 ===== */
 .sections {
-	margin-top: 10rpx;
+	margin-top: 8rpx;
 }
 
 .group {
-	margin-top: 26rpx;
+	margin-top: 36rpx;
 }
 
 .group__head {
 	display: flex;
-	align-items: center;
+	align-items: baseline;
 	gap: 12rpx;
 	margin-bottom: 20rpx;
-	padding: 0 2rpx;
+	padding-bottom: 14rpx;
+	border-bottom: 1rpx solid #dedcd1;
+}
+
+.group__no {
+	font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+	font-size: 20rpx;
+	color: #87867f;
 }
 
 .group__name {
-	font-size: 30rpx;
-	font-weight: 600;
-	letter-spacing: -0.6rpx;
-	color: #1c1c1c;
+	font-size: 32rpx;
+	font-weight: 700;
+	letter-spacing: -0.4rpx;
+	color: #141413;
 	white-space: nowrap;
 }
 
 .group__count {
-	font-size: 20rpx;
-	color: #5f5f5d;
-	padding: 2rpx 12rpx;
-	border-radius: 999rpx;
-	border: 1rpx solid #eceae4;
-	background-color: #fcfbf8;
+	font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+	font-size: 19rpx;
+	letter-spacing: 1rpx;
+	color: #87867f;
 	white-space: nowrap;
+	margin-left: auto;
 }
 
 .group__rule {
-	flex: 1;
-	height: 1rpx;
-	background-color: #e5e2da;
-	min-width: 20rpx;
+	display: none;
 }
 
 /* ===== 3 列整齐陈列 ===== */
@@ -527,6 +514,10 @@ onPullDownRefresh(async () => {
 	display: grid;
 	grid-template-columns: repeat(3, 1fr);
 	gap: 26rpx 16rpx;
+}
+
+.grid--sk {
+	margin-top: 36rpx;
 }
 
 .cell {
@@ -537,24 +528,23 @@ onPullDownRefresh(async () => {
 }
 
 .cell--hover {
-	opacity: 0.82;
+	opacity: 0.78;
 }
 
 .cell__cover-wrap {
 	position: relative;
 	width: 100%;
 	padding-top: 100%;
-	border-radius: 18rpx;
+	border-radius: 8rpx;
 	overflow: hidden;
-	border: 1rpx solid #eceae4;
-	background-color: #eceae4;
-	box-shadow: 0 4rpx 12rpx rgba(28, 28, 28, 0.06);
+	border: 1rpx solid #dedcd1;
+	background-color: #e8e6dc;
 	box-sizing: border-box;
 }
 
 .cell--playing .cell__cover-wrap {
-	border-color: #1c1c1c;
-	box-shadow: 0 0 0 2rpx rgba(28, 28, 28, 0.14), 0 8rpx 20rpx rgba(28, 28, 28, 0.14);
+	border-color: #141413;
+	box-shadow: inset 0 0 0 2rpx #141413;
 }
 
 .cell__cover {
@@ -570,20 +560,20 @@ onPullDownRefresh(async () => {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	background: linear-gradient(135deg, #f6c4a8, #f2ddb0 55%, #b9cdf2);
+	background: linear-gradient(135deg, #e8e6dc, #f5f4ed);
 	font-size: 30rpx;
 	font-weight: 600;
-	color: #1c1c1c;
+	color: #141413;
 }
 
 .cell__now {
 	position: absolute;
-	left: 10rpx;
-	top: 10rpx;
-	height: 34rpx;
+	left: 8rpx;
+	top: 8rpx;
+	height: 32rpx;
 	padding: 0 10rpx;
-	border-radius: 999rpx;
-	background-color: #1c1c1c;
+	border-radius: 8rpx;
+	background-color: #141413;
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -600,7 +590,7 @@ onPullDownRefresh(async () => {
 	width: 4rpx;
 	height: 18rpx;
 	border-radius: 2rpx;
-	background-color: #fcfbf8;
+	background-color: #faf9f5;
 	transform-origin: 50% 100%;
 	animation: cell-eq 0.7s ease-in-out infinite alternate;
 }
@@ -618,40 +608,18 @@ onPullDownRefresh(async () => {
 	100% { transform: scaleY(1); }
 }
 
-.cell__play {
-	position: absolute;
-	right: 10rpx;
-	bottom: 10rpx;
-	width: 44rpx;
-	height: 44rpx;
-	border-radius: 50%;
-	background-color: rgba(252, 251, 248, 0.92);
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	opacity: 0;
-	transition: opacity 0.2s ease;
-}
-
-.cell__play-icon {
-	font-size: 18rpx;
-	color: #1c1c1c;
-	margin-left: 2rpx;
-}
-
 .cell__title {
 	margin-top: 12rpx;
 	font-size: 24rpx;
 	font-weight: 600;
-	letter-spacing: -0.3rpx;
-	color: #1c1c1c;
+	color: #141413;
 	line-height: 1.35;
 }
 
 .cell__artist {
 	margin-top: 4rpx;
-	font-size: 20rpx;
-	color: #5f5f5d;
+	font-size: 21rpx;
+	color: #5e5d59;
 	line-height: 1.35;
 }
 
@@ -663,16 +631,16 @@ onPullDownRefresh(async () => {
 .sk__cover {
 	width: 100%;
 	padding-top: 100%;
-	border-radius: 18rpx;
-	background-color: #eceae4;
+	border-radius: 8rpx;
+	background-color: #e8e6dc;
 	animation: sk-pulse 1.4s ease-in-out infinite;
 }
 
 .sk__line {
 	margin-top: 12rpx;
 	height: 22rpx;
-	border-radius: 6rpx;
-	background-color: #eceae4;
+	border-radius: 4rpx;
+	background-color: #e8e6dc;
 	animation: sk-pulse 1.4s ease-in-out infinite;
 }
 
@@ -687,37 +655,50 @@ onPullDownRefresh(async () => {
 	50% { opacity: 0.55; }
 }
 
-/* ===== 底部加载 ===== */
-.loadmore {
-	padding: 48rpx 0 8rpx;
+/* ===== 底部 ===== */
+.wall-end {
+	padding: 56rpx 0 8rpx;
 	text-align: center;
-	font-size: 22rpx;
-	color: rgba(28, 28, 28, 0.42);
+	font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+	font-size: 19rpx;
+	letter-spacing: 2rpx;
+	color: #87867f;
 }
 
 /* ===== 排序弹层 ===== */
 .sheet {
-	background-color: #f7f4ed;
+	background-color: #faf9f5;
 	border-radius: 32rpx 32rpx 0 0;
-	padding: 20rpx 36rpx calc(36rpx + env(safe-area-inset-bottom));
-	border-top: 1rpx solid #eceae4;
+	padding: 20rpx 40rpx calc(36rpx + env(safe-area-inset-bottom));
+	border-top: 1rpx solid #dedcd1;
+	max-height: 76vh;
+	overflow-y: auto;
+	box-sizing: border-box;
 }
 
 .sheet__bar {
-	width: 72rpx;
+	width: 64rpx;
 	height: 8rpx;
 	border-radius: 999rpx;
-	background-color: #d6d3cc;
+	background-color: #c2c0b6;
 	margin: 0 auto 24rpx;
+}
+
+.sheet__label {
+	display: block;
+	font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+	font-size: 19rpx;
+	letter-spacing: 2.5rpx;
+	color: #87867f;
 }
 
 .sheet__title {
 	display: block;
-	font-size: 30rpx;
-	font-weight: 600;
+	font-size: 36rpx;
+	font-weight: 700;
 	letter-spacing: -0.6rpx;
-	color: #1c1c1c;
-	margin-bottom: 12rpx;
+	color: #141413;
+	margin: 8rpx 0 16rpx;
 }
 
 .sheet__item {
@@ -725,31 +706,31 @@ onPullDownRefresh(async () => {
 	align-items: center;
 	justify-content: space-between;
 	height: 96rpx;
-	border-bottom: 1rpx solid #eceae4;
+	border-top: 1rpx solid #dedcd1;
 	font-size: 28rpx;
-	color: #5f5f5d;
+	color: #5e5d59;
 }
 
 .sheet__item--on {
-	color: #1c1c1c;
+	color: #141413;
 	font-weight: 600;
 }
 
 .sheet__check {
 	font-size: 30rpx;
-	color: #1c1c1c;
+	color: #141413;
 }
 
 .sheet__cancel {
-	margin-top: 24rpx;
-	height: 88rpx;
-	border-radius: 16rpx;
-	border: 1rpx solid rgba(28, 28, 28, 0.35);
+	margin-top: 28rpx;
+	height: 80rpx;
+	border-radius: 20rpx;
+	background-color: #e8e6dc;
+	border: 1rpx solid #dedcd1;
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	font-size: 27rpx;
-	font-weight: 600;
-	color: #1c1c1c;
+	color: #30302e;
 }
 </style>

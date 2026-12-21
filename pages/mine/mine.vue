@@ -111,7 +111,7 @@
 
 <script setup>
 /**
- * 我的柜子（Lovable 暖纸风格）：本地匿名身份、昵称编辑、数据统计、我的发布 / 我的收藏（心愿单）
+ * 我的柜子（Anthropic 编辑排版风）：本地匿名身份、昵称编辑、数据统计、我的发布 / 我的收藏（心愿单）
  */
 import { ref, computed } from 'vue'
 import { onShow } from '@dcloudio/uni-app'
@@ -216,10 +216,10 @@ function saveNick() {
 <style scoped>
 .mine-page {
 	min-height: 100vh;
-	background-color: #f7f4ed;
+	background-color: #faf9f5;
 	padding: 20rpx 32rpx 340rpx;
 	box-sizing: border-box;
-	color: #1c1c1c;
+	color: #141413;
 }
 
 .press {
@@ -230,11 +230,9 @@ function saveNick() {
 .profile {
 	display: flex;
 	align-items: center;
-	padding: 34rpx 30rpx;
-	border-radius: 28rpx;
-	background: linear-gradient(135deg, #fdf1e4 0%, #fcfbf8 55%, #eef3fb 100%);
-	border: 1rpx solid #eceae4;
-	box-shadow: 0 6rpx 18rpx rgba(28, 28, 28, 0.05);
+	padding: 36rpx 32rpx;
+	border-radius: 32rpx;
+	background-color: #f5f4ed;
 }
 
 .profile__avatar {
@@ -248,10 +246,9 @@ function saveNick() {
 	justify-content: center;
 	font-size: 46rpx;
 	font-weight: 600;
-	color: #fcfbf8;
-	background-color: #1c1c1c;
-	border: 4rpx solid #fcfbf8;
-	box-shadow: inset 0 1rpx 0 0 rgba(255, 255, 255, 0.2), 0 8rpx 18rpx rgba(28, 28, 28, 0.18);
+	color: #f5f4ed;
+	background-color: #141413;
+	border: 4rpx solid #f5f4ed;
 }
 
 .profile__main {
@@ -271,7 +268,7 @@ function saveNick() {
 	font-size: 38rpx;
 	font-weight: 600;
 	letter-spacing: -1rpx;
-	color: #1c1c1c;
+	color: #141413;
 	line-height: 1.3;
 }
 
@@ -279,18 +276,18 @@ function saveNick() {
 	flex-shrink: 0;
 	font-size: 21rpx;
 	font-weight: 600;
-	color: #1c1c1c;
+	color: #141413;
 	padding: 8rpx 20rpx;
 	border-radius: 999rpx;
-	border: 1rpx solid rgba(28, 28, 28, 0.4);
-	background-color: #fcfbf8;
+	border: 1rpx solid rgba(20, 20, 19, 0.4);
+	background-color: #f5f4ed;
 	white-space: nowrap;
 }
 
 .profile__id {
 	margin-top: 12rpx;
 	font-size: 21rpx;
-	color: #5f5f5d;
+	color: #5e5d59;
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
@@ -309,15 +306,15 @@ function saveNick() {
 	flex-direction: column;
 	padding: 28rpx 26rpx;
 	border-radius: 24rpx;
-	background-color: #fcfbf8;
-	border: 1rpx solid #eceae4;
+	background-color: #f5f4ed;
+	border: 1rpx solid #e8e6dc;
 }
 
 .stat-card__num {
 	font-size: 50rpx;
 	font-weight: 600;
 	letter-spacing: -1.4rpx;
-	color: #1c1c1c;
+	color: #141413;
 	line-height: 1.1;
 	font-variant-numeric: tabular-nums;
 }
@@ -325,7 +322,7 @@ function saveNick() {
 .stat-card__label {
 	margin-top: 10rpx;
 	font-size: 22rpx;
-	color: #5f5f5d;
+	color: #5e5d59;
 }
 
 /* ===== 切换 ===== */
@@ -333,7 +330,7 @@ function saveNick() {
 	display: flex;
 	padding: 8rpx;
 	border-radius: 999rpx;
-	background-color: #eceae4;
+	background-color: #e8e6dc;
 	margin: 28rpx 0 24rpx;
 }
 
@@ -346,14 +343,13 @@ function saveNick() {
 	justify-content: center;
 	font-size: 24rpx;
 	font-weight: 600;
-	color: #5f5f5d;
+	color: #5e5d59;
 	white-space: nowrap;
 }
 
 .seg__item--on {
-	background-color: #1c1c1c;
-	color: #fcfbf8;
-	box-shadow: inset 0 1rpx 0 0 rgba(255, 255, 255, 0.2), 0 2rpx 6rpx rgba(0, 0, 0, 0.14);
+	background-color: #141413;
+	color: #f5f4ed;
 }
 
 .loading-tip {
@@ -364,15 +360,15 @@ function saveNick() {
 	gap: 18rpx;
 	padding: 120rpx 0;
 	font-size: 24rpx;
-	color: #5f5f5d;
+	color: #5e5d59;
 }
 
 .loading-tip__spinner {
 	width: 44rpx;
 	height: 44rpx;
 	border-radius: 50%;
-	border: 4rpx solid #e5e2da;
-	border-top-color: #1c1c1c;
+	border: 4rpx solid #dedcd1;
+	border-top-color: #141413;
 	animation: spin 0.8s linear infinite;
 }
 
@@ -382,17 +378,17 @@ function saveNick() {
 
 /* ===== 昵称编辑弹层 ===== */
 .edit-sheet {
-	background-color: #f7f4ed;
+	background-color: #faf9f5;
 	border-radius: 32rpx 32rpx 0 0;
 	padding: 20rpx 36rpx calc(36rpx + env(safe-area-inset-bottom));
-	border-top: 1rpx solid #eceae4;
+	border-top: 1rpx solid #e8e6dc;
 }
 
 .edit-sheet__bar {
 	width: 72rpx;
 	height: 8rpx;
 	border-radius: 999rpx;
-	background-color: #d6d3cc;
+	background-color: #c2c0b6;
 	margin: 0 auto 24rpx;
 }
 
@@ -400,7 +396,7 @@ function saveNick() {
 	font-size: 32rpx;
 	font-weight: 600;
 	letter-spacing: -0.6rpx;
-	color: #1c1c1c;
+	color: #141413;
 	margin-bottom: 24rpx;
 }
 
@@ -408,15 +404,15 @@ function saveNick() {
 	height: 88rpx;
 	padding: 0 26rpx;
 	border-radius: 18rpx;
-	background-color: #fcfbf8;
-	border: 1rpx solid #e5e2da;
+	background-color: #f5f4ed;
+	border: 1rpx solid #dedcd1;
 	font-size: 27rpx;
-	color: #1c1c1c;
+	color: #141413;
 	box-sizing: border-box;
 }
 
 .input-ph {
-	color: rgba(28, 28, 28, 0.35);
+	color: rgba(20, 20, 19, 0.35);
 }
 
 .edit-sheet__error {
@@ -444,14 +440,13 @@ function saveNick() {
 }
 
 .edit-sheet__btn--ghost {
-	border: 1rpx solid rgba(28, 28, 28, 0.4);
-	color: #1c1c1c;
+	border: 1rpx solid rgba(20, 20, 19, 0.4);
+	color: #141413;
 	background-color: transparent;
 }
 
 .edit-sheet__btn--main {
-	background-color: #1c1c1c;
-	color: #fcfbf8;
-	box-shadow: inset 0 1rpx 0 0 rgba(255, 255, 255, 0.2), inset 0 0 0 1rpx rgba(0, 0, 0, 0.2), 0 2rpx 4rpx 0 rgba(0, 0, 0, 0.05);
+	background-color: #141413;
+	color: #f5f4ed;
 }
 </style>
