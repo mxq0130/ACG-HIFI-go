@@ -77,7 +77,7 @@
 
 <script setup>
 /**
- * 统一搜索页（Lovable 暖纸风格）：装备 / 唱片 双集合切换，关键词搜索 + 分页加载
+ * 统一搜索页（Anthropic 编辑排版风）：装备 / 唱片 双集合切换，关键词搜索 + 分页加载
  */
 import { ref, computed } from 'vue'
 import { onLoad, onShow, onReachBottom } from '@dcloudio/uni-app'
@@ -195,10 +195,10 @@ function goDetail(id) {
 <style scoped>
 .search-page {
 	min-height: 100vh;
-	background-color: #f7f4ed;
+	background-color: #faf9f5;
 	padding: 12rpx 32rpx 300rpx;
 	box-sizing: border-box;
-	color: #1c1c1c;
+	color: #141413;
 }
 
 .press {
@@ -209,25 +209,24 @@ function goDetail(id) {
 	position: sticky;
 	top: 0;
 	z-index: 20;
-	background-color: #f7f4ed;
+	background-color: #faf9f5;
 	padding: 8rpx 0 18rpx;
 }
 
 .search {
 	display: flex;
 	align-items: center;
-	height: 88rpx;
-	padding: 0 10rpx 0 26rpx;
-	border-radius: 999rpx;
-	background-color: #fcfbf8;
-	border: 1rpx solid #e5e2da;
-	box-shadow: inset 0 2rpx 6rpx rgba(28, 28, 28, 0.04);
+	height: 76rpx;
+	padding: 0 8rpx 0 24rpx;
+	border-radius: 16rpx;
+	background-color: #f5f4ed;
+	border: 1rpx solid #dedcd1;
 	box-sizing: border-box;
 }
 
 .search__icon {
 	font-size: 34rpx;
-	color: #1c1c1c;
+	color: #141413;
 	margin-right: 12rpx;
 	line-height: 1;
 }
@@ -237,23 +236,23 @@ function goDetail(id) {
 	min-width: 0;
 	height: 88rpx;
 	font-size: 26rpx;
-	color: #1c1c1c;
+	color: #141413;
 }
 
 .search__ph {
-	color: rgba(28, 28, 28, 0.38);
+	color: rgba(20, 20, 19, 0.38);
 }
 
 .search__clear {
 	width: 46rpx;
 	height: 46rpx;
 	border-radius: 50%;
-	background-color: #eceae4;
+	background-color: #e8e6dc;
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	font-size: 26rpx;
-	color: #5f5f5d;
+	color: #5e5d59;
 	flex-shrink: 0;
 	margin-right: 10rpx;
 }
@@ -263,22 +262,21 @@ function goDetail(id) {
 	height: 68rpx;
 	padding: 0 30rpx;
 	border-radius: 999rpx;
-	background-color: #1c1c1c;
-	color: #fcfbf8;
+	background-color: #141413;
+	color: #f5f4ed;
 	font-size: 24rpx;
 	font-weight: 600;
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	white-space: nowrap;
-	box-shadow: inset 0 1rpx 0 0 rgba(255, 255, 255, 0.2), 0 2rpx 4rpx rgba(0, 0, 0, 0.08);
 }
 
 .seg {
 	display: flex;
 	padding: 8rpx;
 	border-radius: 999rpx;
-	background-color: #eceae4;
+	background-color: #e8e6dc;
 	margin-top: 18rpx;
 }
 
@@ -291,14 +289,13 @@ function goDetail(id) {
 	justify-content: center;
 	font-size: 25rpx;
 	font-weight: 600;
-	color: #5f5f5d;
+	color: #5e5d59;
 	white-space: nowrap;
 }
 
 .seg__item--on {
-	background-color: #1c1c1c;
-	color: #fcfbf8;
-	box-shadow: inset 0 1rpx 0 0 rgba(255, 255, 255, 0.2), 0 2rpx 6rpx rgba(0, 0, 0, 0.14);
+	background-color: #141413;
+	color: #f5f4ed;
 }
 
 /* ===== 热门搜索 ===== */
@@ -311,7 +308,7 @@ function goDetail(id) {
 	font-size: 22rpx;
 	font-weight: 600;
 	letter-spacing: 2rpx;
-	color: #5f5f5d;
+	color: #5e5d59;
 	margin-bottom: 20rpx;
 }
 
@@ -323,10 +320,9 @@ function goDetail(id) {
 
 .hot__card {
 	margin-top: 44rpx;
-	padding: 34rpx 30rpx;
-	border-radius: 28rpx;
-	background-color: #fcfbf8;
-	border: 1rpx solid #eceae4;
+	padding: 32rpx;
+	border-radius: 32rpx;
+	background-color: #f5f4ed;
 	display: flex;
 	flex-direction: column;
 	gap: 12rpx;
@@ -336,26 +332,26 @@ function goDetail(id) {
 	font-size: 32rpx;
 	font-weight: 600;
 	letter-spacing: -0.6rpx;
-	color: #1c1c1c;
+	color: #141413;
 }
 
 .hot__card-desc {
 	font-size: 24rpx;
 	line-height: 1.7;
-	color: #5f5f5d;
+	color: #5e5d59;
 }
 
 /* ===== 结果 ===== */
 .result-count {
 	margin: 14rpx 4rpx 22rpx;
 	font-size: 23rpx;
-	color: #5f5f5d;
+	color: #5e5d59;
 }
 
 .result-count__num {
 	font-size: 28rpx;
 	font-weight: 600;
-	color: #1c1c1c;
+	color: #141413;
 	font-variant-numeric: tabular-nums;
 }
 
@@ -367,7 +363,7 @@ function goDetail(id) {
 	padding: 26rpx 0 8rpx;
 	text-align: center;
 	font-size: 22rpx;
-	color: rgba(28, 28, 28, 0.42);
+	color: rgba(20, 20, 19, 0.42);
 }
 
 /* ===== 骨架屏 ===== */
@@ -375,9 +371,9 @@ function goDetail(id) {
 	display: flex;
 	align-items: center;
 	padding: 20rpx;
-	background-color: #fcfbf8;
+	background-color: #f5f4ed;
 	border-radius: 24rpx;
-	border: 1rpx solid #eceae4;
+	border: 1rpx solid #e8e6dc;
 	margin-bottom: 20rpx;
 }
 
@@ -385,7 +381,7 @@ function goDetail(id) {
 	width: 152rpx;
 	height: 152rpx;
 	border-radius: 16rpx;
-	background-color: #eceae4;
+	background-color: #e8e6dc;
 	flex-shrink: 0;
 	margin-right: 22rpx;
 	animation: sk-pulse 1.4s ease-in-out infinite;
@@ -399,7 +395,7 @@ function goDetail(id) {
 .sk-card__line {
 	height: 22rpx;
 	border-radius: 6rpx;
-	background-color: #eceae4;
+	background-color: #e8e6dc;
 	margin-bottom: 14rpx;
 	animation: sk-pulse 1.4s ease-in-out infinite;
 }

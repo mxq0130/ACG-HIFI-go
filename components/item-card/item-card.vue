@@ -1,8 +1,8 @@
 <template>
 	<view class="item-card" hover-class="item-card--hover" @tap="onTap">
-		<!-- 封面 -->
+		<!-- 封面（4px 圆角） -->
 		<view class="item-card__cover">
-			<image v-if="item.cover" class="item-card__img" :src="item.cover" mode="aspectFill" />
+			<image v-if="item.cover" class="item-card__img" :src="item.cover" mode="aspectFill" lazy-load />
 			<view v-else class="item-card__fallback">
 				<text class="item-card__fallback-icon">{{ type === 'gear' ? '🎧' : '💿' }}</text>
 				<text class="item-card__fallback-text">{{ fallbackText }}</text>
@@ -14,7 +14,7 @@
 			<view class="item-card__title ellipsis">{{ title }}</view>
 			<view class="item-card__sub ellipsis">{{ sub }}</view>
 			<view class="item-card__meta">
-				<rate-stars :value="stars" :size="22" />
+				<rate-stars :value="stars" :size="20" />
 				<text class="item-card__score">{{ scoreText }}</text>
 				<text class="item-card__dot">·</text>
 				<text class="item-card__likes">♥ {{ item.likes || 0 }}</text>
@@ -34,7 +34,7 @@
 
 <script setup>
 /**
- * ItemCard 通用条目卡片（暖纸风格：奶油底 + 细边框 + 12px 圆角）
+ * ItemCard 通用条目行（Anthropic 编辑风：无卡片盒子，只用顶部发丝线分隔）
  * 复用场景：装备列表 / 搜索结果 / 我的柜子
  */
 import { computed } from 'vue'
@@ -92,35 +92,34 @@ function onTap() {
 <style scoped>
 .item-card {
 	display: flex;
-	align-items: center;
-	padding: 20rpx;
-	background-color: #f7f4ed;
-	border-radius: 24rpx;
-	border: 1rpx solid #eceae4;
-	margin-bottom: 20rpx;
-	transition: border-color 0.15s ease, opacity 0.15s ease;
+	align-items: flex-start;
+	padding: 26rpx 0;
+	background-color: transparent;
+	border-radius: 0;
+	border-top: 1rpx solid #dedcd1;
+	transition: opacity 0.15s ease;
 }
 
 .item-card--hover {
-	border-color: rgba(28, 28, 28, 0.3);
-	opacity: 0.86;
+	opacity: 0.72;
 }
 
 .item-card__cover {
 	position: relative;
-	width: 152rpx;
-	height: 152rpx;
-	border-radius: 16rpx;
+	width: 144rpx;
+	height: 144rpx;
+	border-radius: 8rpx;
 	overflow: hidden;
 	flex-shrink: 0;
-	margin-right: 22rpx;
-	border: 1rpx solid #eceae4;
-	background-color: #eceae4;
+	margin-right: 24rpx;
+	border: 1rpx solid #dedcd1;
+	background-color: #e8e6dc;
 }
 
 .item-card__img {
 	width: 100%;
 	height: 100%;
+	display: block;
 }
 
 .item-card__fallback {
@@ -130,18 +129,18 @@ function onTap() {
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
-	background-color: #eceae4;
+	background-color: #e8e6dc;
 }
 
 .item-card__fallback-icon {
-	font-size: 44rpx;
+	font-size: 40rpx;
 	line-height: 1;
 }
 
 .item-card__fallback-text {
 	margin-top: 6rpx;
-	font-size: 20rpx;
-	color: rgba(28, 28, 28, 0.6);
+	font-size: 19rpx;
+	color: #5e5d59;
 	font-weight: 600;
 	letter-spacing: 1rpx;
 }
@@ -154,14 +153,14 @@ function onTap() {
 .item-card__title {
 	font-size: 30rpx;
 	font-weight: 600;
-	color: #1c1c1c;
+	color: #141413;
 	line-height: 1.3;
 }
 
 .item-card__sub {
 	margin-top: 6rpx;
 	font-size: 23rpx;
-	color: #5f5f5d;
+	color: #5e5d59;
 }
 
 .item-card__meta {
@@ -174,57 +173,57 @@ function onTap() {
 	margin-left: 10rpx;
 	font-size: 23rpx;
 	font-weight: 600;
-	color: #1c1c1c;
+	color: #141413;
+	font-variant-numeric: tabular-nums;
 }
 
 .item-card__dot {
 	margin: 0 10rpx;
-	color: rgba(28, 28, 28, 0.3);
+	color: #b0aea5;
 }
 
 .item-card__likes {
 	font-size: 22rpx;
-	color: #5f5f5d;
+	color: #5e5d59;
 }
 
 .item-card__tags {
 	margin-top: 12rpx;
 	display: flex;
-	gap: 10rpx;
+	gap: 12rpx;
 	overflow: hidden;
-	max-height: 38rpx;
+	max-height: 36rpx;
 }
 
 .item-card__tag {
-	font-size: 20rpx;
-	color: #5f5f5d;
-	padding: 2rpx 14rpx;
-	border-radius: 999rpx;
-	border: 1rpx solid #eceae4;
+	font-size: 21rpx;
+	color: #5e5d59;
 	white-space: nowrap;
 }
 
 .item-card__side {
-	width: 132rpx;
+	width: 140rpx;
 	flex-shrink: 0;
 	margin-left: 12rpx;
 	display: flex;
 	flex-direction: column;
 	align-items: flex-end;
+	padding-top: 2rpx;
 }
 
 .item-card__side-main {
 	font-size: 27rpx;
 	font-weight: 600;
-	color: #1c1c1c;
+	color: #141413;
 	text-align: right;
+	font-variant-numeric: tabular-nums;
 }
 
 .item-card__side-sub {
 	margin-top: 8rpx;
-	max-width: 132rpx;
+	max-width: 140rpx;
 	font-size: 20rpx;
-	color: rgba(28, 28, 28, 0.45);
+	color: #87867f;
 	text-align: right;
 }
 </style>

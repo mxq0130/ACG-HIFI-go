@@ -10,17 +10,17 @@ onLaunch(() => {
 
 <style>
 /* ============================================================
- * ACG·HIFI·GO Design System — Warm Paper (Lovable-inspired)
- * Cream #f7f4ed · Charcoal #1c1c1c · Border #eceae4
- * 灰阶全部由 #1c1c1c 透明度推导；权重只用 400 / 600；
- * 卡片用 1px 暖边框而非重阴影；深色按钮用内阴影制造触感。
+ * ACG·HIFI·GO Design System — Anthropic Analysis (getdesign.md)
+ * 象牙纸底 #faf9f5 · 燕麦卡片 #f5f4ed · 强燕麦 #e8e6dc · 墨黑 #141413
+ * 发丝线 #dedcd1 分隔，无阴影、无品牌彩色；衬线体陈述句 + 无衬线界面 +
+ * 等宽大写索引小标签；深色 #141413 页脚带。
  * ============================================================ */
 page {
-	background-color: #f7f4ed;
-	color: #1c1c1c;
+	background-color: #faf9f5;
+	color: #141413;
 	font-size: 28rpx;
 	line-height: 1.5;
-	font-family: 'Camera Plain Variable', ui-sans-serif, system-ui, -apple-system, 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', sans-serif;
+	font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', sans-serif;
 	-webkit-font-smoothing: antialiased;
 }
 
@@ -28,10 +28,22 @@ view, text, input, textarea, button, scroll-view, image {
 	box-sizing: border-box;
 }
 
+/* 衬线体：陈述句 / 长文阅读 / 引用 */
+.serif {
+	font-family: 'Source Serif 4', Georgia, 'Noto Serif SC', 'Songti SC', 'STSong', serif;
+}
+
+/* 等宽大写索引标签 */
+.mono {
+	font-family: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+	text-transform: uppercase;
+	letter-spacing: 2rpx;
+}
+
 .page {
 	min-height: 100vh;
-	padding: 28rpx 32rpx 96rpx;
-	background-color: #f7f4ed;
+	padding: 28rpx 40rpx 96rpx;
+	background-color: #faf9f5;
 	box-sizing: border-box;
 }
 
@@ -39,33 +51,29 @@ view, text, input, textarea, button, scroll-view, image {
 	padding-bottom: 72rpx;
 }
 
-/* 卡片：与页面同底，仅用暖色细边框界定 */
+/* 卡片：燕麦色填充，无阴影、无重边框 */
 .card {
-	background-color: #f7f4ed;
+	background-color: #f5f4ed;
 	border-radius: 24rpx;
-	border: 1rpx solid #eceae4;
+	border: 1rpx solid #e8e6dc;
 }
 
 .text-sub {
-	color: #5f5f5d;
+	color: #5e5d59;
 }
 
 .text-muted {
-	color: rgba(28, 28, 28, 0.4);
+	color: #87867f;
 }
 
-.text-gold {
-	color: #1c1c1c;
-	font-weight: 600;
-}
-
+.text-gold,
 .text-accent {
-	color: #1c1c1c;
+	color: #141413;
 	font-weight: 600;
 }
 
 .grad-text {
-	color: #1c1c1c;
+	color: #141413;
 }
 
 .ellipsis {
@@ -82,25 +90,25 @@ view, text, input, textarea, button, scroll-view, image {
 	-webkit-box-orient: vertical;
 }
 
-/* 标签芯片：暖色描边药丸 */
+/* 标签芯片：28px 药丸，燕麦底 + 发丝线 */
 .chip {
 	display: inline-flex;
 	align-items: center;
-	padding: 10rpx 26rpx;
+	padding: 10rpx 24rpx;
 	border-radius: 999rpx;
-	background-color: #f7f4ed;
-	color: rgba(28, 28, 28, 0.82);
+	background-color: #f5f4ed;
+	color: #30302e;
 	font-size: 24rpx;
-	border: 1rpx solid #eceae4;
+	border: 1rpx solid #e8e6dc;
 	white-space: nowrap;
 	line-height: 1.4;
 	font-weight: 400;
 }
 
 .chip--active {
-	background-color: #1c1c1c;
-	border-color: #1c1c1c;
-	color: #fcfbf8;
+	background-color: #e8e6dc;
+	border-color: #dedcd1;
+	color: #30302e;
 	font-weight: 600;
 }
 
@@ -109,33 +117,34 @@ view, text, input, textarea, button, scroll-view, image {
 	font-size: 20rpx;
 }
 
-/* 按钮：深色实心按钮带标志性内阴影 */
+/* 按钮：36px 高、10px 圆角、纯平色块 */
 .btn {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	height: 88rpx;
-	border-radius: 16rpx;
-	font-size: 30rpx;
-	font-weight: 600;
+	height: 80rpx;
+	border-radius: 20rpx;
+	font-size: 28rpx;
+	font-weight: 400;
 	line-height: 1;
 }
 
 .btn--primary {
-	background-color: #1c1c1c;
-	color: #fcfbf8;
-	box-shadow: inset 0 1rpx 0 0 rgba(255, 255, 255, 0.2), inset 0 0 0 1rpx rgba(0, 0, 0, 0.2), 0 2rpx 4rpx 0 rgba(0, 0, 0, 0.05);
+	background-color: #141413;
+	color: #faf9f5;
+	border: 1rpx solid #141413;
 }
 
 .btn--ghost {
 	background-color: transparent;
-	color: #1c1c1c;
-	border: 1rpx solid rgba(28, 28, 28, 0.4);
+	color: #141413;
+	border: 1rpx solid #c2c0b6;
 }
 
 .btn--cream {
-	background-color: #eceae4;
-	color: #1c1c1c;
+	background-color: #e8e6dc;
+	color: #30302e;
+	border: 1rpx solid #dedcd1;
 }
 
 .btn--danger {
@@ -157,42 +166,48 @@ view, text, input, textarea, button, scroll-view, image {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	margin: 48rpx 4rpx 20rpx;
+	margin: 48rpx 0 20rpx;
 }
 
 .section-head__title {
 	font-size: 36rpx;
-	font-weight: 600;
-	letter-spacing: -1rpx;
-	color: #1c1c1c;
+	font-weight: 700;
+	letter-spacing: -0.4rpx;
+	color: #141413;
 }
 
 .section-head__more {
 	font-size: 24rpx;
-	color: #5f5f5d;
+	color: #5e5d59;
 }
 
-/* 悬浮发布按钮：深色圆形 + 内阴影 */
+/* 悬浮发布按钮：墨黑方块（10px 圆角） */
 .fab {
 	position: fixed;
 	right: 36rpx;
 	bottom: 148rpx;
-	width: 108rpx;
-	height: 108rpx;
-	border-radius: 50%;
-	background-color: #1c1c1c;
+	width: 100rpx;
+	height: 100rpx;
+	border-radius: 20rpx;
+	background-color: #141413;
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	box-shadow: inset 0 1rpx 0 0 rgba(255, 255, 255, 0.2), inset 0 0 0 1rpx rgba(0, 0, 0, 0.2), 0 8rpx 24rpx rgba(0, 0, 0, 0.12);
 	z-index: 50;
 }
 
 .fab__plus {
-	color: #fcfbf8;
-	font-size: 60rpx;
+	color: #faf9f5;
+	font-size: 52rpx;
 	font-weight: 400;
 	line-height: 1;
-	margin-top: -6rpx;
+	margin-top: -4rpx;
 }
+
+/* #ifdef H5 */
+/* 底部弹层（品牌筛选 / 排序 / 昵称编辑）必须盖过原生 tabBar（uni-tabbar z-index: 998） */
+.uni-popup {
+	z-index: 9999 !important;
+}
+/* #endif */
 </style>

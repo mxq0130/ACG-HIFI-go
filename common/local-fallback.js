@@ -50,6 +50,16 @@ function sortList(list, type, sort) {
 	return by((a, b) => b.createdAt - a.createdAt)
 }
 
+function liteRow(item, type) {
+	// 列表只返回展示所需字段，剔除歌词 / 频响数组 / 长点评等大字段，避免列表传输与渲染卡顿
+	if (type === 'album') {
+		const { lyrics, review, ...rest } = item
+		return rest
+	}
+	const { fr, specs, review, ...rest } = item
+	return rest
+}
+
 function localCall(action, p = {}) {
 	const type = p.type === 'album' ? 'album' : 'gear'
 	const col = colOf(type)
@@ -69,9 +79,9 @@ function localCall(action, p = {}) {
 		})
 		list = sortList(list, type, p.sort)
 		const page = Math.max(1, parseInt(p.page, 10) || 1)
-		const pageSize = Math.min(30, Math.max(1, parseInt(p.pageSize, 10) || 8))
+		const pageSize = Math.min(500, Math.max(1, parseInt(p.pageSize, 10) || 8))
 		const rows = list.slice((page - 1) * pageSize, page * pageSize)
-		return { code: 0, data: { list: clone(rows), total: list.length, page, pageSize, hasMore: page * pageSize < list.length } }
+		return { code: 0, data: { list: clone(rows.map((it) => liteRow(it, type))), total: list.length, page, pageSize, hasMore: page * pageSize < list.length } }
 	}
 	if (action === 'overview') {
 		const likes = db.gears.concat(db.albums).reduce((a, b) => a + (Number(b.likes) || 0), 0)

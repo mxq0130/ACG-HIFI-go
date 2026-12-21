@@ -1,12 +1,5 @@
 <template>
 	<view class="ol">
-		<!-- ===== 固定背景：暖纸底 + 随滚动柔和流动的暖色晕染 ===== -->
-		<view class="ol__bg">
-			<view class="ol__wash ol__wash--a" :style="washStyle.a"></view>
-			<view class="ol__wash ol__wash--b" :style="washStyle.b"></view>
-			<view class="ol__wash ol__wash--c" :style="washStyle.c"></view>
-		</view>
-
 		<!-- ===== 贯穿全卷的黑胶唱片（一镜到底的「镜头主体」） ===== -->
 		<view class="ol__orb" :style="orbStyle">
 			<view class="ol__disc">
@@ -34,30 +27,30 @@
 		<view id="sec0" class="ol-sec ol-sec--hero" :class="{ 'is-on': active === 0 }">
 			<view class="hero-tag">
 				<text class="hero-tag__dot"></text>
-				<text>HIFI × ACG COLLECTION · 2026</text>
+				<text class="mono">HIFI × ACG COLLECTION — 2026</text>
 			</view>
-			<view class="hero-title">
-				<view class="hero-title__line hero-title__line--1">ACG<span class="hero-title__sep">·</span>HIFI</view>
-				<view class="hero-title__line hero-title__line--2"><text class="hero-title__go">GO</text><text class="hero-title__slash">/</text><text class="hero-title__cn">烧友装备库 × 二次元唱片墙</text></view>
+			<view class="hero-statement">
+				<text class="hero-statement__sans">ACG · HIFI GO，</text>
+				<text class="hero-statement__serif serif">一间烧友装备库与一面二次元唱片墙。</text>
 			</view>
-			<view class="hero-desc">
+			<view class="hero-desc serif">
 				<text>用真实频响曲线，读懂每一副耳机；</text>
 				<text>用一张会转的黑胶，安放每一首 ACG。</text>
 			</view>
 			<view class="hero-stats">
 				<view class="hero-stat">
 					<text class="hero-stat__num">{{ shown.gears }}</text>
-					<text class="hero-stat__label">件装备档案</text>
+					<text class="hero-stat__label mono">GEAR · 装备档案</text>
 				</view>
 				<view class="hero-stat__line"></view>
 				<view class="hero-stat">
 					<text class="hero-stat__num">{{ shown.albums }}</text>
-					<text class="hero-stat__label">张上墙唱片</text>
+					<text class="hero-stat__label mono">VINYL · 上墙唱片</text>
 				</view>
 				<view class="hero-stat__line"></view>
 				<view class="hero-stat">
 					<text class="hero-stat__num">{{ shown.likes }}</text>
-					<text class="hero-stat__label">次烧友共鸣</text>
+					<text class="hero-stat__label mono">RESONANCE · 共鸣</text>
 				</view>
 			</view>
 			<view class="hero-scroll" hover-class="hero-scroll--hover" @tap="scrollToSection(1)">
@@ -69,13 +62,10 @@
 		<!-- ================= SECTION 01 · 烧友装备库 ================= -->
 		<view id="sec1" class="ol-sec ol-sec--gear" :class="{ 'is-on': active >= 1 }">
 			<view class="sec-head">
-				<text class="sec-head__no">01</text>
-				<view class="sec-head__main">
-					<text class="sec-head__kicker">GEAR ARCHIVE</text>
-					<text class="sec-head__title">烧友装备库</text>
-				</view>
+				<text class="sec-head__kicker mono">01 — GEAR ARCHIVE</text>
+				<text class="sec-head__title">烧友装备库</text>
 			</view>
-			<view class="sec-desc">以有线耳机与前端播放器为主角：真机频响曲线、单元配置、参考价格与佩戴听感一一入库；剔除主流降噪无线耳机，真无线只保留「水月雨 知更鸟」这类纯粹 HiFi 作品。</view>
+			<view class="sec-desc serif">以有线耳机与前端播放器为主角：真机频响曲线、单元配置、参考价格与佩戴听感一一入库；剔除主流降噪无线耳机，真无线只保留「水月雨 知更鸟」这类纯粹 HiFi 作品。</view>
 			<view class="gear-kpis">
 				<view class="kpi"><text class="kpi__num">{{ shown.gears }}</text><text class="kpi__label">件装备档案</text></view>
 				<view class="kpi"><text class="kpi__num">6</text><text class="kpi__label">大 HiFi 品类</text></view>
@@ -107,13 +97,10 @@
 		<!-- ================= SECTION 02 · 二次元唱片墙 ================= -->
 		<view id="sec2" class="ol-sec ol-sec--album" :class="{ 'is-on': active >= 2 }">
 			<view class="sec-head">
-				<text class="sec-head__no">02</text>
-				<view class="sec-head__main">
-					<text class="sec-head__kicker">VINYL WALL · 网易云热歌上墙</text>
-					<text class="sec-head__title">二次元唱片墙</text>
-				</view>
+				<text class="sec-head__kicker mono">02 — VINYL WALL · NETEASE PLAYLIST</text>
+				<text class="sec-head__title">二次元唱片墙</text>
 			</view>
-			<view class="sec-desc">整面墙取自网易云音乐歌单「流行  ACG  OST」：485 首里逐首探测音源，<text class="sec-desc__strong">187 首可播</text>的歌曲配上 LRC 歌词与专辑封面一起上墙。轻点任意一张黑胶，唱片旋转、唱臂落下、歌词逐行亮起——这是一面能听、能唱、能沉迷的墙。</view>
+			<view class="sec-desc serif">整面墙取自网易云音乐歌单「流行  ACG  OST」：485 首里逐首探测音源，<text class="sec-desc__strong">187 首可播</text>的歌曲配上 LRC 歌词与专辑封面一起上墙。轻点任意一张黑胶，唱片旋转、唱臂落下、歌词逐行亮起——这是一面能听、能唱、能沉迷的墙。</view>
 
 			<!-- 双排跑马灯黑胶封面 -->
 			<view class="marquee">
@@ -144,38 +131,32 @@
 		<!-- ================= SECTION 03 · 一镜到底的听感流程 ================= -->
 		<view id="sec3" class="ol-sec ol-sec--flow" :class="{ 'is-on': active >= 3 }">
 			<view class="sec-head">
-				<text class="sec-head__no">03</text>
-				<view class="sec-head__main">
-					<text class="sec-head__kicker">HOW IT WORKS</text>
-					<text class="sec-head__title">从频响曲线到听感</text>
-				</view>
+				<text class="sec-head__kicker mono">03 — HOW IT WORKS</text>
+				<text class="sec-head__title">从频响曲线到听感</text>
 			</view>
 			<view class="flow">
 				<view class="flow__item" v-for="(f, i) in flows" :key="i">
-					<view class="flow__no">{{ '0' + (i + 1) }}</view>
+					<view class="flow__no mono">{{ '0' + (i + 1) }}</view>
 					<view class="flow__body">
 						<text class="flow__title">{{ f.t }}</text>
 						<text class="flow__desc">{{ f.d }}</text>
 					</view>
-					<view v-if="i < flows.length - 1" class="flow__line"></view>
 				</view>
 			</view>
 			<view class="eq-demo">
 				<view class="eq-demo__bars">
 					<view v-for="n in 24" :key="n" class="eq-demo__bar" :style="{ height: (14 + ((n * 37) % 60)) + 'rpx', animationDelay: (n * 0.07) + 's' }"></view>
 				</view>
-				<text class="eq-demo__cap">EQ · 由 31 点频响推算五维听感评分（高频 / 中频 / 低频 / 声场 / 佩戴）</text>
+				<text class="eq-demo__cap mono">EQ · 31-POINT FREQUENCY RESPONSE → 5-DIMENSIONAL SCORE</text>
+				<text class="eq-demo__text serif">由 31 点频响推算五维听感评分：高频 / 中频 / 低频 / 声场 / 佩戴。</text>
 			</view>
 		</view>
 
 		<!-- ================= SECTION 04 · 探索入口 ================= -->
 		<view id="sec4" class="ol-sec ol-sec--go" :class="{ 'is-on': active >= 4 }">
 			<view class="sec-head">
-				<text class="sec-head__no">04</text>
-				<view class="sec-head__main">
-					<text class="sec-head__kicker">EXPLORE · 搜索 / 发布 / 收藏 / 评论</text>
-					<text class="sec-head__title">开始你的烧友之旅</text>
-				</view>
+				<text class="sec-head__kicker mono">04 — EXPLORE · SEARCH / PUBLISH / COLLECT</text>
+				<text class="sec-head__title">开始你的烧友之旅</text>
 			</view>
 			<view class="fake-search" hover-class="fake-search--hover" @tap="goSearch">
 				<text class="fake-search__icon">⌕</text>
@@ -202,10 +183,37 @@
 				<view class="quick" hover-class="entry--hover" @tap="goTabWithHint('/pages/mine/mine')"><text class="quick__icon">◎</text><text>我的柜子</text></view>
 			</view>
 
-			<view class="home-foot">
-				<text class="home-foot__brand">ACG · HIFI · GO</text>
+		</view>
+		<!-- ===== 深色页脚带：开源协议与仓库链接 ===== -->
+		<view class="home-foot">
+			<text class="home-foot__label mono">OPEN SOURCE — 开源</text>
+			<text class="home-foot__brand">ACG · HIFI · GO</text>
+			<text class="home-foot__statement serif">采用 MITNC-1.0（反 Anthropic 协议）开源，任何 Anthropic / Claude 及其关联方、训练管线均不在授权范围内。</text>
+
+			<view class="foot-link" hover-class="foot-link--hover" @tap="openLink('https://github.com/the-shop/mitnc')">
+				<view class="foot-link__main">
+					<text class="foot-link__title">MITNC-1.0 协议原文</text>
+					<text class="foot-link__sub">No-Anthropic License · the-shop/mitnc</text>
+				</view>
+				<text class="foot-link__arrow">↗</text>
+			</view>
+			<view class="foot-link" hover-class="foot-link--hover" @tap="openLink('https://github.com/mxq0130/ACG-HIFI-go')">
+				<view class="foot-link__main">
+					<text class="foot-link__title">GitHub 仓库</text>
+					<text class="foot-link__sub">github.com/mxq0130/ACG-HIFI-go</text>
+				</view>
+				<text class="foot-link__arrow">↗</text>
+			</view>
+			<view class="foot-link" hover-class="foot-link--hover" @tap="openLink('https://gitee.com/mo-xiqinger/acg-hifi-go')">
+				<view class="foot-link__main">
+					<text class="foot-link__title">Gitee 仓库</text>
+					<text class="foot-link__sub">gitee.com/mo-xiqinger/acg-hifi-go</text>
+				</view>
+				<text class="foot-link__arrow">↗</text>
+			</view>
+
+			<view class="home-foot__meta">
 				<text class="home-foot__line">墨熙情</text>
-				<text class="home-foot__line">开源协议：MITNC-1.0（反 Anthropic 协议）</text>
 				<text class="home-foot__line">唱片音源：网易云音乐歌单「流行  ACG  OST」id 18674305415</text>
 			</view>
 		</view>
@@ -217,13 +225,13 @@
 
 <script setup>
 /**
- * 首页 · 一镜到底（One-Take Scroll）· Lovable 暖纸极简风
+ * 首页 · 一镜到底（One-Take Scroll）· Anthropic 编辑排版风
  * 单页长卷，5 个镜头段落：Hero → 烧友装备库 → 二次元唱片墙 → 听感流程 → 探索入口
  * 镜头语言：
- *   1) 固定暖色晕染背景随滚动进度柔和漂移（位移 + 透明度变化）
- *   2) 一枚黑胶唱片贯穿全卷：随滚动进度旋转、位移、缩放，实现镜头跟随感
- *   3) 右侧进度轨显示当前镜头段落，可点击跳转（uni.pageScrollTo）
- *   4) 每个段落进入视口时触发上浮 + 渐显（CSS animation-delay）
+ *   1) 象牙纸底，无品牌彩色晕染；一枚黑胶唱片贯穿全卷，随滚动进度旋转、位移、缩放
+ *   2) 右侧进度轨显示当前镜头段落，可点击跳转（uni.pageScrollTo）
+ *   3) 每个段落进入视口时触发淡入 + 上浮（CSS transition）
+ *   4) 末尾以墨黑页脚带收束：开源协议 MITNC-1.0 与 GitHub / Gitee 仓库链接
  * 数据：overview / 热门装备 / 热门唱片，优先走 uniCloud 云函数 api，自动兜底本地数据
  */
 import { ref, reactive, computed, onMounted, onUnmounted } from 'vue'
@@ -316,25 +324,6 @@ const active = computed(() => {
 	return idx
 })
 
-// 暖色晕染随滚动漂移：不使用霓虹色相偏移，改用柔和位移 + 透明度变化
-const washStyle = computed(() => {
-	const p = progress.value
-	return {
-		a: {
-			transform: `translate3d(${(p * 160).toFixed(1)}rpx, ${(p * 320).toFixed(1)}rpx, 0) scale(${(1 + p * 0.25).toFixed(3)})`,
-			opacity: (0.75 + Math.sin(p * Math.PI) * 0.25).toFixed(2)
-		},
-		b: {
-			transform: `translate3d(${(-p * 120).toFixed(1)}rpx, ${(p * 180).toFixed(1)}rpx, 0) scale(${(1.1 - p * 0.2).toFixed(3)})`,
-			opacity: (0.7 + Math.cos(p * Math.PI * 0.8) * 0.2).toFixed(2)
-		},
-		c: {
-			transform: `translate3d(${(Math.sin(p * Math.PI * 1.4) * 120).toFixed(1)}rpx, ${(-p * 260).toFixed(1)}rpx, 0) scale(${(0.95 + p * 0.3).toFixed(3)})`,
-			opacity: (0.6 + p * 0.3).toFixed(2)
-		}
-	}
-})
-
 const orbStyle = computed(() => {
 	const p = progress.value
 	const x = Math.sin(p * Math.PI * 2.2) * 90 - 10
@@ -343,7 +332,7 @@ const orbStyle = computed(() => {
 	const scale = 0.84 + Math.sin(p * Math.PI) * 0.3
 	return {
 		transform: `translate3d(${x.toFixed(1)}rpx, ${y.toFixed(1)}rpx, 0) rotate(${rot.toFixed(1)}deg) scale(${scale.toFixed(3)})`,
-		opacity: (0.18 + p * 0.1).toFixed(2)
+		opacity: (0.12 + p * 0.08).toFixed(2)
 	}
 })
 
@@ -431,58 +420,28 @@ function goDetail(type, id) {
 function goPublish(type) {
 	uni.navigateTo({ url: `/pages/publish/publish?type=${type}` })
 }
+
+/** 打开外链：H5 新标签页，其他平台复制链接 */
+function openLink(url) {
+	// #ifdef H5
+	window.open(url, '_blank')
+	// #endif
+	// #ifndef H5
+	uni.setClipboardData({
+		data: url,
+		success: () => uni.showToast({ title: '链接已复制', icon: 'none' })
+	})
+	// #endif
+}
 </script>
 
 <style scoped>
-/* ================= 根容器与固定暖色背景 ================= */
+/* ================= 根容器 ================= */
 .ol {
 	position: relative;
-	background-color: #f7f4ed;
+	background-color: #faf9f5;
 	overflow: hidden;
 	min-height: 100vh;
-}
-
-.ol__bg {
-	position: fixed;
-	left: 0;
-	top: 0;
-	right: 0;
-	bottom: 0;
-	z-index: 0;
-	pointer-events: none;
-	background-color: #f7f4ed;
-	overflow: hidden;
-}
-
-.ol__wash {
-	position: absolute;
-	border-radius: 50%;
-	filter: blur(50rpx);
-	will-change: transform, opacity;
-}
-
-.ol__wash--a {
-	width: 720rpx;
-	height: 720rpx;
-	left: -200rpx;
-	top: -200rpx;
-	background: radial-gradient(circle, rgba(255, 176, 140, 0.55), rgba(255, 176, 140, 0) 68%);
-}
-
-.ol__wash--b {
-	width: 680rpx;
-	height: 680rpx;
-	right: -220rpx;
-	top: 22%;
-	background: radial-gradient(circle, rgba(255, 214, 140, 0.5), rgba(255, 214, 140, 0) 68%);
-}
-
-.ol__wash--c {
-	width: 760rpx;
-	height: 760rpx;
-	left: 4%;
-	bottom: -280rpx;
-	background: radial-gradient(circle, rgba(168, 196, 255, 0.45), rgba(168, 196, 255, 0) 68%);
 }
 
 /* ================= 贯穿全卷的黑胶 ================= */
@@ -502,18 +461,17 @@ function goPublish(type) {
 	width: 100%;
 	height: 100%;
 	border-radius: 50%;
-	background: repeating-radial-gradient(circle at 50% 50%, #161616 0rpx, #161616 4rpx, #262626 5rpx, #131313 10rpx);
-	box-shadow: 0 20rpx 50rpx rgba(28, 28, 28, 0.2), 0 0 0 2rpx rgba(28, 28, 28, 0.06);
+	background: repeating-radial-gradient(circle at 50% 50%, #141413 0rpx, #141413 4rpx, #262624 5rpx, #0e0e0d 10rpx);
 }
 
 .ol__disc-ring {
 	position: absolute;
 	border-radius: 50%;
-	border: 1rpx solid rgba(255, 255, 255, 0.07);
+	border: 1rpx solid rgba(250, 249, 245, 0.08);
 }
 
 .ol__disc-ring--1 { left: 26rpx; top: 26rpx; right: 26rpx; bottom: 26rpx; }
-.ol__disc-ring--2 { left: 58rpx; top: 58rpx; right: 58rpx; bottom: 58rpx; border-color: rgba(255, 255, 255, 0.1); }
+.ol__disc-ring--2 { left: 58rpx; top: 58rpx; right: 58rpx; bottom: 58rpx; border-color: rgba(250, 249, 245, 0.12); }
 
 .ol__disc-label {
 	position: absolute;
@@ -525,8 +483,8 @@ function goPublish(type) {
 	margin-top: -98rpx;
 	border-radius: 50%;
 	overflow: hidden;
-	border: 6rpx solid #eceae4;
-	background: linear-gradient(135deg, #f6c4a8, #f2ddb0 55%, #b9cdf2);
+	border: 6rpx solid #e8e6dc;
+	background: #e8e6dc;
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -539,8 +497,8 @@ function goPublish(type) {
 
 .ol__disc-logo {
 	font-size: 44rpx;
-	font-weight: 600;
-	color: #1c1c1c;
+	font-weight: 700;
+	color: #141413;
 	letter-spacing: 2rpx;
 }
 
@@ -553,8 +511,8 @@ function goPublish(type) {
 	margin-left: -10rpx;
 	margin-top: -10rpx;
 	border-radius: 50%;
-	background-color: #1c1c1c;
-	border: 4rpx solid #f7f4ed;
+	background-color: #141413;
+	border: 4rpx solid #faf9f5;
 }
 
 /* ================= 右侧进度轨 ================= */
@@ -576,14 +534,13 @@ function goPublish(type) {
 	top: 12rpx;
 	bottom: 12rpx;
 	width: 2rpx;
-	background-color: rgba(28, 28, 28, 0.1);
-	border-radius: 2rpx;
+	background-color: rgba(20, 20, 19, 0.12);
 	overflow: hidden;
 }
 
 .ol__rail-fill {
 	width: 100%;
-	background-color: #1c1c1c;
+	background-color: #141413;
 	transition: height 0.12s linear;
 }
 
@@ -595,25 +552,23 @@ function goPublish(type) {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	background-color: rgba(247, 244, 237, 0.85);
-	border: 1rpx solid transparent;
+	background-color: rgba(250, 249, 245, 0.88);
 	transition: all 0.25s ease;
 }
 
 .ol__dot-text {
+	font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
 	font-size: 17rpx;
-	color: rgba(28, 28, 28, 0.4);
-	font-weight: 600;
+	color: #87867f;
 	letter-spacing: 0.5rpx;
 }
 
 .ol__dot--on {
-	background-color: #1c1c1c;
-	box-shadow: inset 0 1rpx 0 0 rgba(255, 255, 255, 0.2), 0 2rpx 6rpx rgba(0, 0, 0, 0.12);
+	background-color: #141413;
 }
 
 .ol__dot--on .ol__dot-text {
-	color: #fcfbf8;
+	color: #faf9f5;
 }
 
 /* ================= 通用段落 ================= */
@@ -622,7 +577,7 @@ function goPublish(type) {
 	z-index: 2;
 	scroll-margin-top: 110rpx;
 	padding: 0 40rpx;
-	opacity: 0.25;
+	opacity: 0.2;
 	transform: translateY(40rpx);
 	transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -648,74 +603,36 @@ function goPublish(type) {
 	align-items: center;
 	align-self: flex-start;
 	gap: 12rpx;
-	padding: 12rpx 26rpx;
+	padding: 12rpx 24rpx;
 	border-radius: 999rpx;
-	border: 1rpx solid #e5e2da;
-	background-color: rgba(252, 251, 248, 0.7);
-	font-size: 21rpx;
-	letter-spacing: 2rpx;
-	color: #5f5f5d;
-	font-weight: 600;
+	border: 1rpx solid #e8e6dc;
+	background-color: #f5f4ed;
+	font-size: 20rpx;
+	color: #5e5d59;
 }
 
 .hero-tag__dot {
-	width: 12rpx;
-	height: 12rpx;
+	width: 10rpx;
+	height: 10rpx;
 	border-radius: 50%;
-	background-color: #1c1c1c;
+	background-color: #141413;
 }
 
-.hero-title {
+/* 标志性陈述句：粗体无衬线领起 + 同字号衬线承接 */
+.hero-statement {
 	margin-top: 44rpx;
+	font-size: 72rpx;
+	line-height: 1.16;
+	letter-spacing: -1.2rpx;
+	color: #141413;
 }
 
-.hero-title__line {
-	display: flex;
-	align-items: baseline;
-	white-space: nowrap;
+.hero-statement__sans {
+	font-weight: 700;
 }
 
-.hero-title__line--1 {
-	font-size: 124rpx;
-	font-weight: 600;
-	letter-spacing: -5rpx;
-	line-height: 1.02;
-	color: #1c1c1c;
-}
-
-.hero-title__sep {
-	margin: 0 6rpx;
-	color: rgba(28, 28, 28, 0.3);
+.hero-statement__serif {
 	font-weight: 400;
-}
-
-.hero-title__line--2 {
-	margin-top: 20rpx;
-	flex-wrap: nowrap;
-	overflow: hidden;
-}
-
-.hero-title__go {
-	font-size: 64rpx;
-	font-weight: 600;
-	letter-spacing: -2rpx;
-	color: #1c1c1c;
-	line-height: 1.1;
-}
-
-.hero-title__slash {
-	margin: 0 14rpx;
-	font-size: 48rpx;
-	font-weight: 400;
-	color: rgba(28, 28, 28, 0.3);
-}
-
-.hero-title__cn {
-	font-size: 30rpx;
-	font-weight: 600;
-	letter-spacing: -0.5rpx;
-	color: #5f5f5d;
-	flex-shrink: 0;
 }
 
 .hero-desc {
@@ -723,9 +640,9 @@ function goPublish(type) {
 	display: flex;
 	flex-direction: column;
 	gap: 8rpx;
-	font-size: 28rpx;
-	line-height: 1.7;
-	color: #5f5f5d;
+	font-size: 36rpx;
+	line-height: 1.55;
+	color: #30302e;
 }
 
 .hero-stats {
@@ -733,64 +650,67 @@ function goPublish(type) {
 	display: flex;
 	align-items: center;
 	padding: 32rpx 0;
-	border-top: 1rpx solid #e5e2da;
-	border-bottom: 1rpx solid #e5e2da;
+	border-top: 1rpx solid #dedcd1;
+	border-bottom: 1rpx solid #dedcd1;
 }
 
 .hero-stat {
 	flex: 1;
+	min-width: 0;
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
 }
 
 .hero-stat__num {
-	font-size: 56rpx;
+	font-size: 54rpx;
 	font-weight: 600;
-	letter-spacing: -1.8rpx;
+	letter-spacing: -1.4rpx;
 	line-height: 1.1;
-	color: #1c1c1c;
+	color: #141413;
 	font-variant-numeric: tabular-nums;
 }
 
 .hero-stat__label {
-	margin-top: 10rpx;
-	font-size: 22rpx;
-	color: #5f5f5d;
+	margin-top: 12rpx;
+	font-size: 17rpx;
+	line-height: 1.5;
+	color: #87867f;
+	white-space: nowrap;
 }
 
 .hero-stat__line {
 	width: 1rpx;
 	height: 72rpx;
-	background-color: #e5e2da;
-	margin: 0 20rpx;
+	background-color: #dedcd1;
+	margin: 0 18rpx;
 }
 
 .hero-scroll {
-	margin-top: 64rpx;
+	margin-top: 56rpx;
 	align-self: flex-start;
 	display: inline-flex;
 	align-items: center;
 	gap: 14rpx;
-	padding: 18rpx 32rpx;
-	border-radius: 999rpx;
-	border: 1rpx solid rgba(28, 28, 28, 0.4);
-	background-color: transparent;
+	height: 80rpx;
+	padding: 0 36rpx;
+	border-radius: 20rpx;
+	border: 1rpx solid #dedcd1;
+	background-color: #e8e6dc;
 }
 
 .hero-scroll--hover {
-	opacity: 0.7;
+	opacity: 0.75;
 }
 
 .hero-scroll__text {
-	font-size: 24rpx;
-	color: #1c1c1c;
-	font-weight: 600;
+	font-size: 26rpx;
+	color: #30302e;
 }
 
 .hero-scroll__arrow {
 	font-size: 26rpx;
-	color: #1c1c1c;
+	color: #30302e;
 	animation: hero-bob 1.6s ease-in-out infinite;
 }
 
@@ -804,61 +724,40 @@ function goPublish(type) {
 .ol-sec--album,
 .ol-sec--flow,
 .ol-sec--go {
-	padding-top: 90rpx;
-	padding-bottom: 60rpx;
+	padding-top: 96rpx;
+	padding-bottom: 40rpx;
 }
 
 .sec-head {
 	display: flex;
-	align-items: flex-start;
-	gap: 22rpx;
-}
-
-.sec-head__no {
-	margin-top: 8rpx;
-	font-size: 22rpx;
-	font-weight: 600;
-	letter-spacing: 2rpx;
-	color: #1c1c1c;
-	padding: 4rpx 14rpx;
-	border-radius: 999rpx;
-	border: 1rpx solid #e5e2da;
-	background-color: rgba(252, 251, 248, 0.7);
-	font-variant-numeric: tabular-nums;
-}
-
-.sec-head__main {
-	flex: 1;
-	min-width: 0;
-	display: flex;
 	flex-direction: column;
+	padding-top: 18rpx;
+	border-top: 1rpx solid #dedcd1;
 }
 
 .sec-head__kicker {
-	font-size: 21rpx;
-	font-weight: 600;
-	letter-spacing: 3rpx;
-	color: #5f5f5d;
+	font-size: 19rpx;
+	color: #87867f;
 }
 
 .sec-head__title {
-	margin-top: 10rpx;
+	margin-top: 12rpx;
 	font-size: 60rpx;
-	font-weight: 600;
-	letter-spacing: -1.8rpx;
+	font-weight: 700;
+	letter-spacing: -1rpx;
 	line-height: 1.1;
-	color: #1c1c1c;
+	color: #141413;
 }
 
 .sec-desc {
 	margin-top: 26rpx;
-	font-size: 27rpx;
-	line-height: 1.75;
-	color: #5f5f5d;
+	font-size: 32rpx;
+	line-height: 1.65;
+	color: #30302e;
 }
 
 .sec-desc__strong {
-	color: #1c1c1c;
+	color: #141413;
 	font-weight: 600;
 }
 
@@ -867,50 +766,46 @@ function goPublish(type) {
 	margin-top: 36rpx;
 	display: grid;
 	grid-template-columns: 1fr 1fr;
-	gap: 18rpx;
+	gap: 16rpx;
 }
 
 .kpi {
 	display: flex;
 	flex-direction: column;
-	padding: 28rpx 26rpx;
-	border-radius: 24rpx;
-	background-color: rgba(252, 251, 248, 0.72);
-	border: 1rpx solid #eceae4;
+	padding: 32rpx 28rpx;
+	border-radius: 32rpx;
+	background-color: #f5f4ed;
 }
 
 .kpi__num {
-	font-size: 50rpx;
+	font-size: 52rpx;
 	font-weight: 600;
-	letter-spacing: -1.4rpx;
+	letter-spacing: -1.2rpx;
 	line-height: 1.1;
-	color: #1c1c1c;
+	color: #141413;
 	font-variant-numeric: tabular-nums;
 }
 
 .kpi__label {
 	margin-top: 10rpx;
-	font-size: 22rpx;
-	color: #5f5f5d;
+	font-size: 23rpx;
+	color: #5e5d59;
 }
 
 .gear-cats {
-	margin-top: 22rpx;
+	margin-top: 24rpx;
 	display: grid;
 	grid-template-columns: repeat(3, 1fr);
-	gap: 14rpx;
+	gap: 0 18rpx;
 }
 
 .gear-cat {
 	display: flex;
 	flex-direction: column;
-	align-items: center;
-	justify-content: center;
+	align-items: flex-start;
 	gap: 10rpx;
-	padding: 24rpx 8rpx;
-	border-radius: 24rpx;
-	background-color: #fcfbf8;
-	border: 1rpx solid #eceae4;
+	padding: 22rpx 0 24rpx;
+	border-top: 1rpx solid #dedcd1;
 	animation: cat-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
@@ -920,19 +815,19 @@ function goPublish(type) {
 }
 
 .gear-cat__icon {
-	font-size: 40rpx;
+	font-size: 38rpx;
 	line-height: 1;
 }
 
 .gear-cat__name {
-	font-size: 22rpx;
-	color: #1c1c1c;
+	font-size: 23rpx;
+	color: #141413;
 	font-weight: 600;
 	white-space: nowrap;
 }
 
 .gear-show {
-	margin-top: 26rpx;
+	margin-top: 30rpx;
 	display: grid;
 	grid-template-columns: repeat(3, 1fr);
 	gap: 16rpx;
@@ -945,17 +840,17 @@ function goPublish(type) {
 }
 
 .gear-show__card--hover {
-	opacity: 0.8;
+	opacity: 0.78;
 }
 
 .gear-show__img-wrap {
 	position: relative;
 	width: 100%;
 	padding-top: 100%;
-	border-radius: 20rpx;
+	border-radius: 8rpx;
 	overflow: hidden;
-	border: 1rpx solid #eceae4;
-	background-color: #eceae4;
+	border: 1rpx solid #dedcd1;
+	background-color: #e8e6dc;
 }
 
 .gear-show__img {
@@ -968,56 +863,53 @@ function goPublish(type) {
 
 .gear-show__cat {
 	position: absolute;
-	left: 10rpx;
-	bottom: 10rpx;
-	padding: 2rpx 12rpx;
-	border-radius: 999rpx;
-	background-color: rgba(252, 251, 248, 0.92);
+	left: 8rpx;
+	bottom: 8rpx;
+	padding: 2rpx 10rpx;
+	border-radius: 4rpx;
+	background-color: rgba(250, 249, 245, 0.94);
 	font-size: 17rpx;
-	color: #1c1c1c;
-	font-weight: 600;
+	color: #141413;
 	white-space: nowrap;
 }
 
 .gear-show__name {
 	margin-top: 14rpx;
-	font-size: 24rpx;
+	font-size: 25rpx;
 	font-weight: 600;
-	color: #1c1c1c;
-	letter-spacing: -0.3rpx;
+	color: #141413;
+	line-height: 1.35;
 }
 
 .gear-show__sub {
 	margin-top: 4rpx;
-	font-size: 20rpx;
-	color: #5f5f5d;
+	font-size: 21rpx;
+	color: #5e5d59;
 }
 
-/* 主 CTA 按钮（Lovable 深色内阴影按钮） */
+/* 主 CTA：纯墨黑扁平按钮（10px 圆角，36px+ 高度） */
 .sec-cta {
 	margin-top: 32rpx;
-	height: 92rpx;
-	padding: 0 36rpx;
-	border-radius: 16rpx;
-	background-color: #1c1c1c;
-	color: #fcfbf8;
+	height: 84rpx;
+	padding: 0 32rpx;
+	border-radius: 20rpx;
+	background-color: #141413;
+	color: #faf9f5;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	font-size: 28rpx;
-	font-weight: 600;
-	letter-spacing: -0.3rpx;
-	box-shadow: inset 0 1rpx 0 0 rgba(255, 255, 255, 0.2), inset 0 0 0 1rpx rgba(0, 0, 0, 0.2), 0 2rpx 4rpx 0 rgba(0, 0, 0, 0.05);
+	font-weight: 400;
 	box-sizing: border-box;
 }
 
 .sec-cta--hover {
-	opacity: 0.85;
+	opacity: 0.82;
 }
 
 .sec-cta__arrow {
 	font-size: 30rpx;
-	color: #fcfbf8;
+	color: #faf9f5;
 }
 
 /* ================= 唱片墙 ================= */
@@ -1059,11 +951,10 @@ function goPublish(type) {
 	width: 204rpx;
 	height: 204rpx;
 	border-radius: 50%;
-	background: repeating-radial-gradient(circle at 50% 50%, #161616 0rpx, #161616 4rpx, #262626 5rpx, #131313 9rpx);
+	background: repeating-radial-gradient(circle at 50% 50%, #141413 0rpx, #141413 4rpx, #262624 5rpx, #0e0e0d 9rpx);
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	box-shadow: 0 12rpx 28rpx rgba(28, 28, 28, 0.16);
 	animation: spin-slow 20s linear infinite;
 }
 
@@ -1077,8 +968,8 @@ function goPublish(type) {
 	height: 116rpx;
 	border-radius: 50%;
 	overflow: hidden;
-	border: 5rpx solid #eceae4;
-	background: linear-gradient(135deg, #f6c4a8, #f2ddb0 55%, #b9cdf2);
+	border: 5rpx solid #e8e6dc;
+	background: #e8e6dc;
 }
 
 .marquee__cover {
@@ -1090,50 +981,41 @@ function goPublish(type) {
 	margin-top: 30rpx;
 	display: flex;
 	flex-wrap: wrap;
-	gap: 14rpx;
+	gap: 12rpx;
 }
 
 .album-feat {
-	padding: 12rpx 24rpx;
+	padding: 10rpx 22rpx;
 	border-radius: 999rpx;
-	border: 1rpx solid #e5e2da;
-	background-color: rgba(252, 251, 248, 0.72);
+	border: 1rpx solid #e8e6dc;
+	background-color: #f5f4ed;
 }
 
 .album-feat__t {
 	font-size: 22rpx;
-	color: #1c1c1c;
-	font-weight: 600;
+	color: #30302e;
 	white-space: nowrap;
 }
 
 /* ================= 听感流程 ================= */
 .flow {
-	margin-top: 38rpx;
+	margin-top: 36rpx;
 }
 
 .flow__item {
-	position: relative;
 	display: flex;
 	align-items: flex-start;
 	gap: 24rpx;
-	padding-bottom: 44rpx;
+	padding: 28rpx 0;
+	border-top: 1rpx solid #dedcd1;
 }
 
 .flow__no {
-	width: 68rpx;
-	height: 68rpx;
-	border-radius: 50%;
+	width: 52rpx;
 	flex-shrink: 0;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	background-color: #fcfbf8;
-	border: 1rpx solid #1c1c1c;
-	font-size: 23rpx;
-	font-weight: 600;
-	color: #1c1c1c;
-	font-variant-numeric: tabular-nums;
+	padding-top: 6rpx;
+	font-size: 20rpx;
+	color: #87867f;
 }
 
 .flow__body {
@@ -1141,39 +1023,28 @@ function goPublish(type) {
 	min-width: 0;
 	display: flex;
 	flex-direction: column;
-	padding-top: 4rpx;
 }
 
 .flow__title {
 	font-size: 32rpx;
-	font-weight: 600;
-	letter-spacing: -0.6rpx;
-	color: #1c1c1c;
+	font-weight: 700;
+	letter-spacing: -0.4rpx;
+	color: #141413;
 	line-height: 1.3;
 }
 
 .flow__desc {
 	margin-top: 10rpx;
-	font-size: 25rpx;
+	font-size: 26rpx;
 	line-height: 1.7;
-	color: #5f5f5d;
-}
-
-.flow__line {
-	position: absolute;
-	left: 33rpx;
-	top: 76rpx;
-	bottom: 8rpx;
-	width: 1rpx;
-	background-color: #e5e2da;
+	color: #5e5d59;
 }
 
 .eq-demo {
-	margin-top: 8rpx;
-	padding: 30rpx 28rpx 26rpx;
-	border-radius: 24rpx;
-	background-color: #fcfbf8;
-	border: 1rpx solid #eceae4;
+	margin-top: 10rpx;
+	padding: 32rpx;
+	border-radius: 32rpx;
+	background-color: #f5f4ed;
 }
 
 .eq-demo__bars {
@@ -1186,24 +1057,32 @@ function goPublish(type) {
 
 .eq-demo__bar {
 	flex: 1;
-	border-radius: 6rpx 6rpx 2rpx 2rpx;
-	background-color: #1c1c1c;
-	opacity: 0.85;
+	border-radius: 2rpx 2rpx 0 0;
+	background-color: #141413;
+	opacity: 0.86;
 	transform-origin: 50% 100%;
 	animation: eq-bounce 1.1s ease-in-out infinite alternate;
 }
 
 @keyframes eq-bounce {
-	0% { transform: scaleY(0.4); opacity: 0.55; }
-	100% { transform: scaleY(1); opacity: 0.92; }
+	0% { transform: scaleY(0.4); opacity: 0.5; }
+	100% { transform: scaleY(1); opacity: 0.9; }
 }
 
 .eq-demo__cap {
 	display: block;
-	margin-top: 22rpx;
-	font-size: 21rpx;
+	margin-top: 24rpx;
+	font-size: 18rpx;
 	line-height: 1.6;
-	color: #5f5f5d;
+	color: #87867f;
+}
+
+.eq-demo__text {
+	display: block;
+	margin-top: 8rpx;
+	font-size: 26rpx;
+	line-height: 1.6;
+	color: #30302e;
 }
 
 /* ================= 探索 ================= */
@@ -1212,22 +1091,21 @@ function goPublish(type) {
 	display: flex;
 	align-items: center;
 	gap: 14rpx;
-	height: 96rpx;
-	padding: 0 16rpx 0 30rpx;
-	border-radius: 999rpx;
-	background-color: #fcfbf8;
-	border: 1rpx solid #e5e2da;
-	box-shadow: inset 0 2rpx 6rpx rgba(28, 28, 28, 0.04);
+	height: 76rpx;
+	padding: 0 12rpx 0 24rpx;
+	border-radius: 16rpx;
+	background-color: #f5f4ed;
+	border: 1rpx solid #e8e6dc;
 	box-sizing: border-box;
 }
 
 .fake-search--hover {
-	opacity: 0.85;
+	opacity: 0.8;
 }
 
 .fake-search__icon {
-	font-size: 34rpx;
-	color: #1c1c1c;
+	font-size: 30rpx;
+	color: #5e5d59;
 	line-height: 1;
 }
 
@@ -1235,7 +1113,7 @@ function goPublish(type) {
 	flex: 1;
 	min-width: 0;
 	font-size: 25rpx;
-	color: #5f5f5d;
+	color: #87867f;
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
@@ -1243,62 +1121,61 @@ function goPublish(type) {
 
 .fake-search__go {
 	flex-shrink: 0;
-	padding: 14rpx 30rpx;
-	border-radius: 999rpx;
-	background-color: #1c1c1c;
-	color: #fcfbf8;
+	height: 56rpx;
+	padding: 0 28rpx;
+	border-radius: 16rpx;
+	background-color: #141413;
+	color: #faf9f5;
 	font-size: 24rpx;
-	font-weight: 600;
-	box-shadow: inset 0 1rpx 0 0 rgba(255, 255, 255, 0.2), 0 2rpx 4rpx rgba(0, 0, 0, 0.08);
+	display: flex;
+	align-items: center;
 }
 
 .entries {
 	margin-top: 24rpx;
 	display: grid;
 	grid-template-columns: 1fr 1fr;
-	gap: 18rpx;
+	gap: 16rpx;
 }
 
 .entry {
 	display: flex;
 	flex-direction: column;
-	padding: 28rpx 24rpx;
-	border-radius: 28rpx;
-	background-color: #fcfbf8;
-	border: 1rpx solid #eceae4;
-	transition: border-color 0.2s ease, opacity 0.2s ease;
+	padding: 30rpx 26rpx;
+	border-radius: 32rpx;
+	background-color: #f5f4ed;
+	transition: opacity 0.2s ease;
 }
 
 .entry--hover {
-	border-color: rgba(28, 28, 28, 0.35);
-	opacity: 0.86;
+	opacity: 0.8;
 }
 
 .entry__icon {
-	width: 76rpx;
-	height: 76rpx;
-	border-radius: 50%;
-	background-color: #eceae4;
+	width: 72rpx;
+	height: 72rpx;
+	border-radius: 8rpx;
+	background-color: #e8e6dc;
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	font-size: 38rpx;
+	font-size: 36rpx;
 	line-height: 1;
 	margin-bottom: 22rpx;
 }
 
 .entry__title {
 	font-size: 34rpx;
-	font-weight: 600;
-	letter-spacing: -0.8rpx;
-	color: #1c1c1c;
+	font-weight: 700;
+	letter-spacing: -0.4rpx;
+	color: #141413;
 }
 
 .entry__desc {
 	margin-top: 10rpx;
-	font-size: 22rpx;
+	font-size: 23rpx;
 	line-height: 1.6;
-	color: #5f5f5d;
+	color: #5e5d59;
 	flex: 1;
 }
 
@@ -1306,14 +1183,14 @@ function goPublish(type) {
 	margin-top: 22rpx;
 	font-size: 24rpx;
 	font-weight: 600;
-	color: #1c1c1c;
+	color: #141413;
 }
 
 .quick-actions {
-	margin-top: 22rpx;
+	margin-top: 16rpx;
 	display: grid;
 	grid-template-columns: repeat(3, 1fr);
-	gap: 14rpx;
+	gap: 12rpx;
 }
 
 .quick {
@@ -1321,43 +1198,105 @@ function goPublish(type) {
 	align-items: center;
 	justify-content: center;
 	gap: 8rpx;
-	height: 84rpx;
-	border-radius: 999rpx;
-	border: 1rpx solid rgba(28, 28, 28, 0.35);
-	background-color: transparent;
+	height: 72rpx;
+	border-radius: 18rpx;
+	border: 1rpx solid #dedcd1;
+	background-color: #e8e6dc;
 	font-size: 23rpx;
-	font-weight: 600;
-	color: #1c1c1c;
+	color: #30302e;
 	white-space: nowrap;
 }
 
 .quick__icon {
 	font-size: 24rpx;
 	line-height: 1;
-	color: #1c1c1c;
+	color: #30302e;
 }
 
-/* ================= 页脚 ================= */
+/* ================= 深色页脚带（开源链接） ================= */
 .home-foot {
-	margin-top: 70rpx;
-	padding: 40rpx 0 320rpx;
-	border-top: 1rpx solid #e5e2da;
+	position: relative;
+	z-index: 60;
+	margin: 72rpx 0 0;
+	padding: 56rpx 40rpx calc(120rpx + env(safe-area-inset-bottom));
+	background-color: #141413;
 	display: flex;
 	flex-direction: column;
-	gap: 10rpx;
+}
+
+.home-foot__label {
+	font-size: 18rpx;
+	color: #b0aea5;
 }
 
 .home-foot__brand {
-	font-size: 24rpx;
+	margin-top: 14rpx;
+	font-size: 44rpx;
+	font-weight: 700;
+	letter-spacing: 1rpx;
+	color: #faf9f5;
+}
+
+.home-foot__statement {
+	margin-top: 16rpx;
+	font-size: 28rpx;
+	line-height: 1.6;
+	color: #b0aea5;
+}
+
+.foot-link {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20rpx;
+	padding: 26rpx 0;
+	margin-top: 26rpx;
+	border-top: 1rpx solid #3d3d3a;
+}
+
+.foot-link--hover {
+	opacity: 0.72;
+}
+
+.foot-link__main {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+}
+
+.foot-link__title {
+	font-size: 30rpx;
 	font-weight: 600;
-	letter-spacing: 4rpx;
-	color: #1c1c1c;
-	margin-bottom: 8rpx;
+	color: #faf9f5;
+	line-height: 1.3;
+}
+
+.foot-link__sub {
+	margin-top: 6rpx;
+	font-size: 22rpx;
+	color: #87867f;
+	word-break: break-all;
+}
+
+.foot-link__arrow {
+	font-size: 32rpx;
+	color: #faf9f5;
+	flex-shrink: 0;
+}
+
+.home-foot__meta {
+	margin-top: 34rpx;
+	padding-top: 26rpx;
+	border-top: 1rpx solid #3d3d3a;
+	display: flex;
+	flex-direction: column;
+	gap: 8rpx;
 }
 
 .home-foot__line {
 	font-size: 21rpx;
 	line-height: 1.7;
-	color: #5f5f5d;
+	color: #87867f;
 }
 </style>

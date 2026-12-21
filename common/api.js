@@ -15,8 +15,16 @@ export function isLocalMode() {
 	return localMode
 }
 
-export function callApi(action, payload = {}, timeoutMs = 2500) {
+export function callApi(action, payload = {}, timeoutMs = 2000) {
 	return new Promise((resolve, reject) => {
+		// 一旦降级为本地离线数据，后续请求直接走本地，不再每次都等待云函数超时
+		if (localMode) {
+			localCallFunction(action, payload).then((result) => {
+				if (result && result.code === 0) resolve(result.data)
+				else reject(new Error((result && result.msg) || '操作失败'))
+			}).catch(reject)
+			return
+		}
 		let settled = false
 		let timer = null
 		const useLocal = (reason) => {
@@ -36,7 +44,7 @@ export function callApi(action, payload = {}, timeoutMs = 2500) {
 			localCallFunction(action, payload).then((result) => {
 				if (result && result.code === 0) resolve(result.data)
 				else reject(new Error((result && result.msg) || '操作失败'))
-			})
+			}).catch(reject)
 		}
 		if (typeof uniCloud === 'undefined' || !uniCloud || typeof uniCloud.callFunction !== 'function') {
 			useLocal('uniCloud undefined')
@@ -54,7 +62,6 @@ export function callApi(action, payload = {}, timeoutMs = 2500) {
 					if (result && result.code === 0) {
 						settled = true
 						if (timer) clearTimeout(timer)
-						localMode = false
 						resolve(result.data)
 					} else if (result && result.code === -1) {
 						// 云函数正常返回的业务错误（校验失败/无权限等），原样抛给页面

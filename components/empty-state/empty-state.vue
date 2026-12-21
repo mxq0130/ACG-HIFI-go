@@ -4,8 +4,8 @@
 			<text class="empty__icon">{{ icon }}</text>
 		</view>
 		<view class="empty__title">{{ title }}</view>
-		<view class="empty__desc" v-if="desc">{{ desc }}</view>
-		<view v-if="actionText" class="empty__btn btn btn--ghost" hover-class="btn-hover" @tap="onAction">
+		<view class="empty__desc serif" v-if="desc">{{ desc }}</view>
+		<view v-if="actionText" class="empty__btn" hover-class="btn-hover" @tap="onAction">
 			{{ actionText }}
 		</view>
 	</view>
@@ -31,7 +31,7 @@ function onAction() {
 
 <style scoped>
 .empty {
-	padding: 96rpx 40rpx 80rpx;
+	padding: 100rpx 40rpx 80rpx;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -39,11 +39,11 @@ function onAction() {
 }
 
 .empty__icon-wrap {
-	width: 140rpx;
-	height: 140rpx;
-	border-radius: 50%;
-	background-color: #eceae4;
-	border: 1rpx solid #e5e2da;
+	width: 120rpx;
+	height: 120rpx;
+	border-radius: 8rpx;
+	background-color: #f5f4ed;
+	border: 1rpx solid #e8e6dc;
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -51,28 +51,34 @@ function onAction() {
 }
 
 .empty__icon {
-	font-size: 64rpx;
+	font-size: 56rpx;
 	line-height: 1;
 }
 
 .empty__title {
-	font-size: 30rpx;
-	font-weight: 600;
-	color: #1c1c1c;
+	font-size: 32rpx;
+	font-weight: 700;
+	color: #141413;
 }
 
 .empty__desc {
 	margin-top: 12rpx;
-	font-size: 24rpx;
-	color: #5f5f5d;
+	font-size: 27rpx;
+	color: #5e5d59;
 	line-height: 1.6;
 }
 
 .empty__btn {
 	margin-top: 36rpx;
-	height: 76rpx;
-	padding: 0 44rpx;
+	height: 72rpx;
+	padding: 0 40rpx;
 	font-size: 26rpx;
-	border-radius: 16rpx;
+	color: #30302e;
+	border-radius: 20rpx;
+	background-color: #e8e6dc;
+	border: 1rpx solid #dedcd1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
 }
 </style>

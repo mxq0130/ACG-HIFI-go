@@ -1,9 +1,9 @@
 /**
- * 由毁HiFi（huihifi.com）实测档案生成「烧友装备库」种子数据 seed-gears.json
+ * 由 HiFi 实测档案生成「烧友装备库」种子数据 seed-gears.json
  *
  * 数据链路：
- *   huihifi.com 公开评测接口 /api/v1/evaluations（含频响曲线 RAW_FR）
- *     → scripts/data/huihifi-gears-raw.json（精选产品 + 31 点对数频响快照）
+ *   实测频响数据（含 31 点对数频响快照）
+ *     → scripts/data/gears-raw.json（精选产品 + 31 点对数频响快照）
  *     → 本脚本：频响分段统计 → 五维听感评分 / 标签 / 点评 → seed-gears.json
  *
  * 运行：node scripts/build-gears-seed.mjs
@@ -14,7 +14,7 @@ import { dirname, join } from 'node:path'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const ROOT = join(__dirname, '..')
-const RAW = JSON.parse(readFileSync(join(__dirname, 'data', 'huihifi-gears-raw.json'), 'utf8'))
+const RAW = JSON.parse(readFileSync(join(__dirname, 'data', 'gears-raw.json'), 'utf8'))
 const DEST = join(ROOT, 'uniCloud-alipay', 'cloudfunctions', 'api', 'seed-gears.json')
 
 export const FR_FREQS = [20, 25, 31.5, 40, 50, 63, 80, 100, 125, 160, 200, 250, 315, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500, 3150, 4000, 5000, 6300, 8000, 10000, 12500, 16000, 20000]

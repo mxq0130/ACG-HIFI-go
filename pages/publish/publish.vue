@@ -91,9 +91,9 @@
 								:min="0"
 								:max="10"
 								:step="0.5"
-								activeColor="#1c1c1c"
-								backgroundColor="#eceae4"
-								block-color="#1c1c1c" block-size="16"
+								activeColor="#141413"
+								backgroundColor="#e8e6dc"
+								block-color="#141413" block-size="16"
 								show-value
 								@change="onScoreChange(d.key, $event)"
 							/>
@@ -152,9 +152,9 @@
 									:min="0"
 									:max="10"
 									:step="0.5"
-									activeColor="#1c1c1c"
-									backgroundColor="#eceae4"
-									block-color="#1c1c1c" block-size="16"
+									activeColor="#141413"
+									backgroundColor="#e8e6dc"
+									block-color="#141413" block-size="16"
 									@change="onRatingChange"
 								/>
 							</view>
@@ -525,17 +525,17 @@ async function onSubmit() {
 <style scoped>
 .publish-page {
 	min-height: 100vh;
-	background-color: #f7f4ed;
+	background-color: #faf9f5;
 	padding: 20rpx 32rpx 140rpx;
 	box-sizing: border-box;
-	color: #1c1c1c;
+	color: #141413;
 }
 
 .loading-tip {
 	padding: 200rpx 0;
 	text-align: center;
 	font-size: 25rpx;
-	color: #5f5f5d;
+	color: #5e5d59;
 }
 
 /* ===== 类型切换 ===== */
@@ -543,7 +543,7 @@ async function onSubmit() {
 	display: flex;
 	padding: 8rpx;
 	border-radius: 999rpx;
-	background-color: #eceae4;
+	background-color: #e8e6dc;
 	margin-bottom: 24rpx;
 }
 
@@ -556,15 +556,14 @@ async function onSubmit() {
 	justify-content: center;
 	font-size: 26rpx;
 	font-weight: 600;
-	color: #5f5f5d;
+	color: #5e5d59;
 	transition: all 0.2s ease;
 	white-space: nowrap;
 }
 
 .seg__item--on {
-	background-color: #1c1c1c;
-	color: #fcfbf8;
-	box-shadow: inset 0 1rpx 0 0 rgba(255, 255, 255, 0.2), 0 2rpx 6rpx rgba(0, 0, 0, 0.14);
+	background-color: #141413;
+	color: #f5f4ed;
 }
 
 /* ===== 提示条 ===== */
@@ -574,8 +573,8 @@ async function onSubmit() {
 	gap: 16rpx;
 	padding: 24rpx 26rpx;
 	border-radius: 22rpx;
-	background-color: #fcfbf8;
-	border: 1rpx solid #eceae4;
+	background-color: #f5f4ed;
+	border: 1rpx solid #e8e6dc;
 	margin-bottom: 22rpx;
 }
 
@@ -583,7 +582,7 @@ async function onSubmit() {
 	width: 14rpx;
 	height: 14rpx;
 	border-radius: 50%;
-	background-color: #1c1c1c;
+	background-color: #141413;
 	margin-top: 12rpx;
 	flex-shrink: 0;
 }
@@ -592,16 +591,16 @@ async function onSubmit() {
 	flex: 1;
 	font-size: 24rpx;
 	line-height: 1.65;
-	color: #5f5f5d;
+	color: #5e5d59;
 }
 
 /* ===== 卡片 ===== */
 .panel {
 	margin-bottom: 22rpx;
-	padding: 30rpx;
-	border-radius: 28rpx;
-	background-color: #fcfbf8;
-	border: 1rpx solid #eceae4;
+	padding: 32rpx;
+	border-radius: 32rpx;
+	background-color: #f5f4ed;
+	border: 0;
 	box-sizing: border-box;
 }
 
@@ -613,24 +612,24 @@ async function onSubmit() {
 	font-size: 30rpx;
 	font-weight: 600;
 	letter-spacing: -0.6rpx;
-	color: #1c1c1c;
+	color: #141413;
 	margin-bottom: 24rpx;
 }
 
 .panel__optional {
 	font-size: 21rpx;
 	font-weight: 400;
-	color: rgba(28, 28, 28, 0.45);
+	color: rgba(20, 20, 19, 0.45);
 }
 
 .panel__hint {
 	font-size: 21rpx;
 	font-weight: 600;
-	color: #5f5f5d;
+	color: #5e5d59;
 	padding: 2rpx 14rpx;
 	border-radius: 999rpx;
-	border: 1rpx solid #eceae4;
-	background-color: #f7f4ed;
+	border: 1rpx solid #e8e6dc;
+	background-color: #faf9f5;
 }
 
 /* ===== 封面 ===== */
@@ -643,11 +642,11 @@ async function onSubmit() {
 .cover-box {
 	width: 200rpx;
 	height: 200rpx;
-	border-radius: 22rpx;
+	border-radius: 8rpx;
 	overflow: hidden;
 	flex-shrink: 0;
-	border: 1rpx solid #eceae4;
-	background-color: #eceae4;
+	border: 1rpx solid #e8e6dc;
+	background-color: #e8e6dc;
 }
 
 .tone-0 { background: linear-gradient(135deg, #f6c4a8, #f2ddb0 55%, #b9cdf2); }
@@ -671,8 +670,8 @@ async function onSubmit() {
 	align-items: center;
 	justify-content: center;
 	gap: 10rpx;
-	background-color: #f7f4ed;
-	border: 2rpx dashed #d6d3cc;
+	background-color: #faf9f5;
+	border: 2rpx dashed #c2c0b6;
 	border-radius: 22rpx;
 	box-sizing: border-box;
 }
@@ -680,12 +679,12 @@ async function onSubmit() {
 .cover-box__plus {
 	font-size: 48rpx;
 	line-height: 1;
-	color: #1c1c1c;
+	color: #141413;
 }
 
 .cover-box__text {
 	font-size: 22rpx;
-	color: #5f5f5d;
+	color: #5e5d59;
 	font-weight: 600;
 }
 
@@ -700,7 +699,7 @@ async function onSubmit() {
 .cover-side__text {
 	font-size: 22rpx;
 	line-height: 1.65;
-	color: #5f5f5d;
+	color: #5e5d59;
 }
 
 .cover-side__btns {
@@ -712,7 +711,7 @@ async function onSubmit() {
 .link {
 	font-size: 24rpx;
 	font-weight: 600;
-	color: #1c1c1c;
+	color: #141413;
 	text-decoration: underline;
 	white-space: nowrap;
 }
@@ -736,7 +735,7 @@ async function onSubmit() {
 	gap: 6rpx;
 	font-size: 24rpx;
 	font-weight: 600;
-	color: #1c1c1c;
+	color: #141413;
 	margin-bottom: 12rpx;
 }
 
@@ -750,15 +749,15 @@ async function onSubmit() {
 	height: 88rpx;
 	padding: 0 26rpx;
 	border-radius: 18rpx;
-	background-color: #f7f4ed;
-	border: 1rpx solid #e5e2da;
+	background-color: #faf9f5;
+	border: 1rpx solid #dedcd1;
 	font-size: 26rpx;
-	color: #1c1c1c;
+	color: #141413;
 	box-sizing: border-box;
 }
 
 .input-ph {
-	color: rgba(28, 28, 28, 0.35);
+	color: rgba(20, 20, 19, 0.35);
 }
 
 .field__picker {
@@ -768,20 +767,20 @@ async function onSubmit() {
 	height: 88rpx;
 	padding: 0 26rpx;
 	border-radius: 18rpx;
-	background-color: #f7f4ed;
-	border: 1rpx solid #e5e2da;
+	background-color: #faf9f5;
+	border: 1rpx solid #dedcd1;
 	font-size: 26rpx;
-	color: #1c1c1c;
+	color: #141413;
 	box-sizing: border-box;
 }
 
 .field__picker--empty {
-	color: rgba(28, 28, 28, 0.38);
+	color: rgba(20, 20, 19, 0.38);
 }
 
 .field__picker-arrow {
 	font-size: 24rpx;
-	color: #5f5f5d;
+	color: #5e5d59;
 }
 
 .field__error {
@@ -811,11 +810,11 @@ async function onSubmit() {
 	min-height: 220rpx;
 	padding: 22rpx 26rpx;
 	border-radius: 18rpx;
-	background-color: #f7f4ed;
-	border: 1rpx solid #e5e2da;
+	background-color: #faf9f5;
+	border: 1rpx solid #dedcd1;
 	font-size: 26rpx;
 	line-height: 1.7;
-	color: #1c1c1c;
+	color: #141413;
 	box-sizing: border-box;
 }
 
@@ -823,7 +822,7 @@ async function onSubmit() {
 	margin-top: 8rpx;
 	text-align: right;
 	font-size: 20rpx;
-	color: rgba(28, 28, 28, 0.42);
+	color: rgba(20, 20, 19, 0.42);
 }
 
 /* ===== 评分滑块 ===== */
@@ -838,7 +837,7 @@ async function onSubmit() {
 	width: 88rpx;
 	font-size: 24rpx;
 	font-weight: 600;
-	color: #5f5f5d;
+	color: #5e5d59;
 	flex-shrink: 0;
 }
 
@@ -858,7 +857,7 @@ async function onSubmit() {
 	font-size: 34rpx;
 	font-weight: 600;
 	letter-spacing: -0.8rpx;
-	color: #1c1c1c;
+	color: #141413;
 	width: 76rpx;
 	flex-shrink: 0;
 	font-variant-numeric: tabular-nums;
@@ -880,16 +879,15 @@ async function onSubmit() {
 .submit-btn {
 	margin-top: 10rpx;
 	height: 96rpx;
-	border-radius: 16rpx;
-	background-color: #1c1c1c;
-	color: #fcfbf8;
+	border-radius: 20rpx;
+	background-color: #141413;
+	color: #f5f4ed;
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	font-size: 29rpx;
 	font-weight: 600;
 	letter-spacing: 0.5rpx;
-	box-shadow: inset 0 1rpx 0 0 rgba(255, 255, 255, 0.2), inset 0 0 0 1rpx rgba(0, 0, 0, 0.2), 0 2rpx 4rpx 0 rgba(0, 0, 0, 0.05);
 	box-sizing: border-box;
 }
 
@@ -902,6 +900,6 @@ async function onSubmit() {
 	text-align: center;
 	font-size: 21rpx;
 	line-height: 1.6;
-	color: rgba(28, 28, 28, 0.45);
+	color: rgba(20, 20, 19, 0.45);
 }
 </style>
