@@ -1,0 +1,23 @@
+# 依赖与缓存
+node_modules/
+unpackage/
+.hbuilderx/
+
+# 本地环境
+.env
+.env.local
+*.local
+
+# 编辑器 / 系统
+.idea/
+.vscode/*
+!.vscode/settings.json
+.DS_Store
+Thumbs.db
+
+# 日志
+*.log
+npm-debug.log*
+
+# 课程作业原始文档（不入库）
+*.doc
