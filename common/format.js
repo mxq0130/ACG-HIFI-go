@@ -3,8 +3,16 @@
  */
 export function formatPrice(n) {
 	const num = Number(n)
-	if (!isFinite(num)) return '—'
+	if (!isFinite(num) || num <= 0) return '价格待定'
 	return '¥' + num.toLocaleString('zh-CN')
+}
+
+/** 毫秒 → m:ss */
+export function formatDuration(ms) {
+	const total = Math.max(0, Math.floor((Number(ms) || 0) / 1000))
+	const m = Math.floor(total / 60)
+	const s = total % 60
+	return m + ':' + (s < 10 ? '0' + s : s)
 }
 
 export function formatCount(n) {
