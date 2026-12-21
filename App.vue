@@ -9,12 +9,19 @@ onLaunch(() => {
 </script>
 
 <style>
+/* ============================================================
+ * ACG·HIFI·GO Design System — Warm Paper (Lovable-inspired)
+ * Cream #f7f4ed · Charcoal #1c1c1c · Border #eceae4
+ * 灰阶全部由 #1c1c1c 透明度推导；权重只用 400 / 600；
+ * 卡片用 1px 暖边框而非重阴影；深色按钮用内阴影制造触感。
+ * ============================================================ */
 page {
-	background-color: #0d0f1c;
-	color: #f2f3ff;
+	background-color: #f7f4ed;
+	color: #1c1c1c;
 	font-size: 28rpx;
 	line-height: 1.5;
-	font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', sans-serif;
+	font-family: 'Camera Plain Variable', ui-sans-serif, system-ui, -apple-system, 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', sans-serif;
+	-webkit-font-smoothing: antialiased;
 }
 
 view, text, input, textarea, button, scroll-view, image {
@@ -23,48 +30,42 @@ view, text, input, textarea, button, scroll-view, image {
 
 .page {
 	min-height: 100vh;
-	padding: 24rpx 28rpx 80rpx;
+	padding: 28rpx 32rpx 96rpx;
+	background-color: #f7f4ed;
 	box-sizing: border-box;
 }
 
 .page--tab {
-	padding-bottom: 48rpx;
+	padding-bottom: 72rpx;
 }
 
-/* 卡片 */
+/* 卡片：与页面同底，仅用暖色细边框界定 */
 .card {
-	background-color: #171a2e;
+	background-color: #f7f4ed;
 	border-radius: 24rpx;
-	border: 1rpx solid rgba(255, 255, 255, 0.06);
-}
-
-.card--glow {
-	position: relative;
-	overflow: hidden;
-}
-
-/* 文字 */
-.grad-text {
-	background: linear-gradient(120deg, #8b6cff 0%, #ff5c8a 60%, #ffc857 100%);
-	-webkit-background-clip: text;
-	background-clip: text;
-	color: transparent;
+	border: 1rpx solid #eceae4;
 }
 
 .text-sub {
-	color: #9aa0bb;
+	color: #5f5f5d;
 }
 
 .text-muted {
-	color: #626889;
+	color: rgba(28, 28, 28, 0.4);
 }
 
 .text-gold {
-	color: #ffc857;
+	color: #1c1c1c;
+	font-weight: 600;
 }
 
 .text-accent {
-	color: #9b7cff;
+	color: #1c1c1c;
+	font-weight: 600;
+}
+
+.grad-text {
+	color: #1c1c1c;
 }
 
 .ellipsis {
@@ -81,60 +82,66 @@ view, text, input, textarea, button, scroll-view, image {
 	-webkit-box-orient: vertical;
 }
 
-/* 标签芯片 */
+/* 标签芯片：暖色描边药丸 */
 .chip {
 	display: inline-flex;
 	align-items: center;
 	padding: 10rpx 26rpx;
 	border-radius: 999rpx;
-	background-color: #171a2e;
-	color: #9aa0bb;
+	background-color: #f7f4ed;
+	color: rgba(28, 28, 28, 0.82);
 	font-size: 24rpx;
-	border: 1rpx solid rgba(255, 255, 255, 0.08);
+	border: 1rpx solid #eceae4;
 	white-space: nowrap;
 	line-height: 1.4;
+	font-weight: 400;
 }
 
 .chip--active {
-	background: linear-gradient(120deg, rgba(124, 92, 255, 0.28), rgba(255, 92, 138, 0.24));
-	border-color: rgba(155, 124, 255, 0.7);
-	color: #ffffff;
+	background-color: #1c1c1c;
+	border-color: #1c1c1c;
+	color: #fcfbf8;
 	font-weight: 600;
 }
 
 .chip--sm {
-	padding: 4rpx 14rpx;
+	padding: 4rpx 16rpx;
 	font-size: 20rpx;
 }
 
-/* 按钮 */
+/* 按钮：深色实心按钮带标志性内阴影 */
 .btn {
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	height: 88rpx;
-	border-radius: 24rpx;
+	border-radius: 16rpx;
 	font-size: 30rpx;
 	font-weight: 600;
 	line-height: 1;
 }
 
 .btn--primary {
-	background: linear-gradient(120deg, #7c5cff, #ff5c8a);
-	color: #ffffff;
-	box-shadow: 0 12rpx 32rpx rgba(124, 92, 255, 0.32);
+	background-color: #1c1c1c;
+	color: #fcfbf8;
+	box-shadow: inset 0 1rpx 0 0 rgba(255, 255, 255, 0.2), inset 0 0 0 1rpx rgba(0, 0, 0, 0.2), 0 2rpx 4rpx 0 rgba(0, 0, 0, 0.05);
 }
 
 .btn--ghost {
-	background-color: rgba(255, 255, 255, 0.06);
-	color: #d9dcf5;
-	border: 1rpx solid rgba(255, 255, 255, 0.1);
+	background-color: transparent;
+	color: #1c1c1c;
+	border: 1rpx solid rgba(28, 28, 28, 0.4);
+}
+
+.btn--cream {
+	background-color: #eceae4;
+	color: #1c1c1c;
 }
 
 .btn--danger {
-	background-color: rgba(255, 92, 108, 0.14);
-	color: #ff7a88;
-	border: 1rpx solid rgba(255, 92, 108, 0.4);
+	background-color: transparent;
+	color: #b42318;
+	border: 1rpx solid rgba(180, 35, 24, 0.35);
 }
 
 .btn--disabled {
@@ -142,8 +149,7 @@ view, text, input, textarea, button, scroll-view, image {
 }
 
 .btn-hover {
-	opacity: 0.82;
-	transform: scale(0.99);
+	opacity: 0.8;
 }
 
 /* 区块标题 */
@@ -151,40 +157,41 @@ view, text, input, textarea, button, scroll-view, image {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	margin: 40rpx 4rpx 20rpx;
+	margin: 48rpx 4rpx 20rpx;
 }
 
 .section-head__title {
-	font-size: 34rpx;
-	font-weight: 700;
-	color: #f2f3ff;
+	font-size: 36rpx;
+	font-weight: 600;
+	letter-spacing: -1rpx;
+	color: #1c1c1c;
 }
 
 .section-head__more {
 	font-size: 24rpx;
-	color: #9aa0bb;
+	color: #5f5f5d;
 }
 
-/* 悬浮发布按钮 */
+/* 悬浮发布按钮：深色圆形 + 内阴影 */
 .fab {
 	position: fixed;
 	right: 36rpx;
-	bottom: 72rpx;
-	width: 112rpx;
-	height: 112rpx;
+	bottom: 148rpx;
+	width: 108rpx;
+	height: 108rpx;
 	border-radius: 50%;
-	background: linear-gradient(135deg, #7c5cff, #ff5c8a);
+	background-color: #1c1c1c;
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	box-shadow: 0 16rpx 40rpx rgba(124, 92, 255, 0.45);
+	box-shadow: inset 0 1rpx 0 0 rgba(255, 255, 255, 0.2), inset 0 0 0 1rpx rgba(0, 0, 0, 0.2), 0 8rpx 24rpx rgba(0, 0, 0, 0.12);
 	z-index: 50;
 }
 
 .fab__plus {
-	color: #ffffff;
-	font-size: 64rpx;
-	font-weight: 300;
+	color: #fcfbf8;
+	font-size: 60rpx;
+	font-weight: 400;
 	line-height: 1;
 	margin-top: -6rpx;
 }

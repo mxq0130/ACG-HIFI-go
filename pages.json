@@ -52,10 +52,10 @@
         }
     ],
     "tabBar" : {
-        "color" : "#7d82a0",
-        "selectedColor" : "#9b7cff",
-        "backgroundColor" : "#12152b",
-        "borderStyle" : "black",
+        "color" : "#5f5f5d",
+        "selectedColor" : "#1c1c1c",
+        "backgroundColor" : "#f7f4ed",
+        "borderStyle" : "white",
         "list" : [
             {
                 "pagePath" : "pages/index/index",
@@ -84,11 +84,11 @@
         ]
     },
     "globalStyle" : {
-        "navigationBarTextStyle" : "white",
+        "navigationBarTextStyle" : "black",
         "navigationBarTitleText" : "ACG·HIFI·GO",
-        "navigationBarBackgroundColor" : "#0d0f1c",
-        "backgroundColor" : "#0d0f1c",
-        "backgroundColorTop" : "#0d0f1c",
-        "backgroundColorBottom" : "#0d0f1c"
+        "navigationBarBackgroundColor" : "#f7f4ed",
+        "backgroundColor" : "#f7f4ed",
+        "backgroundColorTop" : "#f7f4ed",
+        "backgroundColorBottom" : "#f7f4ed"
     }
 }

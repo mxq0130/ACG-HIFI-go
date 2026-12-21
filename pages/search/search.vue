@@ -1,70 +1,89 @@
 <template>
-	<view class="page search-page">
+	<view class="search-page">
+		<!-- 固定头部：搜索框 + 类型切换 -->
 		<view class="search-head">
-			<view class="search-row">
-				<uni-search-bar
+			<view class="search">
+				<text class="search__icon">⌕</text>
+				<input
+					class="search__input"
 					v-model="keyword"
 					:focus="autoFocus"
 					placeholder="输入关键词，回车搜索"
-					bg-color="#171a2e"
-					text-color="#f2f3ff"
-					:radius="18"
-					cancel-button="none"
+					placeholder-class="search__ph"
+					confirm-type="search"
 					@confirm="onSearch"
-					@clear="onClear"
 				/>
+				<view v-if="keyword" class="search__clear" @tap="onClear"><text>×</text></view>
+				<view class="search__go" hover-class="press" @tap="doSearch"><text>搜索</text></view>
 			</view>
-			<view class="seg-wrap">
-				<uni-segmented-control
-					:current="typeIndex"
-					:values="['搜装备', '搜唱片']"
-					style-type="button"
-					active-color="#7c5cff"
-					in-active-color="#1d2140"
-					@clickItem="onSeg"
-				/>
+
+			<view class="seg">
+				<view class="seg__item" :class="{ 'seg__item--on': typeIndex === 0 }" @tap="onSeg({ currentIndex: 0 })">搜装备</view>
+				<view class="seg__item" :class="{ 'seg__item--on': typeIndex === 1 }" @tap="onSeg({ currentIndex: 1 })">搜唱片</view>
 			</view>
 		</view>
 
-		<!-- 未搜索：快捷标签 -->
-		<view v-if="!searchedKeyword">
-			<view class="hot-title">🔥 热门搜索</view>
-			<view class="hot-tags">
-				<view class="chip" v-for="t in hotTags" :key="t" @tap="quickSearch(t)">#{{ t }}</view>
+		<!-- 未搜索：热门标签 -->
+		<view v-if="!searchedKeyword" class="hot">
+			<text class="hot__title">热门搜索</text>
+			<view class="hot__tags">
+				<view class="chip" v-for="t in hotTags" :key="t" @tap="quickSearch(t)"># {{ t }}</view>
 			</view>
-			<empty-state icon="🔍" title="搜索整个收藏柜" desc="可搜装备名称、品牌、专辑名、艺术家、出处与标签" />
+			<view class="hot__card">
+				<text class="hot__card-title">搜索整个收藏柜</text>
+				<text class="hot__card-desc">可搜装备名称、品牌、专辑名、艺术家、出处与标签；支持搜装备 / 搜唱片 双集合切换。</text>
+			</view>
 		</view>
 
 		<!-- 搜索结果 -->
 		<template v-else>
 			<view class="result-count" v-if="!loading">
-				找到 <text class="text-accent">{{ total }}</text> 条与「{{ searchedKeyword }}」相关的内容
+				<text>找到 </text>
+				<text class="result-count__num">{{ total }}</text>
+				<text> 条与「{{ searchedKeyword }}」相关的内容</text>
 			</view>
-			<view v-if="loading" class="loading-tip">搜索中…</view>
-			<view v-else-if="list.length">
+
+			<view v-if="loading && !list.length" class="skeleton">
+				<view v-for="n in 4" :key="n" class="sk-card">
+					<view class="sk-card__cover"></view>
+					<view class="sk-card__body">
+						<view class="sk-card__line sk-card__line--w70"></view>
+						<view class="sk-card__line sk-card__line--w45"></view>
+						<view class="sk-card__line sk-card__line--w55"></view>
+					</view>
+				</view>
+			</view>
+
+			<view v-else-if="list.length" class="list">
 				<item-card v-for="it in list" :key="it._id" :item="it" :type="currentType" @tap="goDetail(it._id)" />
-				<uni-load-more :status="loadMoreStatus" :icon-size="22" color="#626889" />
+				<view v-if="loadingMore" class="loadmore"><text>加载更多…</text></view>
+				<view v-else-if="!hasMore" class="loadmore"><text>— 已展示全部结果 —</text></view>
 			</view>
+
 			<empty-state
 				v-else
-				icon="🫥"
+				icon="🔍"
 				:title="`没有找到「${searchedKeyword}」相关内容`"
 				desc="换个关键词，或者切换上方「搜装备 / 搜唱片」试试"
 				action-text="重新搜索"
 				@action="resetSearch"
 			/>
 		</template>
+
+		<!-- 全局迷你播放条 + 全屏黑胶播放器 -->
+		<mini-player page="search" />
 	</view>
 </template>
 
 <script setup>
 /**
- * 统一搜索页：装备 / 唱片 双集合切换，关键词搜索 + 分页加载
+ * 统一搜索页（Lovable 暖纸风格）：装备 / 唱片 双集合切换，关键词搜索 + 分页加载
  */
 import { ref, computed } from 'vue'
-import { onLoad, onReachBottom } from '@dcloudio/uni-app'
+import { onLoad, onShow, onReachBottom } from '@dcloudio/uni-app'
 import { callApi, toastError } from '@/common/api.js'
 import { PAGE_SIZE } from '@/common/constants.js'
+import { setActivePage } from '@/common/player.js'
 
 const autoFocus = ref(true)
 const keyword = ref('')
@@ -80,13 +99,6 @@ const loadingMore = ref(false)
 const hotTags = ['水月雨', '森海塞尔', '泽野弘之', '孤独摇滚', '初音未来', '梶浦由记', 'RADWIMPS', '米津玄师']
 
 const currentType = computed(() => (typeIndex.value === 0 ? 'gear' : 'album'))
-const loadMoreStatus = computed(() => (loadingMore.value ? 'loading' : hasMore.value ? 'more' : 'noMore'))
-
-function extractVal(e) {
-	if (typeof e === 'string' || typeof e === 'number') return String(e)
-	if (e && e.value !== undefined) return String(e.value)
-	return keyword.value
-}
 
 async function loadPage(reset = false) {
 	if (reset) {
@@ -127,6 +139,10 @@ onLoad((query) => {
 	}
 })
 
+onShow(() => {
+	setActivePage('search')
+})
+
 onReachBottom(() => {
 	if (searchedKeyword.value) loadPage(false)
 })
@@ -141,8 +157,7 @@ function doSearch() {
 	loadPage(true)
 }
 
-function onSearch(e) {
-	keyword.value = extractVal(e)
+function onSearch() {
 	doSearch()
 }
 
@@ -178,54 +193,223 @@ function goDetail(id) {
 </script>
 
 <style scoped>
+.search-page {
+	min-height: 100vh;
+	background-color: #f7f4ed;
+	padding: 12rpx 32rpx 300rpx;
+	box-sizing: border-box;
+	color: #1c1c1c;
+}
+
+.press {
+	opacity: 0.8;
+}
+
 .search-head {
 	position: sticky;
 	top: 0;
 	z-index: 20;
-	background-color: #0d0f1c;
-	padding-bottom: 10rpx;
-	margin: 0 -28rpx 10rpx;
-	padding-left: 28rpx;
-	padding-right: 28rpx;
+	background-color: #f7f4ed;
+	padding: 8rpx 0 18rpx;
 }
 
-.search-row {
-	margin: 0 -18rpx;
+.search {
+	display: flex;
+	align-items: center;
+	height: 88rpx;
+	padding: 0 10rpx 0 26rpx;
+	border-radius: 999rpx;
+	background-color: #fcfbf8;
+	border: 1rpx solid #e5e2da;
+	box-shadow: inset 0 2rpx 6rpx rgba(28, 28, 28, 0.04);
+	box-sizing: border-box;
 }
 
-.search-row ::v-deep .uni-searchbar {
-	background-color: transparent;
-	padding: 10rpx 18rpx 12rpx;
+.search__icon {
+	font-size: 34rpx;
+	color: #1c1c1c;
+	margin-right: 12rpx;
+	line-height: 1;
 }
 
-.seg-wrap {
-	margin-top: 6rpx;
-	padding: 0 6rpx;
-}
-
-.hot-title {
-	margin: 28rpx 6rpx 18rpx;
+.search__input {
+	flex: 1;
+	min-width: 0;
+	height: 88rpx;
 	font-size: 26rpx;
-	color: #9aa0bb;
+	color: #1c1c1c;
 }
 
-.hot-tags {
+.search__ph {
+	color: rgba(28, 28, 28, 0.38);
+}
+
+.search__clear {
+	width: 46rpx;
+	height: 46rpx;
+	border-radius: 50%;
+	background-color: #eceae4;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 26rpx;
+	color: #5f5f5d;
+	flex-shrink: 0;
+	margin-right: 10rpx;
+}
+
+.search__go {
+	flex-shrink: 0;
+	height: 68rpx;
+	padding: 0 30rpx;
+	border-radius: 999rpx;
+	background-color: #1c1c1c;
+	color: #fcfbf8;
+	font-size: 24rpx;
+	font-weight: 600;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	white-space: nowrap;
+	box-shadow: inset 0 1rpx 0 0 rgba(255, 255, 255, 0.2), 0 2rpx 4rpx rgba(0, 0, 0, 0.08);
+}
+
+.seg {
+	display: flex;
+	padding: 8rpx;
+	border-radius: 999rpx;
+	background-color: #eceae4;
+	margin-top: 18rpx;
+}
+
+.seg__item {
+	flex: 1;
+	height: 68rpx;
+	border-radius: 999rpx;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 25rpx;
+	font-weight: 600;
+	color: #5f5f5d;
+	white-space: nowrap;
+}
+
+.seg__item--on {
+	background-color: #1c1c1c;
+	color: #fcfbf8;
+	box-shadow: inset 0 1rpx 0 0 rgba(255, 255, 255, 0.2), 0 2rpx 6rpx rgba(0, 0, 0, 0.14);
+}
+
+/* ===== 热门搜索 ===== */
+.hot {
+	padding-top: 18rpx;
+}
+
+.hot__title {
+	display: block;
+	font-size: 22rpx;
+	font-weight: 600;
+	letter-spacing: 2rpx;
+	color: #5f5f5d;
+	margin-bottom: 20rpx;
+}
+
+.hot__tags {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 14rpx;
-	padding: 0 6rpx;
 }
 
+.hot__card {
+	margin-top: 44rpx;
+	padding: 34rpx 30rpx;
+	border-radius: 28rpx;
+	background-color: #fcfbf8;
+	border: 1rpx solid #eceae4;
+	display: flex;
+	flex-direction: column;
+	gap: 12rpx;
+}
+
+.hot__card-title {
+	font-size: 32rpx;
+	font-weight: 600;
+	letter-spacing: -0.6rpx;
+	color: #1c1c1c;
+}
+
+.hot__card-desc {
+	font-size: 24rpx;
+	line-height: 1.7;
+	color: #5f5f5d;
+}
+
+/* ===== 结果 ===== */
 .result-count {
-	margin: 16rpx 6rpx 20rpx;
-	font-size: 24rpx;
-	color: #7d82a0;
+	margin: 14rpx 4rpx 22rpx;
+	font-size: 23rpx;
+	color: #5f5f5d;
 }
 
-.loading-tip {
-	padding: 80rpx 0;
+.result-count__num {
+	font-size: 28rpx;
+	font-weight: 600;
+	color: #1c1c1c;
+	font-variant-numeric: tabular-nums;
+}
+
+.list {
+	padding-top: 2rpx;
+}
+
+.loadmore {
+	padding: 26rpx 0 8rpx;
 	text-align: center;
-	font-size: 24rpx;
-	color: #626889;
+	font-size: 22rpx;
+	color: rgba(28, 28, 28, 0.42);
+}
+
+/* ===== 骨架屏 ===== */
+.sk-card {
+	display: flex;
+	align-items: center;
+	padding: 20rpx;
+	background-color: #fcfbf8;
+	border-radius: 24rpx;
+	border: 1rpx solid #eceae4;
+	margin-bottom: 20rpx;
+}
+
+.sk-card__cover {
+	width: 152rpx;
+	height: 152rpx;
+	border-radius: 16rpx;
+	background-color: #eceae4;
+	flex-shrink: 0;
+	margin-right: 22rpx;
+	animation: sk-pulse 1.4s ease-in-out infinite;
+}
+
+.sk-card__body {
+	flex: 1;
+	min-width: 0;
+}
+
+.sk-card__line {
+	height: 22rpx;
+	border-radius: 6rpx;
+	background-color: #eceae4;
+	margin-bottom: 14rpx;
+	animation: sk-pulse 1.4s ease-in-out infinite;
+}
+
+.sk-card__line--w70 { width: 70%; }
+.sk-card__line--w45 { width: 45%; }
+.sk-card__line--w55 { width: 55%; margin-bottom: 0; }
+
+@keyframes sk-pulse {
+	0%, 100% { opacity: 1; }
+	50% { opacity: 0.55; }
 }
 </style>

@@ -1,12 +1,12 @@
 <template>
-	<view class="page page--tab mine-page">
+	<view class="mine-page">
 		<!-- 个人资料 -->
-		<view class="profile card">
+		<view class="profile">
 			<view class="profile__avatar">{{ avatarChar }}</view>
 			<view class="profile__main">
 				<view class="profile__name-row">
-					<text class="profile__name">{{ nickname }}</text>
-					<text class="profile__edit" @tap="openEdit">✏️ 修改昵称</text>
+					<text class="profile__name ellipsis">{{ nickname }}</text>
+					<text class="profile__edit" hover-class="press" @tap="openEdit">修改昵称</text>
 				</view>
 				<view class="profile__id">本地匿名身份 · {{ shortKey }} · 无需登录</view>
 			</view>
@@ -14,37 +14,34 @@
 
 		<!-- 统计 -->
 		<view class="stats-row">
-			<view class="stat-card card">
+			<view class="stat-card">
 				<text class="stat-card__num">{{ myGears }}</text>
 				<text class="stat-card__label">我发布装备</text>
 			</view>
-			<view class="stat-card card">
+			<view class="stat-card">
 				<text class="stat-card__num">{{ myAlbums }}</text>
 				<text class="stat-card__label">我发布唱片</text>
 			</view>
-			<view class="stat-card card">
+			<view class="stat-card">
 				<text class="stat-card__num">{{ favCount }}</text>
 				<text class="stat-card__label">收藏 / 心愿</text>
 			</view>
-			<view class="stat-card card">
-				<text class="stat-card__num stat-card__num--gold">{{ totalLikes }}</text>
+			<view class="stat-card">
+				<text class="stat-card__num">{{ totalLikes }}</text>
 				<text class="stat-card__label">获赞总数</text>
 			</view>
 		</view>
 
 		<!-- 切换 -->
-		<view class="seg-wrap">
-			<uni-segmented-control
-				:current="tabIndex"
-				:values="['我的发布', '我的收藏 / 心愿单']"
-				style-type="button"
-				active-color="#7c5cff"
-				in-active-color="#1d2140"
-				@clickItem="onTab"
-			/>
+		<view class="seg">
+			<view class="seg__item" :class="{ 'seg__item--on': tabIndex === 0 }" @tap="onTab({ currentIndex: 0 })">我的发布</view>
+			<view class="seg__item" :class="{ 'seg__item--on': tabIndex === 1 }" @tap="onTab({ currentIndex: 1 })">我的收藏 / 心愿单</view>
 		</view>
 
-		<view v-if="loading" class="loading-tip">加载中…</view>
+		<view v-if="loading" class="loading-tip">
+			<view class="loading-tip__spinner"></view>
+			<text>加载中…</text>
+		</view>
 		<template v-else>
 			<view v-if="tabIndex === 0">
 				<view v-if="myList.length">
@@ -80,7 +77,7 @@
 					v-else
 					icon="⭐"
 					title="还没有收藏 / 心愿单"
-					desc="逛图鉴和唱片墙时点亮 ⭐，喜欢的内容就会出现在这里"
+					desc="逛图鉴和唱片墙时点亮星标，喜欢的内容就会出现在这里"
 					action-text="去逛装备图鉴"
 					@action="goGearTab"
 				/>
@@ -88,8 +85,9 @@
 		</template>
 
 		<!-- 昵称编辑弹层 -->
-		<uni-popup ref="editPopup" type="bottom" background-color="#171a2e">
+		<uni-popup ref="editPopup" type="bottom" background-color="transparent">
 			<view class="edit-sheet">
+				<view class="edit-sheet__bar"></view>
 				<view class="edit-sheet__title">修改昵称</view>
 				<input
 					class="edit-sheet__input"
@@ -100,17 +98,20 @@
 				/>
 				<view class="edit-sheet__error" v-if="nickError">{{ nickError }}</view>
 				<view class="edit-sheet__btns">
-					<view class="btn btn--ghost edit-sheet__btn" hover-class="btn-hover" @tap="closeEdit">取消</view>
-					<view class="btn btn--primary edit-sheet__btn" hover-class="btn-hover" @tap="saveNick">保存</view>
+					<view class="edit-sheet__btn edit-sheet__btn--ghost" hover-class="press" @tap="closeEdit">取消</view>
+					<view class="edit-sheet__btn edit-sheet__btn--main" hover-class="press" @tap="saveNick">保存</view>
 				</view>
 			</view>
 		</uni-popup>
+
+		<!-- 全局迷你播放条 + 全屏黑胶播放器 -->
+		<mini-player page="mine" tab />
 	</view>
 </template>
 
 <script setup>
 /**
- * 我的柜子：本地匿名身份、昵称编辑、数据统计、我的发布 / 我的收藏（心愿单）
+ * 我的柜子（Lovable 暖纸风格）：本地匿名身份、昵称编辑、数据统计、我的发布 / 我的收藏（心愿单）
  */
 import { ref, computed } from 'vue'
 import { onShow } from '@dcloudio/uni-app'
@@ -118,6 +119,7 @@ import { callApi, toastError } from '@/common/api.js'
 import { getOwnerKey, getDisplayName, getNickname, setNickname } from '@/common/store.js'
 import { consumeDirty } from '@/common/dirty.js'
 import { firstChar } from '@/common/format.js'
+import { setActivePage } from '@/common/player.js'
 
 const ownerKey = ref('')
 const nickname = ref('')
@@ -156,6 +158,7 @@ async function loadData() {
 }
 
 onShow(() => {
+	setActivePage('mine')
 	ownerKey.value = getOwnerKey()
 	nickname.value = getDisplayName()
 	if (!inited) {
@@ -186,7 +189,7 @@ function goGearTab() {
 function openEdit() {
 	nickInput.value = getNickname()
 	nickError.value = ''
-	if (editPopup.value && editPopup.value.open) editPopup.value.open()
+	if (editPopup.value && editPopup.value.open) editPopup.value.open('bottom')
 }
 
 function closeEdit() {
@@ -212,20 +215,31 @@ function saveNick() {
 
 <style scoped>
 .mine-page {
-	padding-top: 20rpx;
+	min-height: 100vh;
+	background-color: #f7f4ed;
+	padding: 20rpx 32rpx 340rpx;
+	box-sizing: border-box;
+	color: #1c1c1c;
 }
 
+.press {
+	opacity: 0.8;
+}
+
+/* ===== 个人资料 ===== */
 .profile {
 	display: flex;
 	align-items: center;
-	padding: 32rpx 28rpx;
-	background: linear-gradient(140deg, #2a1e66 0%, #231a4d 55%, #171a2e 100%);
-	border-color: rgba(155, 124, 255, 0.3);
+	padding: 34rpx 30rpx;
+	border-radius: 28rpx;
+	background: linear-gradient(135deg, #fdf1e4 0%, #fcfbf8 55%, #eef3fb 100%);
+	border: 1rpx solid #eceae4;
+	box-shadow: 0 6rpx 18rpx rgba(28, 28, 28, 0.05);
 }
 
 .profile__avatar {
-	width: 108rpx;
-	height: 108rpx;
+	width: 112rpx;
+	height: 112rpx;
 	border-radius: 50%;
 	flex-shrink: 0;
 	margin-right: 24rpx;
@@ -233,10 +247,11 @@ function saveNick() {
 	align-items: center;
 	justify-content: center;
 	font-size: 46rpx;
-	font-weight: 800;
-	color: #ffffff;
-	background: linear-gradient(135deg, #7c5cff, #ff5c8a);
-	box-shadow: 0 10rpx 24rpx rgba(124, 92, 255, 0.4);
+	font-weight: 600;
+	color: #fcfbf8;
+	background-color: #1c1c1c;
+	border: 4rpx solid #fcfbf8;
+	box-shadow: inset 0 1rpx 0 0 rgba(255, 255, 255, 0.2), 0 8rpx 18rpx rgba(28, 28, 28, 0.18);
 }
 
 .profile__main {
@@ -247,117 +262,196 @@ function saveNick() {
 .profile__name-row {
 	display: flex;
 	align-items: center;
-	gap: 16rpx;
+	gap: 14rpx;
 }
 
 .profile__name {
-	font-size: 36rpx;
-	font-weight: 800;
-	color: #ffffff;
+	flex: 1;
+	min-width: 0;
+	font-size: 38rpx;
+	font-weight: 600;
+	letter-spacing: -1rpx;
+	color: #1c1c1c;
+	line-height: 1.3;
 }
 
 .profile__edit {
-	font-size: 22rpx;
-	color: #c9b8ff;
-	padding: 6rpx 16rpx;
+	flex-shrink: 0;
+	font-size: 21rpx;
+	font-weight: 600;
+	color: #1c1c1c;
+	padding: 8rpx 20rpx;
 	border-radius: 999rpx;
-	background-color: rgba(255, 255, 255, 0.08);
-	border: 1rpx solid rgba(255, 255, 255, 0.12);
+	border: 1rpx solid rgba(28, 28, 28, 0.4);
+	background-color: #fcfbf8;
+	white-space: nowrap;
 }
 
 .profile__id {
-	margin-top: 10rpx;
+	margin-top: 12rpx;
 	font-size: 21rpx;
-	color: rgba(230, 226, 255, 0.6);
+	color: #5f5f5d;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
 }
 
+/* ===== 统计 ===== */
 .stats-row {
-	margin-top: 24rpx;
-	display: flex;
-	flex-wrap: wrap;
+	margin-top: 22rpx;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
 	gap: 16rpx;
 }
 
 .stat-card {
-	width: calc(50% - 8rpx);
-	padding: 24rpx 24rpx 20rpx;
 	display: flex;
 	flex-direction: column;
+	padding: 28rpx 26rpx;
+	border-radius: 24rpx;
+	background-color: #fcfbf8;
+	border: 1rpx solid #eceae4;
 }
 
 .stat-card__num {
-	font-size: 44rpx;
-	font-weight: 800;
-	color: #f2f3ff;
+	font-size: 50rpx;
+	font-weight: 600;
+	letter-spacing: -1.4rpx;
+	color: #1c1c1c;
 	line-height: 1.1;
-}
-
-.stat-card__num--gold {
-	color: #ffc857;
+	font-variant-numeric: tabular-nums;
 }
 
 .stat-card__label {
-	margin-top: 8rpx;
+	margin-top: 10rpx;
 	font-size: 22rpx;
-	color: #7d82a0;
+	color: #5f5f5d;
 }
 
-.seg-wrap {
-	margin-top: 28rpx;
-	margin-bottom: 24rpx;
-	padding: 0 4rpx;
+/* ===== 切换 ===== */
+.seg {
+	display: flex;
+	padding: 8rpx;
+	border-radius: 999rpx;
+	background-color: #eceae4;
+	margin: 28rpx 0 24rpx;
+}
+
+.seg__item {
+	flex: 1;
+	height: 70rpx;
+	border-radius: 999rpx;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 24rpx;
+	font-weight: 600;
+	color: #5f5f5d;
+	white-space: nowrap;
+}
+
+.seg__item--on {
+	background-color: #1c1c1c;
+	color: #fcfbf8;
+	box-shadow: inset 0 1rpx 0 0 rgba(255, 255, 255, 0.2), 0 2rpx 6rpx rgba(0, 0, 0, 0.14);
 }
 
 .loading-tip {
-	padding: 80rpx 0;
-	text-align: center;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 18rpx;
+	padding: 120rpx 0;
 	font-size: 24rpx;
-	color: #626889;
+	color: #5f5f5d;
 }
 
-/* 昵称编辑弹层 */
+.loading-tip__spinner {
+	width: 44rpx;
+	height: 44rpx;
+	border-radius: 50%;
+	border: 4rpx solid #e5e2da;
+	border-top-color: #1c1c1c;
+	animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+	to { transform: rotate(360deg); }
+}
+
+/* ===== 昵称编辑弹层 ===== */
 .edit-sheet {
-	padding: 32rpx 32rpx calc(32rpx + env(safe-area-inset-bottom));
-	border-top-left-radius: 32rpx;
-	border-top-right-radius: 32rpx;
+	background-color: #f7f4ed;
+	border-radius: 32rpx 32rpx 0 0;
+	padding: 20rpx 36rpx calc(36rpx + env(safe-area-inset-bottom));
+	border-top: 1rpx solid #eceae4;
+}
+
+.edit-sheet__bar {
+	width: 72rpx;
+	height: 8rpx;
+	border-radius: 999rpx;
+	background-color: #d6d3cc;
+	margin: 0 auto 24rpx;
 }
 
 .edit-sheet__title {
-	font-size: 30rpx;
-	font-weight: 700;
-	color: #f2f3ff;
+	font-size: 32rpx;
+	font-weight: 600;
+	letter-spacing: -0.6rpx;
+	color: #1c1c1c;
 	margin-bottom: 24rpx;
 }
 
 .edit-sheet__input {
 	height: 88rpx;
-	padding: 0 24rpx;
-	border-radius: 20rpx;
-	background-color: #0f1224;
-	border: 1rpx solid rgba(255, 255, 255, 0.08);
-	font-size: 28rpx;
-	color: #f2f3ff;
+	padding: 0 26rpx;
+	border-radius: 18rpx;
+	background-color: #fcfbf8;
+	border: 1rpx solid #e5e2da;
+	font-size: 27rpx;
+	color: #1c1c1c;
+	box-sizing: border-box;
 }
 
 .input-ph {
-	color: #626889;
+	color: rgba(28, 28, 28, 0.35);
 }
 
 .edit-sheet__error {
 	margin-top: 12rpx;
 	font-size: 22rpx;
-	color: #ff7a88;
+	color: #b42318;
 }
 
 .edit-sheet__btns {
 	margin-top: 28rpx;
 	display: flex;
-	gap: 20rpx;
+	gap: 16rpx;
 }
 
 .edit-sheet__btn {
 	flex: 1;
-	height: 84rpx;
-	font-size: 28rpx;
+	height: 88rpx;
+	border-radius: 16rpx;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 27rpx;
+	font-weight: 600;
+	box-sizing: border-box;
+}
+
+.edit-sheet__btn--ghost {
+	border: 1rpx solid rgba(28, 28, 28, 0.4);
+	color: #1c1c1c;
+	background-color: transparent;
+}
+
+.edit-sheet__btn--main {
+	background-color: #1c1c1c;
+	color: #fcfbf8;
+	box-shadow: inset 0 1rpx 0 0 rgba(255, 255, 255, 0.2), inset 0 0 0 1rpx rgba(0, 0, 0, 0.2), 0 2rpx 4rpx 0 rgba(0, 0, 0, 0.05);
 }
 </style>

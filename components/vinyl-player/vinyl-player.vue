@@ -1,73 +1,65 @@
 <template>
-	<view v-if="visible && current" class="vp" :style="{ '--accent': current.theme || '#7c5cff' }">
-		<!-- 氛围背景 -->
-		<view class="vp__bg">
-			<image class="vp__bg-img" :src="current.cover" mode="aspectFill" />
-			<view class="vp__bg-mask"></view>
-			<view class="vp__glow vp__glow--a"></view>
-			<view class="vp__glow vp__glow--b"></view>
-		</view>
+	<view v-if="show && track" class="vp">
+		<!-- 暖色多层渐变氛围（Lovable 式轻柔色彩晕染） -->
+		<view class="vp__wash"></view>
 
 		<!-- 顶栏 -->
 		<view class="vp__top">
-			<view class="vp__close" hover-class="vp__hover" @tap="onClose">
-				<text class="vp__close-icon">⌄</text>
+			<view class="vp__pill" hover-class="vp__hover" @tap="onClose">
+				<text class="vp__pill-icon">⌄</text>
 			</view>
 			<view class="vp__now">
 				<text class="vp__now-label">NOW PLAYING</text>
-				<text class="vp__now-sub">二次元唱片墙 · 网易云外链音源</text>
+				<view class="vp__eq" :class="{ 'vp__eq--paused': !playerState.playing }">
+					<view class="vp__eq-bar" v-for="n in 5" :key="n" :style="{ animationDelay: (n * 0.12) + 's', animationDuration: (0.6 + (n % 3) * 0.16) + 's' }"></view>
+				</view>
 			</view>
-			<view class="vp__detail" hover-class="vp__hover" @tap="onDetail">乐评 ⓘ</view>
+			<view class="vp__ghost" hover-class="vp__hover" @tap="onDetail">乐评 ↗</view>
 		</view>
 
 		<!-- 唱机舞台 -->
 		<view class="vp__stage">
-			<view class="vp__halo"></view>
-			<!-- 黑胶唱片 -->
-			<view class="vp__disc" :class="{ 'vp__disc--playing': playing }">
+			<view class="vp__shadow"></view>
+			<view class="vp__disc" :class="{ 'vp__disc--playing': playerState.playing }">
 				<view class="vp__groove vp__groove--1"></view>
 				<view class="vp__groove vp__groove--2"></view>
 				<view class="vp__groove vp__groove--3"></view>
 				<view class="vp__label">
-					<image class="vp__cover" :src="current.cover" mode="aspectFill" />
+					<image v-if="track.cover" class="vp__cover" :src="track.cover" mode="aspectFill" />
+					<text v-else class="vp__label-fallback">GO</text>
 					<view class="vp__spindle"></view>
 				</view>
 				<view class="vp__shine"></view>
 			</view>
 			<!-- 唱臂 -->
-			<view class="vp__arm" :class="{ 'vp__arm--down': playing }">
+			<view class="vp__arm" :class="{ 'vp__arm--down': playerState.playing }">
 				<view class="vp__arm-base"></view>
 				<view class="vp__arm-rod"></view>
 				<view class="vp__arm-head"></view>
-			</view>
-			<!-- 均衡器 -->
-			<view class="vp__eq" :class="{ 'vp__eq--paused': !playing }">
-				<view class="vp__eq-bar" v-for="n in 7" :key="n" :style="{ animationDelay: (n * 0.11) + 's', animationDuration: (0.62 + (n % 3) * 0.18) + 's' }"></view>
 			</view>
 		</view>
 
 		<!-- 歌曲信息 -->
 		<view class="vp__info">
-			<text class="vp__title ellipsis">{{ current.title }}</text>
-			<text class="vp__artist ellipsis">{{ current.artist }}</text>
+			<text class="vp__title ellipsis">{{ track.title }}</text>
+			<text class="vp__artist ellipsis">{{ track.artist }}</text>
 			<view class="vp__badges">
-				<text class="vp__badge" :style="{ borderColor: (current.theme || '#7c5cff') }">{{ current.category }}</text>
-				<text v-if="current.album" class="vp__badge">《{{ current.album }}》</text>
-				<text v-if="current.year" class="vp__badge">{{ current.year }}</text>
+				<text v-if="track.category" class="vp__badge">{{ track.category }}</text>
+				<text v-if="track.album" class="vp__badge ellipsis">《{{ track.album }}》</text>
+				<text v-if="track.year" class="vp__badge">{{ track.year }}</text>
 			</view>
 		</view>
 
 		<!-- 歌词 -->
 		<view class="vp__lyrics">
-			<view v-if="errorMsg" class="vp__error">
-				<text class="vp__error-icon">⚠️</text>
-				<text class="vp__error-text">{{ errorMsg }}</text>
-				<view class="vp__retry" hover-class="vp__hover" @tap="reload">重试 / 重新加载</view>
+			<view v-if="playerState.errorMsg" class="vp__error">
+				<text class="vp__error-text">{{ playerState.errorMsg }}</text>
+				<view class="vp__ghost vp__ghost--sm" hover-class="vp__hover" @tap="retry">重新加载</view>
 			</view>
-			<view v-else-if="!lyricLines.length" class="vp__lyric-empty">🎼 纯音乐 / 暂无歌词，请静静聆听</view>
+			<view v-else-if="!lyricLines.length" class="vp__lyric-empty">纯音乐 / 暂无歌词，请静静聆听</view>
 			<view v-else class="vp__lyric-window">
 				<view class="vp__lyric-track" :style="{ transform: 'translateY(' + lyricOffset + 'rpx)' }">
-					<view v-for="(l, i) in lyricLines" :key="i" class="vp__lyric-line" :class="{ 'vp__lyric-line--active': i === activeLine, 'vp__lyric-line--near': Math.abs(i - activeLine) === 1 }">
+					<view v-for="(l, i) in lyricLines" :key="i" class="vp__lyric-line" :class="{ 'vp__lyric-line--active': i === activeLine }">
 						{{ l.text }}
 					</view>
 				</view>
@@ -76,53 +68,42 @@
 
 		<!-- 进度 -->
 		<view class="vp__progress">
-			<text class="vp__time">{{ formatDuration(curSec * 1000) }}</text>
-			<slider class="vp__slider" :value="curSec" :max="durationSec || 1" activeColor="#ff5c8a" backgroundColor="rgba(255,255,255,0.16)" block-size="14" block-color="#ffffff" @change="onSeek" />
-			<text class="vp__time">{{ formatDuration((durationSec || 0) * 1000) }}</text>
+			<text class="vp__time">{{ formatDuration(playerState.curSec * 1000) }}</text>
+			<slider class="vp__slider" :value="playerState.curSec" :max="playerState.durationSec || 1" activeColor="#1c1c1c" backgroundColor="#e5e2da" block-size="14" block-color="#1c1c1c" @change="onSeek" />
+			<text class="vp__time">{{ formatDuration((playerState.durationSec || 0) * 1000) }}</text>
 		</view>
 
 		<!-- 控制 -->
 		<view class="vp__controls">
 			<view class="vp__ctrl vp__ctrl--side" hover-class="vp__hover" @tap="prev"><text>⏮</text></view>
 			<view class="vp__ctrl vp__ctrl--main" hover-class="vp__hover" @tap="togglePlay">
-				<text v-if="loading" class="vp__ctrl-icon">◌</text>
-				<text v-else class="vp__ctrl-icon">{{ playing ? '⏸' : '▶' }}</text>
+				<text v-if="playerState.loading" class="vp__ctrl-icon">◌</text>
+				<text v-else class="vp__ctrl-icon">{{ playerState.playing ? '⏸' : '▶' }}</text>
 			</view>
 			<view class="vp__ctrl vp__ctrl--side" hover-class="vp__hover" @tap="next"><text>⏭</text></view>
 		</view>
 		<view class="vp__queue">
-			<text class="vp__queue-text">唱片墙 · 第 {{ index + 1 }} / {{ playlist.length }} 张</text>
-			<text class="vp__queue-src">音源：music.163.com 外链 · id {{ current.neteaseId || '—' }}</text>
+			<text>第 {{ playerState.index + 1 }} / {{ playerState.playlist.length }} 首 · 切换页面音乐不中断</text>
 		</view>
 	</view>
 </template>
 
 <script setup>
 /**
- * VinylPlayer 唱片墙沉浸式播放器（一镜到底的黑胶舞台）
- * 动效：黑胶旋转 · 唱臂起落 · 7 段均衡器律动 · LRC 歌词逐行居中滚动 · 唱片封面色氛围光
- * 音源：网易云音乐官方外链 https://music.163.com/song/media/outer/url?id=<neteaseId>.mp3
+ * VinylPlayer 全屏黑胶播放器（暖纸极简风）
+ * 直接读写 common/player.js 全局 Store：切换页面 / 跳转详情时音频继续播放
  */
-import { ref, computed, watch, onUnmounted, getCurrentInstance } from 'vue'
-import { neteaseAudioUrl } from '@/common/constants.js'
+import { ref, computed, watch } from 'vue'
+import { playerState, currentTrack, togglePlay, next, prev, seek, retry, closeFull } from '@/common/player.js'
 import { formatDuration } from '@/common/format.js'
 
 const props = defineProps({
-	visible: { type: Boolean, default: false },
-	playlist: { type: Array, default: () => [] },
-	index: { type: Number, default: 0 }
+	page: { type: String, default: '' }
 })
-const emit = defineEmits(['close', 'change', 'detail'])
 
-const instance = getCurrentInstance()
-let audio = null
-const playing = ref(false)
-const loading = ref(false)
-const curSec = ref(0)
-const durationSec = ref(0)
-const errorMsg = ref('')
-
-const current = computed(() => props.playlist[props.index] || null)
+const track = currentTrack
+const show = computed(() => playerState.visible && (!props.page || playerState.activePage === props.page))
+const activeLine = ref(0)
 
 /** LRC 解析：[mm:ss.xx] 时间标签 → 时间轴数组 */
 function parseLrc(raw) {
@@ -144,143 +125,42 @@ function parseLrc(raw) {
 		if (text && times.length) times.forEach((t) => out.push({ t, text }))
 	}
 	out.sort((a, b) => a.t - b.t)
-	// 同一时间点去重
 	return out.filter((x, i) => i === 0 || x.t !== out[i - 1].t)
 }
 
-const lyricLines = computed(() => {
-	// 开头的「作词/作曲」元信息保留，方便展示
-	return parseLrc(current.value && current.value.lyrics)
-})
+const lyricLines = computed(() => parseLrc(track.value && track.value.lyrics))
 
-const activeLine = computed(() => {
+watch([() => playerState.curSec, lyricLines], () => {
 	const arr = lyricLines.value
-	if (!arr.length) return -1
+	if (!arr.length) { activeLine.value = 0; return }
+	const t = playerState.curSec + 0.15
 	let lo = 0, hi = arr.length - 1, ans = 0
 	while (lo <= hi) {
 		const mid = (lo + hi) >> 1
-		if (arr[mid].t <= curSec.value + 0.15) { ans = mid; lo = mid + 1 } else hi = mid - 1
+		if (arr[mid].t <= t) { ans = mid; lo = mid + 1 } else hi = mid - 1
 	}
-	return ans
+	activeLine.value = ans
 })
 
-/** 歌词轨道位移：让当前行落在 5 行窗口正中间（每行 64rpx，窗口 320rpx） */
 const lyricOffset = computed(() => {
 	const idx = Math.max(0, activeLine.value)
 	return 160 - idx * 64 - 32
 })
 
-function ensureAudio() {
-	if (audio) return
-	audio = uni.createInnerAudioContext()
-	audio.obeyMuteSwitch = false
-	audio.onPlay(() => { playing.value = true; loading.value = false })
-	audio.onPause(() => { playing.value = false })
-	audio.onStop(() => { playing.value = false })
-	audio.onWaiting(() => { loading.value = true })
-	audio.onCanplay(() => { loading.value = false })
-	audio.onTimeUpdate(() => {
-		if (!audio) return
-		curSec.value = audio.currentTime || 0
-		if (audio.duration && isFinite(audio.duration) && audio.duration > 0) durationSec.value = audio.duration
-	})
-	audio.onEnded(() => { next() })
-	audio.onError((err) => {
-		console.warn('[VinylPlayer] audio error', err)
-		loading.value = false
-		playing.value = false
-		errorMsg.value = '外链音源加载失败（可能为 VIP / 版权受限曲目），换一首试试'
-	})
-}
-
-function loadTrack(autoplay = true) {
-	const item = current.value
-	if (!item) return
-	errorMsg.value = ''
-	curSec.value = 0
-	durationSec.value = (Number(item.duration) || 0) / 1000
-	if (!item.neteaseId) {
-		playing.value = false
-		errorMsg.value = '这首唱片没有绑定网易云歌曲 ID，无法播放外链音源'
-		return
-	}
-	ensureAudio()
-	loading.value = true
-	try {
-		audio.stop()
-	} catch (e) {}
-	audio.src = neteaseAudioUrl(item.neteaseId)
-	if (autoplay) audio.play()
-}
-
-function reload() {
-	loadTrack(true)
-}
-
-function togglePlay() {
-	if (errorMsg.value) { reload(); return }
-	if (!current.value || !current.value.neteaseId) { reload(); return }
-	ensureAudio()
-	if (playing.value) audio.pause()
-	else {
-		if (!audio.src) loadTrack(true)
-		else audio.play()
-	}
-}
-
-function next() {
-	if (!props.playlist.length) return
-	emit('change', (props.index + 1) % props.playlist.length)
-}
-
-function prev() {
-	if (!props.playlist.length) return
-	emit('change', (props.index - 1 + props.playlist.length) % props.playlist.length)
-}
-
 function onSeek(e) {
 	const val = Number(e && e.detail && e.detail.value)
-	if (!isFinite(val)) return
-	curSec.value = val
-	if (audio) audio.seek(val)
+	if (isFinite(val)) seek(val)
 }
 
 function onClose() {
-	if (audio) {
-		try { audio.pause() } catch (e) {}
-	}
-	playing.value = false
-	emit('close')
+	closeFull()
 }
 
 function onDetail() {
-	if (current.value) emit('detail', current.value)
+	const t = track.value
+	closeFull()
+	if (t && t._id) uni.navigateTo({ url: `/pages/detail/detail?type=album&id=${t._id}` })
 }
-
-watch(
-	() => props.visible,
-	(v) => {
-		if (v && current.value) loadTrack(true)
-		else if (!v && audio) {
-			try { audio.pause() } catch (e) {}
-			playing.value = false
-		}
-	}
-)
-
-watch(
-	() => props.index,
-	() => {
-		if (props.visible) loadTrack(true)
-	}
-)
-
-onUnmounted(() => {
-	if (audio) {
-		try { audio.stop(); audio.destroy() } catch (e) {}
-		audio = null
-	}
-})
 </script>
 
 <style scoped>
@@ -294,71 +174,27 @@ onUnmounted(() => {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	padding: 28rpx 40rpx calc(28rpx + env(safe-area-inset-bottom));
-	background-color: #070816;
+	padding: 32rpx 44rpx calc(32rpx + env(safe-area-inset-bottom));
+	background-color: #f7f4ed;
 	overflow: hidden;
-	color: #f2f3ff;
-	--accent: #7c5cff;
+	color: #1c1c1c;
 }
 
-/* 背景 */
-.vp__bg {
+/* 柔和暖色渐变晕染 */
+.vp__wash {
 	position: absolute;
 	left: 0;
-	top: 0;
+	top: -20%;
 	right: 0;
-	bottom: 0;
-	z-index: 0;
+	height: 75%;
+	pointer-events: none;
+	background:
+		radial-gradient(60% 55% at 18% 18%, rgba(255, 176, 140, 0.42) 0%, rgba(255, 176, 140, 0) 70%),
+		radial-gradient(55% 50% at 82% 12%, rgba(255, 214, 140, 0.40) 0%, rgba(255, 214, 140, 0) 70%),
+		radial-gradient(60% 55% at 50% 40%, rgba(168, 196, 255, 0.32) 0%, rgba(168, 196, 255, 0) 72%);
+	filter: blur(10px);
 }
 
-.vp__bg-img {
-	width: 100%;
-	height: 100%;
-	transform: scale(1.25);
-	filter: blur(46px) saturate(1.4);
-	opacity: 0.42;
-}
-
-.vp__bg-mask {
-	position: absolute;
-	left: 0;
-	top: 0;
-	right: 0;
-	bottom: 0;
-	background: radial-gradient(circle at 50% 30%, rgba(10, 12, 30, 0.25), rgba(6, 7, 18, 0.94) 74%);
-}
-
-.vp__glow {
-	position: absolute;
-	border-radius: 50%;
-	filter: blur(70px);
-	opacity: 0.4;
-}
-
-.vp__glow--a {
-	width: 420rpx;
-	height: 420rpx;
-	left: -120rpx;
-	top: 12%;
-	background: var(--accent);
-	animation: vp-float 7s ease-in-out infinite;
-}
-
-.vp__glow--b {
-	width: 360rpx;
-	height: 360rpx;
-	right: -100rpx;
-	bottom: 16%;
-	background: #22d3ee;
-	animation: vp-float 9s ease-in-out infinite reverse;
-}
-
-@keyframes vp-float {
-	0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-	50% { transform: translate3d(30rpx, -40rpx, 0) scale(1.12); }
-}
-
-/* 顶栏 */
 .vp__top {
 	position: relative;
 	z-index: 2;
@@ -366,57 +202,83 @@ onUnmounted(() => {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	padding-top: 12rpx;
 }
 
-.vp__close {
+.vp__pill {
 	width: 76rpx;
 	height: 76rpx;
 	border-radius: 50%;
-	background: rgba(255, 255, 255, 0.08);
-	border: 1rpx solid rgba(255, 255, 255, 0.12);
+	background-color: #f7f4ed;
+	border: 1rpx solid #e5e2da;
+	box-shadow: inset 0 1rpx 0 0 rgba(255, 255, 255, 0.6), 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
 	display: flex;
 	align-items: center;
 	justify-content: center;
 }
 
-.vp__close-icon {
-	font-size: 40rpx;
+.vp__pill-icon {
+	font-size: 38rpx;
 	line-height: 1;
-	color: #ffffff;
+	color: #1c1c1c;
 }
 
 .vp__now {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
+	gap: 8rpx;
 }
 
 .vp__now-label {
-	font-size: 22rpx;
+	font-size: 21rpx;
 	letter-spacing: 4rpx;
-	color: #ffc857;
-	font-weight: 700;
+	color: #5f5f5d;
+	font-weight: 600;
 }
 
-.vp__now-sub {
-	font-size: 19rpx;
-	color: #8b90b3;
-	margin-top: 2rpx;
+.vp__eq {
+	display: flex;
+	align-items: flex-end;
+	gap: 5rpx;
+	height: 22rpx;
 }
 
-.vp__detail {
-	padding: 12rpx 22rpx;
+.vp__eq-bar {
+	width: 5rpx;
+	height: 22rpx;
+	border-radius: 4rpx;
+	background-color: #1c1c1c;
+	transform-origin: 50% 100%;
+	animation: vp-eq 0.8s ease-in-out infinite alternate;
+}
+
+.vp__eq--paused .vp__eq-bar {
+	animation-play-state: paused;
+	transform: scaleY(0.3);
+}
+
+@keyframes vp-eq {
+	0% { transform: scaleY(0.25); }
+	50% { transform: scaleY(1); }
+	100% { transform: scaleY(0.45); }
+}
+
+.vp__ghost {
+	padding: 14rpx 26rpx;
 	border-radius: 999rpx;
-	font-size: 22rpx;
-	color: #e6e3ff;
-	background: rgba(255, 255, 255, 0.08);
-	border: 1rpx solid rgba(255, 255, 255, 0.12);
+	font-size: 23rpx;
+	color: #1c1c1c;
+	border: 1rpx solid rgba(28, 28, 28, 0.4);
+	background-color: transparent;
+}
+
+.vp__ghost--sm {
+	padding: 12rpx 30rpx;
+	font-size: 24rpx;
 }
 
 .vp__hover {
-	opacity: 0.82;
-	transform: scale(0.96);
+	opacity: 0.8;
 }
 
 /* 唱机舞台 */
@@ -425,25 +287,21 @@ onUnmounted(() => {
 	z-index: 2;
 	width: 560rpx;
 	height: 560rpx;
-	margin-top: 18rpx;
+	margin-top: 26rpx;
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	flex-shrink: 0;
 }
 
-.vp__halo {
+.vp__shadow {
 	position: absolute;
-	width: 520rpx;
-	height: 520rpx;
+	width: 420rpx;
+	height: 80rpx;
+	bottom: 34rpx;
 	border-radius: 50%;
-	background: radial-gradient(circle, rgba(124, 92, 255, 0.30) 0%, rgba(34, 211, 238, 0.12) 46%, rgba(0, 0, 0, 0) 70%);
-	animation: vp-breathe 3.6s ease-in-out infinite;
-}
-
-@keyframes vp-breathe {
-	0%, 100% { transform: scale(1); opacity: 0.8; }
-	50% { transform: scale(1.08); opacity: 1; }
+	background: radial-gradient(ellipse at center, rgba(28, 28, 28, 0.22) 0%, rgba(28, 28, 28, 0) 70%);
+	filter: blur(6px);
 }
 
 .vp__disc {
@@ -451,8 +309,8 @@ onUnmounted(() => {
 	width: 440rpx;
 	height: 440rpx;
 	border-radius: 50%;
-	background: repeating-radial-gradient(circle at 50% 50%, #12131c 0rpx, #12131c 5rpx, #1c1e2c 6rpx, #101119 11rpx);
-	box-shadow: 0 24rpx 80rpx rgba(0, 0, 0, 0.7), 0 0 0 8rpx rgba(255, 255, 255, 0.04), inset 0 0 40rpx rgba(0, 0, 0, 0.8);
+	background: repeating-radial-gradient(circle at 50% 50%, #161616 0rpx, #161616 5rpx, #242424 6rpx, #131313 11rpx);
+	box-shadow: 0 24rpx 60rpx rgba(28, 28, 28, 0.28), 0 0 0 2rpx rgba(28, 28, 28, 0.08);
 	animation: vp-spin 14s linear infinite;
 	animation-play-state: paused;
 }
@@ -469,26 +327,28 @@ onUnmounted(() => {
 .vp__groove {
 	position: absolute;
 	border-radius: 50%;
-	border: 1rpx solid rgba(255, 255, 255, 0.055);
+	border: 1rpx solid rgba(255, 255, 255, 0.06);
 }
 
 .vp__groove--1 { left: 28rpx; top: 28rpx; right: 28rpx; bottom: 28rpx; }
-.vp__groove--2 { left: 64rpx; top: 64rpx; right: 64rpx; bottom: 64rpx; border-color: rgba(255, 255, 255, 0.09); }
+.vp__groove--2 { left: 64rpx; top: 64rpx; right: 64rpx; bottom: 64rpx; border-color: rgba(255, 255, 255, 0.1); }
 .vp__groove--3 { left: 100rpx; top: 100rpx; right: 100rpx; bottom: 100rpx; }
 
 .vp__label {
 	position: absolute;
 	left: 50%;
 	top: 50%;
-	width: 240rpx;
-	height: 240rpx;
-	margin-left: -120rpx;
-	margin-top: -120rpx;
+	width: 236rpx;
+	height: 236rpx;
+	margin-left: -118rpx;
+	margin-top: -118rpx;
 	border-radius: 50%;
 	overflow: hidden;
-	border: 6rpx solid rgba(255, 255, 255, 0.14);
-	box-shadow: 0 0 30rpx rgba(0, 0, 0, 0.6);
-	background: #1a1c30;
+	border: 6rpx solid #eceae4;
+	background: linear-gradient(135deg, #f6c4a8, #f2ddb0 55%, #b9cdf2);
+	display: flex;
+	align-items: center;
+	justify-content: center;
 }
 
 .vp__cover {
@@ -496,17 +356,24 @@ onUnmounted(() => {
 	height: 100%;
 }
 
+.vp__label-fallback {
+	font-size: 54rpx;
+	font-weight: 600;
+	letter-spacing: 2rpx;
+	color: #1c1c1c;
+}
+
 .vp__spindle {
 	position: absolute;
 	left: 50%;
 	top: 50%;
-	width: 24rpx;
-	height: 24rpx;
-	margin-left: -12rpx;
-	margin-top: -12rpx;
+	width: 22rpx;
+	height: 22rpx;
+	margin-left: -11rpx;
+	margin-top: -11rpx;
 	border-radius: 50%;
-	background: #0b0c16;
-	border: 4rpx solid rgba(255, 255, 255, 0.5);
+	background-color: #1c1c1c;
+	border: 4rpx solid #f7f4ed;
 }
 
 .vp__shine {
@@ -516,37 +383,38 @@ onUnmounted(() => {
 	right: 0;
 	bottom: 0;
 	border-radius: 50%;
-	background: conic-gradient(from 20deg, rgba(255, 255, 255, 0) 0deg, rgba(255, 255, 255, 0.16) 26deg, rgba(255, 255, 255, 0) 62deg, rgba(255, 255, 255, 0) 180deg, rgba(255, 255, 255, 0.10) 208deg, rgba(255, 255, 255, 0) 244deg);
+	background: conic-gradient(from 20deg, rgba(255, 255, 255, 0) 0deg, rgba(255, 255, 255, 0.14) 26deg, rgba(255, 255, 255, 0) 62deg, rgba(255, 255, 255, 0) 180deg, rgba(255, 255, 255, 0.08) 208deg, rgba(255, 255, 255, 0) 244deg);
 	pointer-events: none;
 }
 
-/* 唱臂：以右上角底座为轴心，播放时由 -24° 旋落到 +4° */
+/* 唱臂：细长炭黑 + 圆形底座 */
 .vp__arm {
 	position: absolute;
-	right: 16rpx;
-	top: 12rpx;
-	width: 140rpx;
-	height: 440rpx;
-	transform-origin: 70rpx 44rpx;
-	transform: rotate(-24deg);
+	right: -12rpx;
+	top: -8rpx;
+	width: 120rpx;
+	height: 260rpx;
+	transform-origin: 60rpx 46rpx;
+	transform: rotate(-15deg);
 	transition: transform 0.7s cubic-bezier(0.34, 1.3, 0.5, 1);
 	pointer-events: none;
 	z-index: 4;
 }
 
 .vp__arm--down {
-	transform: rotate(4deg);
+	transform: rotate(35deg);
 }
 
 .vp__arm-base {
 	position: absolute;
-	left: 30rpx;
-	top: 4rpx;
-	width: 80rpx;
-	height: 80rpx;
+	left: 22rpx;
+	top: 8rpx;
+	width: 76rpx;
+	height: 76rpx;
 	border-radius: 50%;
-	background: radial-gradient(circle at 35% 30%, #f5f6ff, #9aa0bb 55%, #3b3f63 100%);
-	box-shadow: 0 8rpx 22rpx rgba(0, 0, 0, 0.6), 0 0 0 4rpx rgba(255, 255, 255, 0.08);
+	background-color: #f7f4ed;
+	border: 1rpx solid rgba(28, 28, 28, 0.35);
+	box-shadow: inset 0 1rpx 0 0 rgba(255, 255, 255, 0.7), 0 6rpx 16rpx rgba(28, 28, 28, 0.14);
 }
 
 .vp__arm-base::after {
@@ -554,78 +422,42 @@ onUnmounted(() => {
 	position: absolute;
 	left: 50%;
 	top: 50%;
-	width: 22rpx;
-	height: 22rpx;
-	margin-left: -11rpx;
-	margin-top: -11rpx;
+	width: 20rpx;
+	height: 20rpx;
+	margin-left: -10rpx;
+	margin-top: -10rpx;
 	border-radius: 50%;
-	background-color: #2a2d4a;
+	background-color: #1c1c1c;
 }
 
 .vp__arm-rod {
 	position: absolute;
-	left: 63rpx;
-	top: 40rpx;
-	width: 14rpx;
-	height: 292rpx;
+	left: 56rpx;
+	top: 46rpx;
+	width: 8rpx;
+	height: 128rpx;
 	border-radius: 8rpx;
-	background: linear-gradient(90deg, #8f95b5, #ffffff 42%, #7a80a3);
-	transform-origin: 50% 0;
-	transform: rotate(24deg);
-	box-shadow: 0 6rpx 16rpx rgba(0, 0, 0, 0.55);
+	background-color: #1c1c1c;
 }
 
 .vp__arm-head {
 	position: absolute;
-	left: -68rpx;
-	top: 270rpx;
-	width: 40rpx;
-	height: 72rpx;
-	border-radius: 12rpx;
-	background: linear-gradient(160deg, #ff5c8a, #7c5cff);
-	transform: rotate(24deg);
-	box-shadow: 0 8rpx 18rpx rgba(0, 0, 0, 0.55), 0 0 18rpx rgba(255, 92, 138, 0.45);
+	left: 43rpx;
+	top: 164rpx;
+	width: 34rpx;
+	height: 56rpx;
+	border-radius: 10rpx;
+	background-color: #1c1c1c;
+	border: 6rpx solid #f7f4ed;
+	box-shadow: 0 6rpx 14rpx rgba(28, 28, 28, 0.2);
+	box-sizing: border-box;
 }
 
-/* 均衡器 */
-.vp__eq {
-	position: absolute;
-	left: 50%;
-	bottom: -10rpx;
-	margin-left: -90rpx;
-	width: 180rpx;
-	height: 64rpx;
-	display: flex;
-	align-items: flex-end;
-	justify-content: space-between;
-	z-index: 3;
-}
-
-.vp__eq-bar {
-	width: 14rpx;
-	height: 64rpx;
-	border-radius: 8rpx;
-	background: linear-gradient(180deg, #22d3ee, #7c5cff 55%, #ff5c8a);
-	transform-origin: 50% 100%;
-	animation: vp-eq 0.8s ease-in-out infinite alternate;
-}
-
-.vp__eq--paused .vp__eq-bar {
-	animation-play-state: paused;
-	transform: scaleY(0.28);
-}
-
-@keyframes vp-eq {
-	0% { transform: scaleY(0.22); }
-	50% { transform: scaleY(0.95); }
-	100% { transform: scaleY(0.4); }
-}
-
-/* 歌曲信息 */
+/* 信息 */
 .vp__info {
 	position: relative;
 	z-index: 2;
-	margin-top: 12rpx;
+	margin-top: 8rpx;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -634,44 +466,47 @@ onUnmounted(() => {
 
 .vp__title {
 	max-width: 100%;
-	font-size: 40rpx;
-	font-weight: 800;
-	color: #ffffff;
-	letter-spacing: 1rpx;
+	font-size: 42rpx;
+	font-weight: 600;
+	letter-spacing: -1rpx;
+	line-height: 1.2;
+	color: #1c1c1c;
 	text-align: center;
 }
 
 .vp__artist {
-	margin-top: 8rpx;
+	margin-top: 10rpx;
 	max-width: 100%;
 	font-size: 26rpx;
-	color: #b9bede;
+	color: #5f5f5d;
 	text-align: center;
 }
 
 .vp__badges {
-	margin-top: 14rpx;
+	margin-top: 16rpx;
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	flex-wrap: wrap;
 	gap: 10rpx;
+	max-width: 100%;
+	overflow: hidden;
 }
 
 .vp__badge {
 	padding: 4rpx 18rpx;
 	border-radius: 999rpx;
 	font-size: 20rpx;
-	color: #d9dcf5;
-	background: rgba(255, 255, 255, 0.06);
-	border: 1rpx solid rgba(255, 255, 255, 0.12);
+	color: #5f5f5d;
+	border: 1rpx solid #e5e2da;
+	background-color: rgba(247, 244, 237, 0.8);
+	white-space: nowrap;
 }
 
 /* 歌词 */
 .vp__lyrics {
 	position: relative;
 	z-index: 2;
-	margin-top: 18rpx;
+	margin-top: 20rpx;
 	width: 100%;
 	height: 300rpx;
 	overflow: hidden;
@@ -700,24 +535,19 @@ onUnmounted(() => {
 	line-height: 64rpx;
 	text-align: center;
 	font-size: 26rpx;
-	color: rgba(200, 204, 235, 0.42);
-	transition: color 0.35s ease, font-size 0.35s ease, transform 0.35s ease;
+	color: rgba(28, 28, 28, 0.3);
+	transition: color 0.35s ease, font-size 0.35s ease;
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
 	padding: 0 12rpx;
 }
 
-.vp__lyric-line--near {
-	color: rgba(215, 219, 248, 0.72);
-}
-
 .vp__lyric-line--active {
-	color: #ffffff;
-	font-size: 31rpx;
-	font-weight: 700;
-	text-shadow: 0 0 22rpx rgba(255, 92, 138, 0.55), 0 0 42rpx rgba(124, 92, 255, 0.45);
-	transform: scale(1.04);
+	color: #1c1c1c;
+	font-size: 32rpx;
+	font-weight: 600;
+	letter-spacing: -0.5rpx;
 }
 
 .vp__lyric-empty {
@@ -726,7 +556,7 @@ onUnmounted(() => {
 	align-items: center;
 	justify-content: center;
 	font-size: 26rpx;
-	color: #8b90b3;
+	color: #5f5f5d;
 }
 
 .vp__error {
@@ -735,34 +565,22 @@ onUnmounted(() => {
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
-	gap: 14rpx;
-}
-
-.vp__error-icon {
-	font-size: 46rpx;
+	gap: 20rpx;
+	padding: 0 30rpx;
 }
 
 .vp__error-text {
 	font-size: 24rpx;
-	color: #ff8fa8;
+	color: #5f5f5d;
 	text-align: center;
-	padding: 0 30rpx;
+	line-height: 1.6;
 }
 
-.vp__retry {
-	margin-top: 6rpx;
-	padding: 10rpx 32rpx;
-	border-radius: 999rpx;
-	font-size: 24rpx;
-	color: #ffffff;
-	background: linear-gradient(120deg, #7c5cff, #ff5c8a);
-}
-
-/* 进度条 */
+/* 进度 */
 .vp__progress {
 	position: relative;
 	z-index: 2;
-	margin-top: 14rpx;
+	margin-top: 12rpx;
 	width: 100%;
 	display: flex;
 	align-items: center;
@@ -771,7 +589,7 @@ onUnmounted(() => {
 
 .vp__time {
 	font-size: 22rpx;
-	color: #9aa0bb;
+	color: #5f5f5d;
 	width: 76rpx;
 	text-align: center;
 	font-variant-numeric: tabular-nums;
@@ -786,60 +604,49 @@ onUnmounted(() => {
 .vp__controls {
 	position: relative;
 	z-index: 2;
-	margin-top: 12rpx;
+	margin-top: 14rpx;
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	gap: 70rpx;
+	gap: 56rpx;
 }
 
 .vp__ctrl {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	color: #ffffff;
+	color: #1c1c1c;
 }
 
 .vp__ctrl--side {
 	width: 92rpx;
 	height: 92rpx;
 	border-radius: 50%;
-	font-size: 36rpx;
-	background: rgba(255, 255, 255, 0.07);
-	border: 1rpx solid rgba(255, 255, 255, 0.12);
+	font-size: 34rpx;
+	border: 1rpx solid rgba(28, 28, 28, 0.4);
+	background-color: #f7f4ed;
 }
 
 .vp__ctrl--main {
-	width: 136rpx;
-	height: 136rpx;
+	width: 128rpx;
+	height: 128rpx;
 	border-radius: 50%;
-	background: linear-gradient(135deg, #7c5cff 0%, #ff5c8a 60%, #ffc857 100%);
-	box-shadow: 0 16rpx 44rpx rgba(255, 92, 138, 0.42), 0 0 0 10rpx rgba(124, 92, 255, 0.14);
+	background-color: #1c1c1c;
+	color: #fcfbf8;
+	box-shadow: inset 0 1rpx 0 0 rgba(255, 255, 255, 0.2), inset 0 0 0 1rpx rgba(0, 0, 0, 0.2), 0 10rpx 28rpx rgba(28, 28, 28, 0.22);
 }
 
 .vp__ctrl-icon {
-	font-size: 46rpx;
+	font-size: 44rpx;
 	line-height: 1;
-	color: #ffffff;
+	color: #fcfbf8;
 }
 
 .vp__queue {
 	position: relative;
 	z-index: 2;
-	margin-top: 16rpx;
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: 4rpx;
-}
-
-.vp__queue-text {
+	margin-top: 18rpx;
 	font-size: 21rpx;
-	color: #7d82a0;
-}
-
-.vp__queue-src {
-	font-size: 19rpx;
-	color: #4f5477;
+	color: rgba(28, 28, 28, 0.42);
 }
 </style>

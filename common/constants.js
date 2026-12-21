@@ -79,3 +79,14 @@ export function sortLabel(sorts, key) {
 	const hit = sorts.find((s) => s.key === key)
 	return hit ? hit.label : sorts[0].label
 }
+/** 装备品牌（按收录数量降序，供装备库品牌筛选使用） */
+export const GEAR_BRANDS = [
+	'水月雨 MoonDrop', '天使吉米 TANCHJIM', '森海塞尔 SENNHEISER', '达音科DUNU', '海菲曼 HIFIMAN', '飞傲 FiiO',
+	'兴戈 SIGMOT', '索尼 SONY', '艾巴索 iBasso', '弗西 fosi', '拜雅 Beyerdynamic', '铁三角 audio-technica',
+	'王者时代 Kinera', 'AKG', 'final', '铄耳 LETSHUOER', 'qdc', '山灵 SHANLING', '七赫兹 7Hz',
+	'软耳声学 Softears', '海贝 Hiby', '歌德 GRADO', '创新科技 CREATIVE', '乐彼', '锦瑟香也', '劲浪 FOCAL',
+	'舒尔 SHURE', '艾利和 Iriver', 'SIVGA', '拉菲尔 Raphaelite', '诺岱音响 Noble', 'MEZE AUDIO', '奥帝兹 Audeze',
+	'Acoustune', 'Dan Clark Audio', '奥莱尔 AUNE', 'RME', '原道 NiceHCK', '漫步者 EDIFIER', '乂度 Xduoo',
+	'奥世声 AUSTRIAN AUDIO', '拓品 TOPPING', '海德 HEDD', '声迪 SendyAudio', '凯音 Cayin', '旷世之声 Questyle',
+	'七彩虹 COLORFLY', '音特美 Etymotic', 'TAGO STUDIO'
+]

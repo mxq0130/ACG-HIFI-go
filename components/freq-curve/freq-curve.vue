@@ -12,7 +12,7 @@
 <script setup>
 /**
  * FreqCurve 实测频响曲线（canvas 绘制）
- * 数据：毁HiFi（huihifi.com）RAW_FR 频响数据，31 个对数等距频点，相对 1kHz 归一（单位 dB）
+ * 数据：公开实测档案 RAW_FR 频响数据，31 个对数等距频点，相对 1kHz 归一（单位 dB）
  * 横轴 20Hz~20kHz 对数刻度，纵轴 -15dB ~ +15dB
  */
 import { getCurrentInstance, onMounted, watch, nextTick } from 'vue'
@@ -46,7 +46,7 @@ function draw() {
 	const ctx = uni.createCanvasContext(cid, instance.proxy)
 
 	// 背景
-	ctx.setFillStyle('rgba(10,12,26,0.72)')
+	ctx.setFillStyle('rgba(236,234,228,0.35)')
 	ctx.fillRect(0, 0, w, h)
 
 	// 横向网格：-12 / -6 / 0 / +6 / +12 dB
@@ -56,11 +56,11 @@ function draw() {
 		ctx.beginPath()
 		ctx.moveTo(padL, y)
 		ctx.lineTo(padL + plotW, y)
-		ctx.setStrokeStyle(db === 0 ? 'rgba(255,200,87,0.55)' : 'rgba(255,255,255,0.08)')
+		ctx.setStrokeStyle(db === 0 ? 'rgba(28,28,28,0.45)' : 'rgba(28,28,28,0.08)')
 		ctx.setLineWidth(db === 0 ? 1.2 : 1)
 		ctx.stroke()
 		ctx.setFontSize(10)
-		ctx.setFillStyle(db === 0 ? '#ffc857' : '#6f7599')
+		ctx.setFillStyle(db === 0 ? '#1c1c1c' : 'rgba(28,28,28,0.45)')
 		ctx.setTextAlign('right')
 		ctx.setTextBaseline('middle')
 		ctx.fillText((db > 0 ? '+' : '') + db, padL - 6, y)
@@ -73,7 +73,7 @@ function draw() {
 		ctx.beginPath()
 		ctx.moveTo(x, padT)
 		ctx.lineTo(x, padT + plotH)
-		ctx.setStrokeStyle(f === 1000 ? 'rgba(255,200,87,0.28)' : 'rgba(255,255,255,0.06)')
+		ctx.setStrokeStyle(f === 1000 ? 'rgba(28,28,28,0.22)' : 'rgba(28,28,28,0.06)')
 		ctx.setLineWidth(1)
 		ctx.stroke()
 	})
@@ -87,19 +87,19 @@ function draw() {
 	pts.forEach((p) => ctx.lineTo(p.x, p.y))
 	ctx.lineTo(pts[pts.length - 1].x, padT + plotH)
 	ctx.closePath()
-	ctx.setFillStyle('rgba(34,211,238,0.10)')
+	ctx.setFillStyle('rgba(28,28,28,0.07)')
 	ctx.fill()
 
 	// 发光描边（先粗后细模拟辉光）
 	ctx.beginPath()
 	pts.forEach((p, i) => { if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y) })
-	ctx.setStrokeStyle('rgba(34,211,238,0.28)')
+	ctx.setStrokeStyle('rgba(28,28,28,0.16)')
 	ctx.setLineWidth(5)
 	ctx.setLineJoin('round')
 	ctx.stroke()
 	ctx.beginPath()
 	pts.forEach((p, i) => { if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y) })
-	ctx.setStrokeStyle('#22d3ee')
+	ctx.setStrokeStyle('#1c1c1c')
 	ctx.setLineWidth(2)
 	ctx.stroke()
 
@@ -111,7 +111,7 @@ function draw() {
 		if (!p) return
 		ctx.beginPath()
 		ctx.arc(p.x, p.y, 3.2, 0, 2 * Math.PI)
-		ctx.setFillStyle(i === peakIdx ? '#ff5c8a' : '#ffc857')
+		ctx.setFillStyle('#1c1c1c')
 		ctx.fill()
 	})
 
@@ -139,8 +139,8 @@ watch(() => props.fr, redraw, { deep: true })
 	width: 100%;
 	border-radius: 20rpx;
 	overflow: hidden;
-	border: 1rpx solid rgba(34, 211, 238, 0.18);
-	background: rgba(10, 12, 26, 0.6);
+	border: 1rpx solid #eceae4;
+	background: #f7f4ed;
 }
 
 .freq__canvas {
@@ -153,6 +153,6 @@ watch(() => props.fr, redraw, { deep: true })
 	justify-content: space-between;
 	padding: 8rpx 20rpx 0 68rpx;
 	font-size: 20rpx;
-	color: #6f7599;
+	color: #5f5f5d;
 }
 </style>

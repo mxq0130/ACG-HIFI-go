@@ -1,13 +1,12 @@
 <template>
 	<view class="item-card" hover-class="item-card--hover" @tap="onTap">
 		<!-- 封面 -->
-		<view class="item-card__cover" :class="'tone-' + tone">
+		<view class="item-card__cover">
 			<image v-if="item.cover" class="item-card__img" :src="item.cover" mode="aspectFill" />
 			<view v-else class="item-card__fallback">
 				<text class="item-card__fallback-icon">{{ type === 'gear' ? '🎧' : '💿' }}</text>
 				<text class="item-card__fallback-text">{{ fallbackText }}</text>
 			</view>
-			<text class="item-card__badge">{{ item.category || (type === 'gear' ? '装备' : '唱片') }}</text>
 		</view>
 
 		<!-- 主体 -->
@@ -21,7 +20,7 @@
 				<text class="item-card__likes">♥ {{ item.likes || 0 }}</text>
 			</view>
 			<view class="item-card__tags" v-if="tags.length">
-				<text class="chip chip--sm item-card__tag" v-for="t in tags" :key="t">#{{ t }}</text>
+				<text class="item-card__tag" v-for="t in tags" :key="t"># {{ t }}</text>
 			</view>
 		</view>
 
@@ -35,11 +34,11 @@
 
 <script setup>
 /**
- * ItemCard 通用条目卡片
- * 复用场景：首页热门榜 / 装备列表 / 唱片列表 / 搜索结果 / 我的柜子
+ * ItemCard 通用条目卡片（暖纸风格：奶油底 + 细边框 + 12px 圆角）
+ * 复用场景：装备列表 / 搜索结果 / 我的柜子
  */
 import { computed } from 'vue'
-import { formatPrice, colorIndex } from '@/common/format.js'
+import { formatPrice } from '@/common/format.js'
 
 const props = defineProps({
 	item: { type: Object, default: () => ({}) },
@@ -48,15 +47,11 @@ const props = defineProps({
 
 const emit = defineEmits(['tap'])
 
-const tone = computed(() => colorIndex(props.item.brand || props.item.artist || props.item.title || props.item.name))
-
 const title = computed(() => (props.type === 'gear' ? props.item.name : props.item.title) || '未命名')
 
 const sub = computed(() => {
-	if (props.type === 'gear') {
-		return [props.item.brand, props.item.owner === 'official' ? '官方图鉴' : ''] .filter(Boolean).join(' · ')
-	}
-	return [props.item.artist, props.item.source].filter(Boolean).join(' · ')
+	if (props.type === 'gear') return [props.item.brand, props.item.category].filter(Boolean).join(' · ')
+	return [props.item.artist, props.item.album].filter(Boolean).join(' · ')
 })
 
 const stars = computed(() => {
@@ -78,12 +73,15 @@ const fallbackText = computed(() => {
 
 const sideMain = computed(() => {
 	if (props.type === 'gear') return formatPrice(props.item.price)
-	return props.item.year ? props.item.year + '年' : '—'
+	return props.item.year ? props.item.year + ' 年' : '—'
 })
 
 const sideSub = computed(() => {
-	if (props.type === 'gear') return (props.item.specLabel || props.item.brand || '').slice(0, 5)
-	return props.item.artist || ''
+	if (props.type === 'gear') {
+		const w = props.item.wearing || ''
+		return w && w !== props.item.category ? w : ''
+	}
+	return props.item.category || ''
 })
 
 function onTap() {
@@ -96,39 +94,34 @@ function onTap() {
 	display: flex;
 	align-items: center;
 	padding: 20rpx;
-	background-color: #171a2e;
+	background-color: #f7f4ed;
 	border-radius: 24rpx;
-	border: 1rpx solid rgba(255, 255, 255, 0.06);
+	border: 1rpx solid #eceae4;
 	margin-bottom: 20rpx;
-	transition: transform 0.15s ease, background-color 0.15s ease;
+	transition: border-color 0.15s ease, opacity 0.15s ease;
 }
 
 .item-card--hover {
-	background-color: #1d2140;
-	transform: scale(0.99);
+	border-color: rgba(28, 28, 28, 0.3);
+	opacity: 0.86;
 }
 
 .item-card__cover {
 	position: relative;
-	width: 150rpx;
-	height: 150rpx;
-	border-radius: 18rpx;
+	width: 152rpx;
+	height: 152rpx;
+	border-radius: 16rpx;
 	overflow: hidden;
 	flex-shrink: 0;
-	margin-right: 20rpx;
+	margin-right: 22rpx;
+	border: 1rpx solid #eceae4;
+	background-color: #eceae4;
 }
 
 .item-card__img {
 	width: 100%;
 	height: 100%;
 }
-
-.tone-0 { background: linear-gradient(135deg, #4338ca, #7c3aed); }
-.tone-1 { background: linear-gradient(135deg, #0e7490, #2563eb); }
-.tone-2 { background: linear-gradient(135deg, #be185d, #f97316); }
-.tone-3 { background: linear-gradient(135deg, #4d7c0f, #0d9488); }
-.tone-4 { background: linear-gradient(135deg, #7c2d12, #b91c1c); }
-.tone-5 { background: linear-gradient(135deg, #334155, #0f766e); }
 
 .item-card__fallback {
 	width: 100%;
@@ -137,6 +130,7 @@ function onTap() {
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
+	background-color: #eceae4;
 }
 
 .item-card__fallback-icon {
@@ -147,20 +141,9 @@ function onTap() {
 .item-card__fallback-text {
 	margin-top: 6rpx;
 	font-size: 20rpx;
-	color: rgba(255, 255, 255, 0.86);
+	color: rgba(28, 28, 28, 0.6);
 	font-weight: 600;
 	letter-spacing: 1rpx;
-}
-
-.item-card__badge {
-	position: absolute;
-	left: 0;
-	bottom: 0;
-	padding: 2rpx 12rpx;
-	font-size: 18rpx;
-	color: #ffffff;
-	background-color: rgba(13, 15, 28, 0.72);
-	border-top-right-radius: 12rpx;
 }
 
 .item-card__body {
@@ -170,14 +153,15 @@ function onTap() {
 
 .item-card__title {
 	font-size: 30rpx;
-	font-weight: 700;
-	color: #f2f3ff;
+	font-weight: 600;
+	color: #1c1c1c;
+	line-height: 1.3;
 }
 
 .item-card__sub {
 	margin-top: 6rpx;
 	font-size: 23rpx;
-	color: #9aa0bb;
+	color: #5f5f5d;
 }
 
 .item-card__meta {
@@ -188,38 +172,40 @@ function onTap() {
 
 .item-card__score {
 	margin-left: 10rpx;
-	font-size: 24rpx;
-	font-weight: 700;
-	color: #ffc857;
+	font-size: 23rpx;
+	font-weight: 600;
+	color: #1c1c1c;
 }
 
 .item-card__dot {
 	margin: 0 10rpx;
-	color: #626889;
+	color: rgba(28, 28, 28, 0.3);
 }
 
 .item-card__likes {
 	font-size: 22rpx;
-	color: #ff8fb0;
+	color: #5f5f5d;
 }
 
 .item-card__tags {
 	margin-top: 12rpx;
 	display: flex;
-	flex-wrap: wrap;
-	gap: 8rpx;
+	gap: 10rpx;
 	overflow: hidden;
-	max-height: 40rpx;
+	max-height: 38rpx;
 }
 
 .item-card__tag {
-	color: #9aa0bb;
-	background-color: rgba(255, 255, 255, 0.05);
-	border-color: rgba(255, 255, 255, 0.06);
+	font-size: 20rpx;
+	color: #5f5f5d;
+	padding: 2rpx 14rpx;
+	border-radius: 999rpx;
+	border: 1rpx solid #eceae4;
+	white-space: nowrap;
 }
 
 .item-card__side {
-	width: 138rpx;
+	width: 132rpx;
 	flex-shrink: 0;
 	margin-left: 12rpx;
 	display: flex;
@@ -228,15 +214,17 @@ function onTap() {
 }
 
 .item-card__side-main {
-	font-size: 28rpx;
-	font-weight: 700;
-	color: #9b7cff;
+	font-size: 27rpx;
+	font-weight: 600;
+	color: #1c1c1c;
+	text-align: right;
 }
 
 .item-card__side-sub {
 	margin-top: 8rpx;
-	max-width: 138rpx;
+	max-width: 132rpx;
 	font-size: 20rpx;
-	color: #626889;
+	color: rgba(28, 28, 28, 0.45);
+	text-align: right;
 }
 </style>
