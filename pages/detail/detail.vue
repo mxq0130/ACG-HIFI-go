@@ -23,7 +23,27 @@
 				<view class="hero__badge">{{ item.category }}</view>
 				<view class="hero__info">
 					<view class="hero__title">{{ isGear ? item.name : item.title }}</view>
-					<view class="hero__sub">{{ isGear ? `${item.brand} · ${item.owner === 'official' ? '官方图鉴' : '烧友分享'}` : `${item.artist} · ${item.source} · ${item.year}` }}</view>
+					<view class="hero__sub">{{ heroSub }}</view>
+				</view>
+			</view>
+
+			<!-- 唱片：黑胶播放入口（一镜到底动效） -->
+			<view v-if="!isGear" class="card panel play-panel">
+				<view class="play-panel__disc" :class="{ 'play-panel__disc--on': playerVisible }">
+					<image v-if="item.cover" class="play-panel__cover" :src="item.cover" mode="aspectFill" />
+					<view class="play-panel__hole"></view>
+				</view>
+				<view class="play-panel__info">
+					<text class="play-panel__title ellipsis">{{ item.title }}</text>
+					<text class="play-panel__sub ellipsis">{{ item.artist }}<text v-if="item.album"> · 《{{ item.album }}》</text></text>
+					<text class="play-panel__meta">{{ item.duration ? formatDuration(item.duration) : '时长未知' }} · {{ item.neteaseId ? '网易云外链音源 #' + item.neteaseId : '暂无音源' }}</text>
+					<view class="play-panel__btns">
+						<view class="play-panel__btn play-panel__btn--main" :class="{ 'play-panel__btn--off': !item.neteaseId }" hover-class="btn-hover" @tap="openPlayer">
+							<text class="play-panel__btn-icon">▶</text>
+							<text>黑胶舞台播放</text>
+						</view>
+						<view class="play-panel__btn" hover-class="btn-hover" @tap="openNetease">网易云 ↗</view>
+					</view>
 				</view>
 			</view>
 
@@ -60,32 +80,28 @@
 			<!-- 装备：参数 + 五维雷达图 -->
 			<template v-if="isGear">
 				<view class="card panel">
-					<view class="panel__title">⚙️ 参考参数</view>
+					<view class="panel__title">⚙️ 参考参数 <text class="panel__hint">数据来源：毁HiFi 实测档案</text></view>
 					<view class="spec-grid">
-						<view class="spec">
-							<text class="spec__label">参考价格</text>
-							<text class="spec__value spec__value--price">{{ formatPrice(item.price) }}</text>
-						</view>
-						<view class="spec">
-							<text class="spec__label">阻抗</text>
-							<text class="spec__value">{{ item.impedance ? item.impedance + ' Ω' : '—' }}</text>
-						</view>
-						<view class="spec">
-							<text class="spec__label">灵敏度</text>
-							<text class="spec__value">{{ item.sensitivity ? item.sensitivity + ' dB' : '—' }}</text>
-						</view>
-						<view class="spec">
-							<text class="spec__label">分类</text>
-							<text class="spec__value">{{ item.category }}</text>
+						<view class="spec" v-for="(s, si) in gearSpecs" :key="si">
+							<text class="spec__label">{{ s.k }}</text>
+							<text class="spec__value" :class="{ 'spec__value--price': s.k === '参考价格' }">{{ s.v }}</text>
 						</view>
 					</view>
 				</view>
 
+				<!-- 实测频响曲线 -->
+				<view v-if="hasFreq" class="card panel">
+					<view class="panel__title">📈 实测频响曲线 <text class="panel__hint">RAW_FR · 31 对数频点</text></view>
+					<freq-curve :fr="item.fr" :height-rpx="340" canvas-id="gearFreq" />
+					<view class="freq-note">横轴 20Hz–20kHz 对数刻度，纵轴 -15 ~ +15 dB；曲线以 1kHz 为 0 dB 基准，由毁HiFi 专业测试设备实测后下采样为 31 个对数等距频点。越平直代表三频越均衡，峰值代表该频段能量越突出。</view>
+				</view>
+
+				<!-- 五维听感 -->
 				<view class="card panel">
-					<view class="panel__title">📡 五维听感</view>
+					<view class="panel__title">📡 五维听感 <text class="panel__hint">{{ isSource ? '前端设备维度：分离度 / 使用体验' : '耳机器材维度' }}</text></view>
 					<gear-radar :scores="item.scores || {}" :size-rpx="560" />
 					<view class="dim-list">
-						<view class="dim" v-for="d in SCORE_DIMS" :key="d.key">
+						<view class="dim" v-for="d in dims" :key="d.key">
 							<text class="dim__label">{{ d.label }}</text>
 							<view class="dim__track">
 								<view class="dim__bar" :style="{ width: dimPercent(d.key) }"></view>
@@ -102,13 +118,17 @@
 					<view class="panel__title">💿 唱片信息</view>
 					<view class="info-row">
 						<text class="info-row__label">艺术家 / 社团</text>
-						<text class="info-row__value">{{ item.artist }}</text>
+						<text class="info-row__value">{{ item.artist || '—' }}</text>
 					</view>
-					<view class="info-row">
-						<text class="info-row__label">出处</text>
+					<view v-if="item.album" class="info-row">
+						<text class="info-row__label">专辑</text>
+						<text class="info-row__value">{{ item.album }}</text>
+					</view>
+					<view v-if="item.source" class="info-row">
+						<text class="info-row__label">收录歌单</text>
 						<text class="info-row__value">{{ item.source }}</text>
 					</view>
-					<view class="info-row">
+					<view v-if="item.year" class="info-row">
 						<text class="info-row__label">发行年份</text>
 						<text class="info-row__value">{{ item.year }} 年</text>
 					</view>
@@ -116,6 +136,23 @@
 						<text class="info-row__label">分类</text>
 						<text class="info-row__value">{{ item.category }}</text>
 					</view>
+					<view class="info-row">
+						<text class="info-row__label">时长</text>
+						<text class="info-row__value">{{ item.duration ? formatDuration(item.duration) : '—' }}</text>
+					</view>
+					<view v-if="item.neteaseId" class="info-row">
+						<text class="info-row__label">网易云歌曲 ID</text>
+						<text class="info-row__value">{{ item.neteaseId }}</text>
+					</view>
+				</view>
+
+				<!-- 歌词（LRC 解析后的文本，可展开） -->
+				<view v-if="lyricLines.length" class="card panel">
+					<view class="panel__title">🎤 歌词 <text class="panel__hint">LRC 逐行解析</text></view>
+					<view class="lyric-box" :class="{ 'lyric-box--open': lyricOpen }">
+						<text v-for="(l, li) in lyricPreview" :key="li" class="lyric-box__line">{{ l }}</text>
+					</view>
+					<view class="lyric-toggle" hover-class="btn-hover" @tap="lyricOpen = !lyricOpen">{{ lyricOpen ? '收起歌词 ▴' : `展开全部 ${lyricLines.length} 行歌词 ▾` }}</view>
 				</view>
 			</template>
 
@@ -179,6 +216,14 @@
 				<view class="comment-input__tip">以「{{ displayName }}」的身份发表 · 昵称可在「我的柜子」修改</view>
 			</view>
 		</template>
+
+		<!-- 唱片黑胶舞台（详情页单曲队列） -->
+		<vinyl-player
+			:visible="playerVisible"
+			:playlist="playerPlaylist"
+			:index="0"
+			@close="playerVisible = false"
+		/>
 	</view>
 </template>
 
@@ -191,8 +236,8 @@ import { ref, computed } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
 import { callApi, toastError, toastSuccess } from '@/common/api.js'
 import { getOwnerKey, getDisplayName } from '@/common/store.js'
-import { SCORE_DIMS } from '@/common/constants.js'
-import { formatPrice, dateText, timeAgo, firstChar, colorIndex } from '@/common/format.js'
+import { SCORE_DIMS, SOURCE_CATEGORIES, scoreDimsOf, neteaseSongUrl } from '@/common/constants.js'
+import { formatPrice, formatDuration, dateText, timeAgo, firstChar, colorIndex } from '@/common/format.js'
 import { markDirty } from '@/common/dirty.js'
 
 const type = ref('gear')
@@ -206,8 +251,68 @@ const commentText = ref('')
 const sending = ref(false)
 const ownerKey = ref('')
 const displayName = computed(() => getDisplayName())
+const playerVisible = ref(false)
+const lyricOpen = ref(false)
 
 const isGear = computed(() => type.value === 'gear')
+const isSource = computed(() => !!(item.value && SOURCE_CATEGORIES.indexOf(item.value.category) > -1))
+const dims = computed(() => (item.value ? scoreDimsOf(item.value.category) : SCORE_DIMS))
+const heroSub = computed(() => {
+	if (!item.value) return ''
+	if (isGear.value) return `${item.value.brand} · ${item.value.owner === 'official' ? '毁HiFi 实测档案' : '烧友分享'}`
+	const parts = [item.value.artist]
+	if (item.value.year) parts.push(item.value.year + ' 年')
+	if (item.value.source) parts.push(item.value.source)
+	return parts.filter(Boolean).join(' · ')
+})
+
+/** 装备参数：参考价格 / 分类 / 官方 specs 列表（去重、过滤空值） */
+const gearSpecs = computed(() => {
+	if (!item.value || !isGear.value) return []
+	const base = [
+		{ k: '参考价格', v: formatPrice(item.value.price) },
+		{ k: '分类', v: item.value.category || '—' }
+	]
+	const extra = Array.isArray(item.value.specs) ? item.value.specs.filter((s) => s && s.k).map((s) => ({ k: s.k, v: s.v || '—' })) : []
+	return base.concat(extra)
+})
+
+const hasFreq = computed(() => !!(isGear.value && item.value && Array.isArray(item.value.fr) && item.value.fr.length >= 8))
+
+/** 唱片 LRC 歌词解析（用于详情页歌词预览） */
+const lyricLines = computed(() => {
+	if (isGear.value || !item.value || !item.value.lyrics) return []
+	const out = []
+	String(item.value.lyrics).split(/\r?\n/).forEach((line) => {
+		const text = line.replace(/\[\d{1,3}:\d{1,2}(?:[.:]\d{1,3})?\]/g, '').trim()
+		if (text) out.push(text)
+	})
+	return out
+})
+const lyricPreview = computed(() => (lyricOpen.value ? lyricLines.value : lyricLines.value.slice(0, 10)))
+const playerPlaylist = computed(() => (item.value && !isGear.value ? [item.value] : []))
+
+function openPlayer() {
+	if (!item.value) return
+	if (!item.value.neteaseId) {
+		uni.showToast({ title: '这首唱片暂无网易云外链音源', icon: 'none' })
+		return
+	}
+	playerVisible.value = true
+}
+
+function openNetease() {
+	if (!item.value || !item.value.neteaseId) {
+		uni.showToast({ title: '暂无网易云歌曲 ID', icon: 'none' })
+		return
+	}
+	// #ifdef H5
+	window.open(neteaseSongUrl(item.value.neteaseId), '_blank')
+	// #endif
+	// #ifndef H5
+	uni.setClipboardData({ data: neteaseSongUrl(item.value.neteaseId) })
+	// #endif
+}
 const isOwner = computed(() => {
 	if (!item.value || item.value.owner === 'official') return false
 	return !!ownerKey.value && item.value.owner === ownerKey.value
@@ -842,5 +947,159 @@ function goBack() {
 	margin-top: 14rpx;
 	font-size: 20rpx;
 	color: #4b5070;
+}
+
+/* 面板小提示 */
+.panel__hint {
+	margin-left: 10rpx;
+	font-size: 20rpx;
+	font-weight: 400;
+	color: #636888;
+}
+
+/* 唱片 · 黑胶舞台播放入口 */
+.play-panel {
+	display: flex;
+	align-items: center;
+	gap: 24rpx;
+	background: linear-gradient(135deg, rgba(58, 27, 70, 0.55), rgba(15, 17, 40, 0.9));
+	border: 1rpx solid rgba(255, 92, 138, 0.22);
+}
+
+.play-panel__disc {
+	position: relative;
+	flex-shrink: 0;
+	width: 156rpx;
+	height: 156rpx;
+	border-radius: 50%;
+	padding: 12rpx;
+	background: repeating-radial-gradient(circle at 50% 50%, #0d0e17 0rpx, #0d0e17 4rpx, #1d1f32 5rpx, #0c0d15 9rpx);
+	box-shadow: 0 10rpx 30rpx rgba(0, 0, 0, 0.6), 0 0 0 2rpx rgba(255, 255, 255, 0.07);
+}
+
+.play-panel__disc--on {
+	animation: detail-spin 6s linear infinite;
+}
+
+@keyframes detail-spin {
+	from { transform: rotate(0deg); }
+	to { transform: rotate(360deg); }
+}
+
+.play-panel__cover {
+	width: 100%;
+	height: 100%;
+	border-radius: 50%;
+	border: 4rpx solid rgba(255, 255, 255, 0.2);
+	box-sizing: border-box;
+}
+
+.play-panel__hole {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 18rpx;
+	height: 18rpx;
+	margin-left: -9rpx;
+	margin-top: -9rpx;
+	border-radius: 50%;
+	background-color: #0b0c16;
+	border: 3rpx solid rgba(255, 255, 255, 0.55);
+}
+
+.play-panel__info {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+}
+
+.play-panel__title {
+	font-size: 31rpx;
+	font-weight: 800;
+	color: #ffffff;
+}
+
+.play-panel__sub {
+	margin-top: 6rpx;
+	font-size: 23rpx;
+	color: #c9cdee;
+}
+
+.play-panel__meta {
+	margin-top: 6rpx;
+	font-size: 20rpx;
+	color: #7d82a0;
+}
+
+.play-panel__btns {
+	margin-top: 16rpx;
+	display: flex;
+	gap: 14rpx;
+}
+
+.play-panel__btn {
+	padding: 12rpx 24rpx;
+	border-radius: 999rpx;
+	font-size: 23rpx;
+	color: #e6e8ff;
+	background-color: rgba(255, 255, 255, 0.08);
+	border: 1rpx solid rgba(255, 255, 255, 0.12);
+}
+
+.play-panel__btn--main {
+	display: flex;
+	align-items: center;
+	gap: 8rpx;
+	font-weight: 700;
+	color: #ffffff;
+	background: linear-gradient(120deg, #ff5c8a, #7c5cff);
+	border-color: transparent;
+	box-shadow: 0 10rpx 26rpx rgba(255, 92, 138, 0.36);
+}
+
+.play-panel__btn--off {
+	opacity: 0.5;
+}
+
+.play-panel__btn-icon {
+	font-size: 20rpx;
+}
+
+/* 频响曲线 */
+.freq-axis {
+	margin-top: 10rpx;
+	display: flex;
+	justify-content: space-between;
+	font-size: 19rpx;
+	color: #636888;
+}
+
+.freq-note {
+	margin-top: 14rpx;
+	font-size: 21rpx;
+	line-height: 1.6;
+	color: #7d82a0;
+}
+
+/* 歌词预览 */
+.lyric-box {
+	display: flex;
+	flex-direction: column;
+	gap: 10rpx;
+}
+
+.lyric-box__line {
+	font-size: 25rpx;
+	line-height: 1.5;
+	color: #c9cdee;
+}
+
+.lyric-toggle {
+	margin-top: 20rpx;
+	text-align: center;
+	font-size: 23rpx;
+	color: #9b7cff;
+	padding: 10rpx 0 2rpx;
 }
 </style>

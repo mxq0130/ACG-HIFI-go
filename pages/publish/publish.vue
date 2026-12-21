@@ -76,16 +76,14 @@
 							<text v-if="errors.price" class="field__error">{{ errors.price }}</text>
 						</view>
 						<view class="field field--half">
-							<view class="field__label">阻抗（Ω）</view>
-							<input class="field__input" v-model="form.impedance" type="digit" placeholder="如：32" placeholder-class="input-ph" />
-							<text v-if="errors.impedance" class="field__error">{{ errors.impedance }}</text>
+							<view class="field__label">单元配置</view>
+							<input class="field__input" v-model="form.unitConfig" placeholder="如：1动圈+4动铁" placeholder-class="input-ph" maxlength="40" />
 						</view>
 					</view>
 
 					<view class="field">
-						<view class="field__label">灵敏度（dB）</view>
-						<input class="field__input" v-model="form.sensitivity" type="digit" placeholder="如：105" placeholder-class="input-ph" />
-						<text v-if="errors.sensitivity" class="field__error">{{ errors.sensitivity }}</text>
+						<view class="field__label">佩戴 / 形态</view>
+						<input class="field__input" v-model="form.wearing" placeholder="如：入耳式 / 头戴式 / 开放式 / 桌面" placeholder-class="input-ph" maxlength="20" />
 					</view>
 				</view>
 
@@ -236,8 +234,8 @@ const form = reactive({
 	brand: '',
 	category: '',
 	price: '',
-	impedance: '',
-	sensitivity: '',
+	unitConfig: '',
+	wearing: '',
 	scores: defaultScores(),
 	title: '',
 	artist: '',
@@ -288,8 +286,8 @@ function resetForm() {
 	form.brand = ''
 	form.category = ''
 	form.price = ''
-	form.impedance = ''
-	form.sensitivity = ''
+	form.unitConfig = ''
+	form.wearing = ''
 	form.scores = defaultScores()
 	form.title = ''
 	form.artist = ''
@@ -326,8 +324,8 @@ async function loadForEdit() {
 			form.brand = detail.brand || ''
 			form.category = detail.category || ''
 			form.price = detail.price !== undefined && detail.price !== null ? String(detail.price) : ''
-			form.impedance = detail.impedance !== null && detail.impedance !== undefined ? String(detail.impedance) : ''
-			form.sensitivity = detail.sensitivity !== null && detail.sensitivity !== undefined ? String(detail.sensitivity) : ''
+			form.unitConfig = detail.unitConfig || ''
+			form.wearing = detail.wearing || ''
 			Object.assign(form.scores, defaultScores(), detail.scores || {})
 			form.tagsText = Array.isArray(detail.tags) ? detail.tags.join(' ') : ''
 			form.review = detail.review || ''
@@ -429,14 +427,8 @@ function validate() {
 		if (String(form.price).trim() === '') e.price = '请填写参考价格'
 		else if (!isFinite(price) || price <= 0) e.price = '价格需为大于 0 的数字'
 		else if (price > 1000000) e.price = '价格数值过大，请检查'
-		if (String(form.impedance).trim() !== '') {
-			const imp = Number(form.impedance)
-			if (!isFinite(imp) || imp <= 0 || imp > 100000) e.impedance = '阻抗需为大于 0 的数字'
-		}
-		if (String(form.sensitivity).trim() !== '') {
-			const sen = Number(form.sensitivity)
-			if (!isFinite(sen) || sen <= 0 || sen > 200) e.sensitivity = '灵敏度需在 1-200 dB 之间'
-		}
+		if (form.unitConfig.trim().length > 40) e.unitConfig = '单元配置最多 40 个字'
+		if (form.wearing.trim().length > 20) e.wearing = '佩戴 / 形态最多 20 个字'
 	} else {
 		if (!form.title.trim()) e.title = '请填写唱片 / 专辑名称'
 		if (!form.artist.trim()) e.artist = '请填写艺术家 / 社团 / 歌手'
@@ -444,8 +436,10 @@ function validate() {
 		if (categories.value.indexOf(form.category) === -1) e.category = '请选择唱片分类'
 		const yStr = String(form.year).trim()
 		const y = Number(yStr)
-		if (!/^\d{4}$/.test(yStr)) e.year = '请输入四位年份，如 2022'
-		else if (y < 1950 || y > yearNow + 1) e.year = `年份需在 1950 - ${yearNow + 1} 之间`
+		if (yStr !== '') {
+			if (!/^\d{4}$/.test(yStr)) e.year = '请输入四位年份，如 2022（可留空）'
+			else if (y < 1950 || y > yearNow + 1) e.year = `年份需在 1950 - ${yearNow + 1} 之间`
+		}
 		const rating = Number(form.rating)
 		if (!isFinite(rating) || rating < 0 || rating > 10) e.rating = '评分需在 0-10 之间'
 	}
@@ -469,8 +463,8 @@ function buildPayload() {
 			brand: form.brand.trim(),
 			category: form.category,
 			price: Number(form.price),
-			impedance: String(form.impedance).trim() === '' ? null : Number(form.impedance),
-			sensitivity: String(form.sensitivity).trim() === '' ? null : Number(form.sensitivity),
+			unitConfig: form.unitConfig.trim(),
+			wearing: form.wearing.trim(),
 			scores: {
 				high: Number(form.scores.high),
 				mid: Number(form.scores.mid),
@@ -488,7 +482,7 @@ function buildPayload() {
 		artist: form.artist.trim(),
 		source: form.source.trim(),
 		category: form.category,
-		year: Number(form.year),
+		year: Number(form.year) || 0,
 		rating: Number(form.rating),
 		tags,
 		review: form.review.trim(),

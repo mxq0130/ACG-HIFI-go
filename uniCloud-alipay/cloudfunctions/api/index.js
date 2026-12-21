@@ -14,15 +14,15 @@
 const COLLECTION = { gear: 'gears', album: 'albums' };
 
 const CATEGORIES = {
-	gear: ['头戴大耳', '入耳耳塞', '小尾巴', '播放器', '音箱'],
-	album: ['OST', 'OP/ED', '角色歌', '同人', '游戏原声']
+	gear: ['头戴大耳', '入耳式耳机', '真无线HiFi', '小尾巴', '便携播放器', '桌面音源'],
+	album: ['游戏原声', '动画OP/ED', 'VOCALOID', '东方同人', '日系流行', '同人独立']
 };
 
 const SCORE_KEYS = ['high', 'mid', 'low', 'soundstage', 'comfort'];
 
 const ALLOWED_FIELDS = {
-	gear: ['name', 'brand', 'category', 'price', 'impedance', 'sensitivity', 'scores', 'overall', 'tags', 'review', 'cover'],
-	album: ['title', 'artist', 'source', 'category', 'year', 'rating', 'tags', 'review', 'cover']
+	gear: ['name', 'brand', 'category', 'price', 'unitConfig', 'wearing', 'scores', 'overall', 'tags', 'review', 'cover'],
+	album: ['neteaseId', 'title', 'artist', 'album', 'source', 'category', 'year', 'duration', 'rating', 'tags', 'review', 'lyrics', 'cover', 'theme']
 };
 
 let seedGears = [];
@@ -88,10 +88,8 @@ function validatePayload(type, data) {
 		if (CATEGORIES.gear.indexOf(out.category) === -1) throw new Error('请选择正确的装备分类');
 		out.price = round1(toNum(d.price, NaN));
 		if (!(out.price > 0) || out.price > 1000000) throw new Error('价格需为大于 0 的数字');
-		out.impedance = d.impedance === '' || d.impedance === null || d.impedance === undefined ? null : round1(toNum(d.impedance, 0));
-		if (out.impedance !== null && (out.impedance <= 0 || out.impedance > 100000)) throw new Error('阻抗需为大于 0 的数字（Ω）');
-		out.sensitivity = d.sensitivity === '' || d.sensitivity === null || d.sensitivity === undefined ? null : round1(toNum(d.sensitivity, 0));
-		if (out.sensitivity !== null && (out.sensitivity <= 0 || out.sensitivity > 200)) throw new Error('灵敏度需在 0-200 dB 之间');
+		out.unitConfig = cleanStr(d.unitConfig, 40);
+		out.wearing = cleanStr(d.wearing, 20);
 		const scores = d.scores || {};
 		out.scores = {};
 		let sum = 0;
@@ -110,22 +108,28 @@ function validatePayload(type, data) {
 
 	// album
 	out.title = cleanStr(d.title, 60);
-	out.artist = cleanStr(d.artist, 40);
-	out.source = cleanStr(d.source, 40);
+	out.artist = cleanStr(d.artist, 60);
+	out.album = cleanStr(d.album, 60);
+	out.source = cleanStr(d.source, 60);
 	if (!out.title) throw new Error('请填写唱片 / 专辑名称');
 	if (!out.artist) throw new Error('请填写艺术家 / 社团');
-	if (!out.source) throw new Error('请填写出处（番剧 / 游戏）');
+	if (!out.source) throw new Error('请填写出处（番剧 / 游戏 / 歌单）');
 	out.category = cleanStr(d.category, 12);
 	if (CATEGORIES.album.indexOf(out.category) === -1) throw new Error('请选择正确的唱片分类');
-	const year = parseInt(d.year, 10);
-	if (!(year >= 1950 && year <= new Date().getFullYear() + 1)) throw new Error('发行年份不合法');
+	const year = parseInt(d.year, 10) || 0;
+	if (!(year === 0 || (year >= 1950 && year <= new Date().getFullYear() + 1))) throw new Error('发行年份不合法');
 	out.year = year;
 	out.rating = round1(toNum(d.rating, 0));
 	if (out.rating < 0 || out.rating > 10) throw new Error('评分需在 0-10 之间');
 	out.tags = cleanTags(d.tags);
 	out.review = cleanStr(d.review, 500);
-	if (out.review.length < 5) throw new Error('乐评至少写 5 个字');
+	if (out.review.length < 5) throw new Error('乐评至少写 10 个字');
 	out.cover = cleanCover(d.cover);
+	// 可选：网易云外链播放信息（用户发布时不强制）
+	out.neteaseId = Math.max(0, parseInt(d.neteaseId, 10) || 0);
+	out.duration = Math.max(0, parseInt(d.duration, 10) || 0);
+	out.lyrics = cleanStr(d.lyrics, 6000);
+	out.theme = /^#[0-9a-fA-F]{3,8}$/.test(String(d.theme || '')) ? String(d.theme) : '#7c5cff';
 	return out;
 }
 
@@ -184,7 +188,7 @@ exports.main = async (event = {}) => {
 			const keyword = cleanStr(event.keyword, 30);
 			if (keyword) {
 				const reg = db.RegExp({ regexp: escapeReg(keyword), options: 'i' });
-				const fields = type === 'gear' ? ['name', 'brand', 'tags'] : ['title', 'artist', 'source', 'tags'];
+				const fields = type === 'gear' ? ['name', 'brand', 'tags'] : ['title', 'artist', 'album', 'source', 'tags'];
 				cond = _.or(fields.map((f) => Object.assign({}, base, { [f]: reg })));
 			}
 
@@ -430,6 +434,10 @@ exports.main = async (event = {}) => {
 				if (!Array.isArray(t.rows) || !t.rows.length) { result[t.type] = 0; continue; }
 				const exist = await db.collection(t.name).count();
 				if ((exist.total || 0) > 0 && !force) { result[t.type] = 0; continue; }
+				// force 模式：先清空旧数据再批量写入（支持分批，避免超过单次写入体积限制）
+				if (force && (exist.total || 0) > 0) {
+					await db.collection(t.name).where({ _id: _.exists(true) }).remove();
+				}
 				const docs = t.rows.map((row, idx) => {
 					const item = Object.assign({}, row);
 					// 让种子数据的时间线错开，列表中「最新收录」排序更自然
@@ -438,9 +446,13 @@ exports.main = async (event = {}) => {
 					item.updatedAt = item.updatedAt || item.createdAt;
 					return item;
 				});
-				// 云函数端 add 支持传入数组批量写入
-				await db.collection(t.name).add(docs);
-				result[t.type] = docs.length;
+				// 云函数端 add 支持传入数组批量写入；每批 50 条，稳妥兼容各云服务商
+				let added = 0;
+				for (let i = 0; i < docs.length; i += 50) {
+					await db.collection(t.name).add(docs.slice(i, i + 50));
+					added += Math.min(50, docs.length - i);
+				}
+				result[t.type] = added;
 			}
 			return { code: 0, data: result };
 		}
