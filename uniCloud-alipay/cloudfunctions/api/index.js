@@ -225,6 +225,18 @@ exports.main = async (event = {}) => {
 			};
 		}
 
+		/* -------- 声学实验室：带完整频响曲线的装备精简档案 -------- */
+		if (action === 'acoustic') {
+			const res = await db.collection('gears').limit(500).get();
+			const list = (res.data || [])
+				.filter((g) => Array.isArray(g.fr) && g.fr.length === 31)
+				.map((g) => ({
+					_id: g._id, name: g.name, brand: g.brand, category: g.category, price: g.price,
+					overall: g.overall, cover: g.cover, scores: g.scores, fr: g.fr, tags: g.tags || []
+				}));
+			return { code: 0, data: { list, total: list.length } };
+		}
+
 		/* -------- 首页概览 -------- */
 		if (action === 'overview') {
 			const [gRes, aRes] = await Promise.all([

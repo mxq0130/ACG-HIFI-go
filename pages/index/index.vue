@@ -158,6 +158,20 @@
 				<text class="sec-head__kicker mono">04 — EXPLORE · SEARCH / PUBLISH / COLLECT</text>
 				<text class="sec-head__title">开始你的烧友之旅</text>
 			</view>
+			<view class="lab-entry" hover-class="entry--hover" @tap="goLab">
+				<view class="lab-entry__top">
+					<text class="mono lab-entry__k">NEW · v2.0 — ACOUSTIC LAB</text>
+					<text class="lab-entry__go">进入实验室 ↗</text>
+				</view>
+				<text class="serif lab-entry__title">声学实验室</text>
+				<text class="lab-entry__desc">把 31 点实测频响摊开来读：多机曲线叠加对比、10 段 PEQ 模拟、同频相似推荐、6 题本命耳机测试。</text>
+				<view class="lab-entry__chips">
+					<text class="lab-entry__chip">频响对比</text>
+					<text class="lab-entry__chip">PEQ 模拟</text>
+					<text class="lab-entry__chip">同频推荐</text>
+					<text class="lab-entry__chip">本命测试</text>
+				</view>
+			</view>
 			<view class="fake-search" hover-class="fake-search--hover" @tap="goSearch">
 				<text class="fake-search__icon">⌕</text>
 				<text class="fake-search__placeholder">搜装备 / 品牌 / 唱片 / 歌手 / 标签…</text>
@@ -181,6 +195,7 @@
 				<view class="quick" hover-class="entry--hover" @tap="goPublish('gear')"><text class="quick__icon">＋</text><text>发布装备</text></view>
 				<view class="quick" hover-class="entry--hover" @tap="goPublish('album')"><text class="quick__icon">＋</text><text>发布唱片</text></view>
 				<view class="quick" hover-class="entry--hover" @tap="goTabWithHint('/pages/mine/mine')"><text class="quick__icon">◎</text><text>我的柜子</text></view>
+				<view class="quick" hover-class="entry--hover" @tap="goReport"><text class="quick__icon">◷</text><text>听歌报告</text></view>
 			</view>
 
 		</view>
@@ -419,6 +434,14 @@ function goDetail(type, id) {
 
 function goPublish(type) {
 	uni.navigateTo({ url: `/pages/publish/publish?type=${type}` })
+}
+
+function goLab() {
+	uni.navigateTo({ url: '/pages/lab/lab' })
+}
+
+function goReport() {
+	uni.navigateTo({ url: '/pages/report/report' })
 }
 
 /** 打开外链：H5 新标签页，其他平台复制链接 */
@@ -1086,6 +1109,65 @@ function openLink(url) {
 }
 
 /* ================= 探索 ================= */
+.lab-entry {
+	display: flex;
+	flex-direction: column;
+	padding: 34rpx 30rpx 30rpx;
+	border-radius: 32rpx;
+	background-color: #141413;
+	color: #faf9f5;
+	margin-bottom: 18rpx;
+	transition: opacity 0.2s ease;
+}
+
+.lab-entry__top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16rpx;
+}
+
+.lab-entry__k {
+	font-size: 18rpx;
+	color: #b0aea5;
+}
+
+.lab-entry__go {
+	font-size: 22rpx;
+	color: #faf9f5;
+	flex-shrink: 0;
+}
+
+.lab-entry__title {
+	margin-top: 22rpx;
+	font-size: 52rpx;
+	line-height: 1.2;
+	font-weight: 600;
+	color: #faf9f5;
+}
+
+.lab-entry__desc {
+	margin-top: 14rpx;
+	font-size: 24rpx;
+	line-height: 1.65;
+	color: #c2c0b6;
+}
+
+.lab-entry__chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10rpx;
+	margin-top: 24rpx;
+}
+
+.lab-entry__chip {
+	padding: 6rpx 18rpx;
+	border-radius: 999rpx;
+	border: 1rpx solid #3d3d3a;
+	font-size: 20rpx;
+	color: #e8e6dc;
+}
+
 .fake-search {
 	margin-top: 36rpx;
 	display: flex;
@@ -1189,8 +1271,8 @@ function openLink(url) {
 .quick-actions {
 	margin-top: 16rpx;
 	display: grid;
-	grid-template-columns: repeat(3, 1fr);
-	gap: 12rpx;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 10rpx;
 }
 
 .quick {

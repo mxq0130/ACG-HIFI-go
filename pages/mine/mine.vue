@@ -32,6 +32,22 @@
 			</view>
 		</view>
 
+		<!-- v2.0 工具入口 -->
+		<view class="tools-row">
+			<view class="tool-card" hover-class="press" @tap="goReport">
+				<text class="mono tool-card__k">REPORT</text>
+				<text class="tool-card__t">听歌报告</text>
+				<text class="tool-card__d">{{ reportLine }}</text>
+				<text class="tool-card__arrow">查看档案 ↗</text>
+			</view>
+			<view class="tool-card tool-card--dark" hover-class="press" @tap="goLab">
+				<text class="mono tool-card__k">LAB</text>
+				<text class="tool-card__t">声学实验室</text>
+				<text class="tool-card__d">频响对比 · PEQ · 同频推荐 · 本命测试</text>
+				<text class="tool-card__arrow">进入实验室 ↗</text>
+			</view>
+		</view>
+
 		<!-- 切换 -->
 		<view class="seg">
 			<view class="seg__item" :class="{ 'seg__item--on': tabIndex === 0 }" @tap="onTab({ currentIndex: 0 })">我的发布</view>
@@ -119,7 +135,8 @@ import { callApi, toastError } from '@/common/api.js'
 import { getOwnerKey, getDisplayName, getNickname, setNickname } from '@/common/store.js'
 import { consumeDirty } from '@/common/dirty.js'
 import { firstChar } from '@/common/format.js'
-import { setActivePage } from '@/common/player.js'
+import { setActivePage, playerState } from '@/common/player.js'
+import { buildReport, formatListenTime } from '@/common/listen-report.js'
 
 const ownerKey = ref('')
 const nickname = ref('')
@@ -127,6 +144,19 @@ const tabIndex = ref(0)
 const myList = ref([])
 const favList = ref([])
 const loading = ref(true)
+const reportLine = computed(() => {
+	const r = buildReport(playerState.history, Date.now())
+	if (!r.totalPlays) return '还没有收听记录，去唱片墙听一首'
+	return `${r.totalPlays} 首 · ${formatListenTime(r.totalSeconds)}`
+})
+
+function goReport() {
+	uni.navigateTo({ url: '/pages/report/report' })
+}
+
+function goLab() {
+	uni.navigateTo({ url: '/pages/lab/lab' })
+}
 
 const editPopup = ref(null)
 const nickInput = ref('')
@@ -324,6 +354,66 @@ function saveNick() {
 	font-size: 22rpx;
 	color: #5e5d59;
 }
+
+/* ===== v2.0 工具入口 ===== */
+.tools-row {
+	margin-top: 16rpx;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 16rpx;
+}
+
+.tool-card {
+	display: flex;
+	flex-direction: column;
+	padding: 24rpx 22rpx;
+	border-radius: 24rpx;
+	background: #f5f4ed;
+	border: 1rpx solid #e8e6dc;
+	min-height: 220rpx;
+	box-sizing: border-box;
+}
+
+.tool-card--dark {
+	background: #141413;
+	border-color: #141413;
+}
+
+.tool-card__k {
+	font-size: 17rpx;
+	color: #87867f;
+}
+
+.tool-card--dark .tool-card__k { color: #b0aea5; }
+
+.tool-card__t {
+	margin-top: 10rpx;
+	font-size: 32rpx;
+	font-weight: 600;
+	color: #141413;
+	letter-spacing: -0.3rpx;
+}
+
+.tool-card--dark .tool-card__t { color: #faf9f5; }
+
+.tool-card__d {
+	margin-top: 8rpx;
+	font-size: 21rpx;
+	line-height: 1.55;
+	color: #5e5d59;
+	flex: 1;
+}
+
+.tool-card--dark .tool-card__d { color: #c2c0b6; }
+
+.tool-card__arrow {
+	margin-top: 14rpx;
+	font-size: 21rpx;
+	font-weight: 500;
+	color: #141413;
+}
+
+.tool-card--dark .tool-card__arrow { color: #faf9f5; }
 
 /* ===== 切换 ===== */
 .seg {

@@ -49,6 +49,18 @@
             "style" : {
                 "navigationBarTitleText" : "发布"
             }
+        },
+        {
+            "path" : "pages/lab/lab",
+            "style" : {
+                "navigationBarTitleText" : "声学实验室"
+            }
+        },
+        {
+            "path" : "pages/report/report",
+            "style" : {
+                "navigationBarTitleText" : "听歌报告"
+            }
         }
     ],
     "tabBar" : {

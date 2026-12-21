@@ -83,6 +83,17 @@ function localCall(action, p = {}) {
 		const rows = list.slice((page - 1) * pageSize, page * pageSize)
 		return { code: 0, data: { list: clone(rows.map((it) => liteRow(it, type))), total: list.length, page, pageSize, hasMore: page * pageSize < list.length } }
 	}
+	if (action === 'acoustic') {
+		// 声学实验室专用：返回带完整频响曲线的装备精简档案（最多 500 件）
+		const list = db.gears
+			.filter((g) => Array.isArray(g.fr) && g.fr.length === 31)
+			.slice(0, 500)
+			.map((g) => ({
+				_id: g._id, name: g.name, brand: g.brand, category: g.category, price: g.price,
+				overall: g.overall, cover: g.cover, scores: g.scores, fr: g.fr, tags: g.tags || []
+			}))
+		return { code: 0, data: { list: clone(list), total: list.length } }
+	}
 	if (action === 'overview') {
 		const likes = db.gears.concat(db.albums).reduce((a, b) => a + (Number(b.likes) || 0), 0)
 		return { code: 0, data: { gears: db.gears.length, albums: db.albums.length, likes } }
