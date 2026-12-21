@@ -1,6 +1,7 @@
 // #ifdef H5
+// 监听 ESC 键关闭弹层（独立小模块，避免使用易被浏览器扩展误拦的脚本文件名）
 export default {
-  name: 'Keypress',
+  name: 'EscWatcher',
   props: {
     disable: {
       type: Boolean,

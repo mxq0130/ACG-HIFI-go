@@ -11,14 +11,14 @@
 			</uni-transition>
 		</view>
 		<!-- #ifdef H5 -->
-		<keypress v-if="maskShow" @esc="onTap" />
+		<esc-watcher v-if="maskShow" @esc="onTap" />
 		<!-- #endif -->
 	</view>
 </template>
 
 <script>
 	// #ifdef H5
-	import keypress from './keypress.js'
+	import escWatcher from './esc-watcher.js'
 	// #endif
 
 	/**
@@ -49,7 +49,7 @@
 		name: 'uniPopup',
 		components: {
 			// #ifdef H5
-			keypress
+			escWatcher
 			// #endif
 		},
 		emits: ['change', 'maskClick'],
