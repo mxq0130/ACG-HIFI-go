@@ -77,7 +77,7 @@
 
 <script setup>
 /**
- * 统一搜索页（Anthropic 编辑排版风）：装备 / 唱片 双集合切换，关键词搜索 + 分页加载
+ * 统一搜索页（纸感编辑排版风）：装备 / 唱片 双集合切换，关键词搜索 + 分页加载
  */
 import { ref, computed } from 'vue'
 import { onLoad, onShow, onReachBottom } from '@dcloudio/uni-app'

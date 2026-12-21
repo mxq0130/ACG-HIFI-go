@@ -111,7 +111,7 @@
 
 <script setup>
 /**
- * 我的柜子（Anthropic 编辑排版风）：本地匿名身份、昵称编辑、数据统计、我的发布 / 我的收藏（心愿单）
+ * 我的柜子（纸感编辑排版风）：本地匿名身份、昵称编辑、数据统计、我的发布 / 我的收藏（心愿单）
  */
 import { ref, computed } from 'vue'
 import { onShow } from '@dcloudio/uni-app'
