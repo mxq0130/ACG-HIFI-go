@@ -1,0 +1,25 @@
+{
+  "license": "Apache-2.0",
+  "displayName": "uni-icons 组件",
+  "version": "1.5.12",
+  "description": "uni-ui 官方组件 uni-icons（来自 @dcloudio/uni-ui 1.5.12）",
+  "keywords": [
+    "uni-ui",
+    "uni-icons"
+  ],
+  "id": "uni-icons",
+  "uni_modules": {
+    "dependencies": [],
+    "platforms": {
+      "client": {
+        "H5-mobile": {
+          "Safari": "y",
+          "Android Browser": "y"
+        },
+        "App": {
+          "app-vue": "y"
+        }
+      }
+    }
+  }
+}

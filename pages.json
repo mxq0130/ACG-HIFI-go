@@ -1,0 +1,94 @@
+{
+    "easycom" : {
+        "autoscan" : true
+    },
+    "pages" : [
+        {
+            "path" : "pages/index/index",
+            "style" : {
+                "navigationBarTitleText" : "ACG·HIFI·GO"
+            }
+        },
+        {
+            "path" : "pages/gear/list",
+            "style" : {
+                "navigationBarTitleText" : "装备图鉴",
+                "enablePullDownRefresh" : true,
+                "onReachBottomDistance" : 120
+            }
+        },
+        {
+            "path" : "pages/album/list",
+            "style" : {
+                "navigationBarTitleText" : "二次元唱片墙",
+                "enablePullDownRefresh" : true,
+                "onReachBottomDistance" : 120
+            }
+        },
+        {
+            "path" : "pages/mine/mine",
+            "style" : {
+                "navigationBarTitleText" : "我的柜子"
+            }
+        },
+        {
+            "path" : "pages/search/search",
+            "style" : {
+                "navigationBarTitleText" : "搜索",
+                "onReachBottomDistance" : 120
+            }
+        },
+        {
+            "path" : "pages/detail/detail",
+            "style" : {
+                "navigationBarTitleText" : "详情"
+            }
+        },
+        {
+            "path" : "pages/publish/publish",
+            "style" : {
+                "navigationBarTitleText" : "发布"
+            }
+        }
+    ],
+    "tabBar" : {
+        "color" : "#7d82a0",
+        "selectedColor" : "#9b7cff",
+        "backgroundColor" : "#12152b",
+        "borderStyle" : "black",
+        "list" : [
+            {
+                "pagePath" : "pages/index/index",
+                "text" : "首页",
+                "iconPath" : "static/tabbar/home.png",
+                "selectedIconPath" : "static/tabbar/home-active.png"
+            },
+            {
+                "pagePath" : "pages/gear/list",
+                "text" : "装备",
+                "iconPath" : "static/tabbar/gear.png",
+                "selectedIconPath" : "static/tabbar/gear-active.png"
+            },
+            {
+                "pagePath" : "pages/album/list",
+                "text" : "唱片",
+                "iconPath" : "static/tabbar/album.png",
+                "selectedIconPath" : "static/tabbar/album-active.png"
+            },
+            {
+                "pagePath" : "pages/mine/mine",
+                "text" : "我的",
+                "iconPath" : "static/tabbar/mine.png",
+                "selectedIconPath" : "static/tabbar/mine-active.png"
+            }
+        ]
+    },
+    "globalStyle" : {
+        "navigationBarTextStyle" : "white",
+        "navigationBarTitleText" : "ACG·HIFI·GO",
+        "navigationBarBackgroundColor" : "#0d0f1c",
+        "backgroundColor" : "#0d0f1c",
+        "backgroundColorTop" : "#0d0f1c",
+        "backgroundColorBottom" : "#0d0f1c"
+    }
+}

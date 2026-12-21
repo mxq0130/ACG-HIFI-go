@@ -1,0 +1,25 @@
+{
+  "license": "Apache-2.0",
+  "displayName": "uni-segmented-control 组件",
+  "version": "1.5.12",
+  "description": "uni-ui 官方组件 uni-segmented-control（来自 @dcloudio/uni-ui 1.5.12）",
+  "keywords": [
+    "uni-ui",
+    "uni-segmented-control"
+  ],
+  "id": "uni-segmented-control",
+  "uni_modules": {
+    "dependencies": [],
+    "platforms": {
+      "client": {
+        "H5-mobile": {
+          "Safari": "y",
+          "Android Browser": "y"
+        },
+        "App": {
+          "app-vue": "y"
+        }
+      }
+    }
+  }
+}
