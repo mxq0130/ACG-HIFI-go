@@ -26,6 +26,21 @@
 				<view v-for="c in ALBUM_CATEGORIES" :key="c" class="chip" :class="{ 'chip--active': category === c }" @tap="setCategory(c)">{{ c }}</view>
 			</view>
 
+			<!-- 聆听状态筛选 -->
+			<view class="chip-row chip-row--status">
+				<view class="chip chip--sm" :class="{ 'chip--active': statusFilter === '' }" @tap="statusFilter = ''">全部状态</view>
+				<view
+					v-for="s in LISTEN_STATUSES"
+					:key="s.key"
+					class="chip chip--sm"
+					:class="{ 'chip--active': statusFilter === s.key }"
+					@tap="statusFilter = statusFilter === s.key ? '' : s.key"
+				>
+					<text>{{ s.icon }} {{ s.label }}</text>
+					<text v-if="statusCounts[s.key]" class="chip__count">{{ statusCounts[s.key] }}</text>
+				</view>
+			</view>
+
 			<view class="filter-row">
 				<view class="chip-row chip-row--flex">
 					<view v-for="(y, i) in YEAR_RANGES" :key="y.label" class="chip chip--sm" :class="{ 'chip--active': yearIdx === i }" @tap="setYear(i)">{{ y.label }}</view>
@@ -47,7 +62,7 @@
 		</view>
 
 		<!-- ===== 空态 ===== -->
-		<empty-state v-else-if="!loading && !list.length" icon="💿" title="这面墙暂时是空的" desc="换个关键词或筛选条件，或者重置全部筛选" actionText="重置筛选" @action="resetFilters" />
+		<empty-state v-else-if="!loading && !visibleRows.length" icon="💿" title="这面墙暂时是空的" desc="换个关键词、状态或筛选条件，或者重置全部筛选" actionText="重置筛选" @action="resetFilters" />
 
 		<!-- ===== 唱片墙：按分类分区的 3 列陈列 ===== -->
 		<view v-else class="sections">
@@ -68,6 +83,7 @@
 									<view class="cell__eq-bar" v-for="n in 3" :key="n"></view>
 								</view>
 							</view>
+							<text v-if="statusMap[row.item._id]" class="cell__status">{{ statusLabel(statusMap[row.item._id]) }}</text>
 						</view>
 						<text class="cell__title ellipsis">{{ row.item.title }}</text>
 						<text class="cell__artist ellipsis">{{ row.item.artist }}</text>
@@ -75,7 +91,7 @@
 				</view>
 			</view>
 
-			<view v-if="list.length" class="wall-end"><text>{{ total }} TRACKS · 已到墙底</text></view>
+			<view v-if="visibleRows.length" class="wall-end"><text>{{ statusFilter ? visibleRows.length : total }} TRACKS · 已到墙底</text></view>
 		</view>
 
 		<!-- 排序弹层 -->
@@ -110,6 +126,7 @@ import { onLoad, onShow, onPullDownRefresh } from '@dcloudio/uni-app'
 import { callApi } from '@/common/api.js'
 import { ALBUM_CATEGORIES, YEAR_RANGES, ALBUM_SORTS, sortLabel } from '@/common/constants.js'
 import { playerState, currentTrack, playQueue, openFull, setActivePage } from '@/common/player.js'
+import { LISTEN_STATUSES, readStatusMap, statusLabel } from '@/common/listen-status.js'
 
 const list = ref([])
 const total = ref(0)
@@ -119,6 +136,8 @@ const keyword = ref('')
 const category = ref('')
 const yearIdx = ref(0)
 const sort = ref('latest')
+const statusFilter = ref('')
+const statusMap = ref({})
 
 const sortPopup = ref(null)
 const sortVisible = ref(false)
@@ -129,13 +148,30 @@ const nowPlaying = computed(() => playerState.playing)
 
 const currentSortLabel = computed(() => sortLabel(ALBUM_SORTS, sort.value))
 
+const visibleRowsRaw = computed(() => list.value.map((item, index) => ({ item, index })))
+const statusCounts = computed(() => {
+	const counts = {}
+	visibleRowsRaw.value.forEach((row) => {
+		const s = statusMap.value[row.item._id]
+		if (s) counts[s] = (counts[s] || 0) + 1
+	})
+	return counts
+})
+
+/** 按聆听状态筛选后的行（保留原始索引，播放队列仍按完整列表定位） */
+const visibleRows = computed(() => {
+	const rows = visibleRowsRaw.value
+	if (!statusFilter.value) return rows
+	return rows.filter((row) => statusMap.value[row.item._id] === statusFilter.value)
+})
+
 /** 按分类分区：保持 ALBUM_CATEGORIES 顺序，未知分类归到「其他」 */
 const groups = computed(() => {
 	const buckets = {}
-	list.value.forEach((item, index) => {
-		const key = item.category || '其他'
+	visibleRows.value.forEach((row) => {
+		const key = row.item.category || '其他'
 		if (!buckets[key]) buckets[key] = []
-		buckets[key].push({ item, index })
+		buckets[key].push(row)
 	})
 	const order = ALBUM_CATEGORIES.slice()
 	const names = []
@@ -206,6 +242,7 @@ function resetFilters() {
 	category.value = ''
 	yearIdx.value = 0
 	sort.value = 'latest'
+	statusFilter.value = ''
 	applyFilters()
 }
 
@@ -238,9 +275,9 @@ function openPlayer(i) {
 }
 
 function playRandom() {
-	if (!list.value.length) return
+	if (!visibleRows.value.length) return
 	const candidates = []
-	list.value.forEach((it, i) => { if (it.neteaseId) candidates.push(i) })
+	visibleRows.value.forEach((row) => { if (row.item.neteaseId) candidates.push(row.index) })
 	if (!candidates.length) {
 		uni.showToast({ title: '这些唱片暂无可播音源', icon: 'none' })
 		return
@@ -259,6 +296,7 @@ onLoad(() => {
 
 onShow(() => {
 	setActivePage('album')
+	statusMap.value = readStatusMap()
 	if (dirty.value) {
 		dirty.value = false
 		fetchList()
@@ -732,5 +770,19 @@ onPullDownRefresh(async () => {
 	justify-content: center;
 	font-size: 27rpx;
 	color: #30302e;
+}
+.chip-row--status { margin-top: 14rpx; flex-wrap: wrap; }
+.chip__count { margin-left: 6rpx; font-size: 18rpx; opacity: 0.7; font-variant-numeric: tabular-nums; }
+.cell__status {
+	position: absolute;
+	left: 8rpx;
+	bottom: 8rpx;
+	padding: 3rpx 10rpx;
+	border-radius: 999rpx;
+	background-color: rgba(250, 249, 245, 0.94);
+	color: #141413;
+	font-size: 17rpx;
+	font-weight: 600;
+	line-height: 1.35;
 }
 </style>

@@ -82,6 +82,41 @@
 				<text class="chip chip--sm" v-for="t in tags" :key="t"># {{ t }}</text>
 			</view>
 
+			<!-- ===== v3.0 听感搭配：装备库 × 唱片墙 ===== -->
+			<view class="panel pairing">
+				<view class="panel__title">
+					{{ isGear ? '这副装备适合听的唱片' : '这张唱片适合的耳机' }}
+					<text class="panel__hint">听感搭配 · 五维评分 × 标签特征</text>
+				</view>
+				<view v-if="pairingLoading" class="pairing__loading">正在根据声学特征计算搭配…</view>
+				<view v-else-if="pairingList.length" class="pairing__list">
+					<view
+						v-for="(row, i) in pairingList"
+						:key="row.item._id"
+						class="pairing-row"
+						hover-class="press"
+						@tap="goPairing(row)"
+					>
+						<view class="pairing-row__rank mono">{{ String(i + 1).padStart(2, '0') }}</view>
+						<image v-if="row.item.cover" class="pairing-row__cover" :src="row.item.cover" mode="aspectFill" />
+						<view v-else class="pairing-row__cover pairing-row__cover--empty">{{ isGear ? '💿' : '🎧' }}</view>
+						<view class="pairing-row__main">
+							<text class="pairing-row__name ellipsis">{{ isGear ? row.item.title : row.item.name }}</text>
+							<text class="pairing-row__sub ellipsis">{{ isGear ? `${row.item.artist} · ${row.item.category}` : `${row.item.brand} · ${row.item.category}` }}</text>
+							<text class="pairing-row__reason">{{ row.reasons.join(' · ') }}</text>
+						</view>
+						<view class="pairing-row__score">
+							<text class="pairing-row__num">{{ row.score }}</text>
+							<text class="pairing-row__unit mono">MATCH</text>
+						</view>
+					</view>
+					<view class="pairing__note">
+						{{ isGear ? '按唱片分类倾向与装备五维能力加权计算，满分 99；结果来自内置搭配引擎，仅供选歌参考。' : '仅从耳机类装备（头戴大耳 / 入耳式 / 真无线 HiFi）中推荐，不含前端播放器；满分 99。' }}
+					</view>
+				</view>
+				<view v-else class="pairing__empty">暂时没有可搭配的{{ isGear ? '唱片' : '耳机' }}，先去发布一张吧。</view>
+			</view>
+
 			<!-- ===== 装备：参数 + 频响曲线 + 五维雷达 ===== -->
 			<template v-if="isGear">
 				<view class="panel">
@@ -126,6 +161,24 @@
 
 			<!-- ===== 唱片：信息 + 歌词 ===== -->
 			<template v-else>
+				<view class="panel listen-panel">
+					<view class="panel__title">我的聆听状态 <text class="panel__hint">仅保存在本机</text></view>
+					<view class="listen-opts">
+						<view
+							v-for="s in LISTEN_STATUSES"
+							:key="s.key"
+							class="listen-opt"
+							:class="{ 'listen-opt--on': listenStatus === s.key }"
+							hover-class="press"
+							@tap="toggleStatus(s)"
+						>
+							<text class="listen-opt__icon">{{ s.icon }}</text>
+							<text>{{ s.label }}</text>
+						</view>
+					</view>
+					<text class="listen-tip">{{ listenStatus ? '再次点击可取消标记 · 唱片墙可按状态筛选' : '标记后可在唱片墙按「想听 / 在听 / 听过」筛选' }}</text>
+				</view>
+
 				<view class="panel">
 					<view class="panel__title">唱片信息</view>
 					<view class="info-row">
@@ -246,6 +299,8 @@ import { SCORE_DIMS, SOURCE_CATEGORIES, scoreDimsOf, neteaseSongUrl } from '@/co
 import { formatPrice, formatDuration, dateText, timeAgo, firstChar, colorIndex } from '@/common/format.js'
 import { markDirty } from '@/common/dirty.js'
 import { playerState, currentTrack, playTrack, openFull, setActivePage } from '@/common/player.js'
+import { topGearForAlbum, topAlbumsForGear } from '@/common/pairing.js'
+import { LISTEN_STATUSES, getAlbumStatus, setAlbumStatus } from '@/common/listen-status.js'
 
 const type = ref('gear')
 const id = ref('')
@@ -259,6 +314,10 @@ const sending = ref(false)
 const ownerKey = ref('')
 const displayName = computed(() => getDisplayName())
 const lyricOpen = ref(false)
+const pairingList = ref([])
+const pairingLoading = ref(false)
+const listenStatus = ref('')
+let pairingSeq = 0
 
 const isGear = computed(() => type.value === 'gear')
 const isSource = computed(() => !!(item.value && SOURCE_CATEGORIES.indexOf(item.value.category) > -1))
@@ -360,6 +419,7 @@ onLoad(async (query) => {
 	type.value = query && query.type === 'album' ? 'album' : 'gear'
 	id.value = (query && query.id) || ''
 	ownerKey.value = getOwnerKey()
+	listenStatus.value = type.value === 'album' ? getAlbumStatus(id.value) : ''
 	uni.setNavigationBarTitle({ title: isGear.value ? '装备详情' : '唱片详情' })
 	try {
 		liked.value = !!uni.getStorageSync(likedStorageKey())
@@ -377,6 +437,44 @@ function goLab() {
 	uni.navigateTo({ url: `/pages/lab/lab?id=${id.value}` })
 }
 
+/** v3.0 听感搭配：拉取对侧内容库（精简字段）后用纯函数引擎计算 Top3 */
+async function loadPairings() {
+	const seq = ++pairingSeq
+	pairingList.value = []
+	if (!item.value) return
+	pairingLoading.value = true
+	try {
+		if (isGear.value) {
+			const res = await callApi('list', { type: 'album', sort: 'rating', page: 1, pageSize: 500 })
+			if (seq !== pairingSeq) return
+			pairingList.value = topAlbumsForGear(item.value, (res && res.list) || [], 3)
+		} else {
+			const res = await callApi('list', { type: 'gear', sort: 'rating', page: 1, pageSize: 500 })
+			if (seq !== pairingSeq) return
+			pairingList.value = topGearForAlbum(item.value, (res && res.list) || [], 3)
+		}
+	} catch (e) {
+		console.warn('[detail] pairing load failed:', e)
+		if (seq === pairingSeq) pairingList.value = []
+	} finally {
+		if (seq === pairingSeq) pairingLoading.value = false
+	}
+}
+
+function goPairing(row) {
+	if (!row || !row.item) return
+	const nextType = isGear.value ? 'album' : 'gear'
+	const nextId = row.item._id
+	uni.navigateTo({ url: `/pages/detail/detail?type=${nextType}&id=${nextId}` })
+}
+
+function toggleStatus(s) {
+	if (isGear.value || !s) return
+	const next = listenStatus.value === s.key ? '' : s.key
+	listenStatus.value = setAlbumStatus(id.value, next)
+	uni.showToast({ title: next ? `已标记为「${s.label}」` : '已清除聆听状态', icon: 'none', duration: 1400 })
+}
+
 async function loadAll() {
 	loading.value = true
 	try {
@@ -388,6 +486,7 @@ async function loadAll() {
 		item.value = detail
 		comments.value = (cm && cm.list) || []
 		favorited.value = !!(fav && fav.favorited)
+		loadPairings()
 	} catch (e) {
 		toastError(e, '加载详情失败')
 		item.value = null
@@ -1296,5 +1395,158 @@ function goBack() {
 	font-size: 20rpx;
 	color: rgba(20, 20, 19, 0.42);
 	text-align: center;
+}
+
+/* ===== v3.0 聆听状态 ===== */
+.listen-opts {
+	display: flex;
+	gap: 12rpx;
+}
+
+.listen-opt {
+	flex: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8rpx;
+	height: 78rpx;
+	border-radius: 18rpx;
+	border: 1rpx solid rgba(20, 20, 19, 0.25);
+	background-color: #faf9f5;
+	font-size: 24rpx;
+	font-weight: 600;
+	color: #141413;
+	box-sizing: border-box;
+	transition: all 0.18s ease;
+}
+
+.listen-opt--on {
+	background-color: #141413;
+	border-color: #141413;
+	color: #faf9f5;
+}
+
+.listen-opt__icon {
+	font-size: 22rpx;
+	line-height: 1;
+}
+
+.listen-tip {
+	display: block;
+	margin-top: 16rpx;
+	font-size: 20rpx;
+	line-height: 1.5;
+	color: rgba(20, 20, 19, 0.42);
+}
+
+/* ===== v3.0 听感搭配 ===== */
+.pairing__loading,
+.pairing__empty {
+	padding: 22rpx 0 6rpx;
+	font-size: 23rpx;
+	color: #5e5d59;
+	line-height: 1.6;
+}
+
+.pairing__list {
+	display: flex;
+	flex-direction: column;
+	gap: 14rpx;
+}
+
+.pairing-row {
+	display: flex;
+	align-items: center;
+	gap: 16rpx;
+	padding: 18rpx;
+	border-radius: 20rpx;
+	background-color: #faf9f5;
+	border: 1rpx solid #e8e6dc;
+}
+
+.pairing-row__rank {
+	width: 34rpx;
+	flex-shrink: 0;
+	font-size: 19rpx;
+	color: #87867f;
+}
+
+.pairing-row__cover {
+	width: 92rpx;
+	height: 92rpx;
+	border-radius: 14rpx;
+	flex-shrink: 0;
+	background-color: #e8e6dc;
+	display: block;
+}
+
+.pairing-row__cover--empty {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 38rpx;
+}
+
+.pairing-row__main {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 4rpx;
+}
+
+.pairing-row__name {
+	font-size: 26rpx;
+	font-weight: 600;
+	color: #141413;
+	line-height: 1.35;
+}
+
+.pairing-row__sub {
+	font-size: 20rpx;
+	color: #5e5d59;
+	line-height: 1.4;
+}
+
+.pairing-row__reason {
+	font-size: 19rpx;
+	color: #87867f;
+	line-height: 1.45;
+}
+
+.pairing-row__score {
+	flex-shrink: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	min-width: 82rpx;
+	padding: 8rpx 10rpx;
+	border-radius: 14rpx;
+	background-color: #141413;
+	color: #faf9f5;
+	box-sizing: border-box;
+}
+
+.pairing-row__num {
+	font-size: 32rpx;
+	font-weight: 600;
+	line-height: 1.1;
+	letter-spacing: -0.8rpx;
+	font-variant-numeric: tabular-nums;
+}
+
+.pairing-row__unit {
+	font-size: 14rpx;
+	letter-spacing: 0.5rpx;
+	color: #b0aea5;
+	margin-top: 4rpx;
+}
+
+.pairing__note {
+	margin-top: 6rpx;
+	font-size: 19rpx;
+	line-height: 1.6;
+	color: rgba(20, 20, 19, 0.42);
 }
 </style>

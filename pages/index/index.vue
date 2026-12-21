@@ -158,16 +158,54 @@
 				<text class="sec-head__kicker mono">04 — EXPLORE · SEARCH / PUBLISH / COLLECT</text>
 				<text class="sec-head__title">开始你的烧友之旅</text>
 			</view>
+
+			<!-- v3.0 今日搭配：唱片墙 × 装备库的听感联动 -->
+			<view v-if="daily" class="daily" hover-class="entry--hover" @tap="goDetail('album', daily.album._id)">
+				<view class="daily__top">
+					<text class="mono daily__k">TODAY'S PAIRING · 今日搭配</text>
+					<text class="mono daily__date">{{ daily.date }}</text>
+				</view>
+				<view class="daily__main">
+					<view class="daily__disc">
+						<image v-if="daily.album.cover" class="daily__cover" :src="daily.album.cover" mode="aspectFill" />
+					</view>
+					<view class="daily__info">
+						<text class="serif daily__title ellipsis">{{ daily.album.title }}</text>
+						<text class="daily__artist ellipsis">{{ daily.album.artist }} · {{ daily.album.category }}</text>
+						<text class="daily__profile">声学画像 · {{ dailyProfileLabel }}</text>
+					</view>
+				</view>
+				<view class="daily__gears">
+					<view
+						v-for="(row, i) in daily.gears"
+						:key="row.item._id"
+						class="daily-gear"
+						hover-class="entry--hover"
+						@tap.stop="goDetail('gear', row.item._id)"
+					>
+						<text class="mono daily-gear__no">{{ String(i + 1).padStart(2, '0') }}</text>
+						<view class="daily-gear__main">
+							<text class="daily-gear__name ellipsis">{{ row.item.name }}</text>
+							<text class="daily-gear__reason ellipsis">{{ row.reasons[0] || '听感契合' }}</text>
+						</view>
+						<text class="daily-gear__score mono">{{ row.score }}</text>
+					</view>
+				</view>
+				<text class="daily__more">查看今日唱片与完整听感搭配 →</text>
+			</view>
+
 			<view class="lab-entry" hover-class="entry--hover" @tap="goLab">
 				<view class="lab-entry__top">
-					<text class="mono lab-entry__k">NEW · v2.0 — ACOUSTIC LAB</text>
+					<text class="mono lab-entry__k">NEW · v3.0 — ACOUSTIC LAB</text>
 					<text class="lab-entry__go">进入实验室 ↗</text>
 				</view>
 				<text class="serif lab-entry__title">声学实验室</text>
-				<text class="lab-entry__desc">把 31 点实测频响摊开来读：多机曲线叠加对比、10 段 PEQ 模拟、同频相似推荐、6 题本命耳机测试。</text>
+				<text class="lab-entry__desc">把 31 点实测频响摊开来读：多机曲线叠加与差值对比、10 段 PEQ 模拟、参考目标曲线一键自动拟合、同频相似推荐、6 题本命耳机测试。</text>
 				<view class="lab-entry__chips">
 					<text class="lab-entry__chip">频响对比</text>
+					<text class="lab-entry__chip">相对差值</text>
 					<text class="lab-entry__chip">PEQ 模拟</text>
+					<text class="lab-entry__chip">目标自动拟合</text>
 					<text class="lab-entry__chip">同频推荐</text>
 					<text class="lab-entry__chip">本命测试</text>
 				</view>
@@ -255,6 +293,7 @@ import { callApi } from '@/common/api.js'
 import { GEAR_CATEGORIES } from '@/common/constants.js'
 import { formatPrice } from '@/common/format.js'
 import { setActivePage } from '@/common/player.js'
+import { dailyPairing, albumProfile } from '@/common/pairing.js'
 
 const sections = [
 	{ no: '00', name: 'Hero' },
@@ -274,7 +313,21 @@ const flows = [
 const overview = ref({ gears: 0, albums: 0, likes: 0 })
 const hotGears = ref([])
 const hotAlbums = ref([])
+const pairPool = ref([])
 const loading = ref(true)
+
+function localDateKey(d = new Date()) {
+	const y = d.getFullYear()
+	const m = String(d.getMonth() + 1).padStart(2, '0')
+	const day = String(d.getDate()).padStart(2, '0')
+	return `${y}-${m}-${day}`
+}
+const todayKey = ref(localDateKey())
+const daily = computed(() => {
+	const pool = pairPool.value.length ? pairPool.value : hotGears.value
+	return dailyPairing(hotAlbums.value, pool, todayKey.value)
+})
+const dailyProfileLabel = computed(() => (daily.value ? albumProfile(daily.value.album).label : ''))
 
 // 数字滚动
 const shown = reactive({ gears: 0, albums: 0, likes: 0 })
@@ -302,14 +355,16 @@ function animateCounters() {
 
 async function loadData() {
 	try {
-		const [ov, gg, aa] = await Promise.all([
+		const [ov, gg, aa, pool] = await Promise.all([
 			callApi('overview'),
 			callApi('list', { type: 'gear', sort: 'hot', page: 1, pageSize: 3 }),
-			callApi('list', { type: 'album', sort: 'hot', page: 1, pageSize: 12 })
+			callApi('list', { type: 'album', sort: 'hot', page: 1, pageSize: 12 }),
+			callApi('list', { type: 'gear', sort: 'rating', page: 1, pageSize: 500 })
 		])
 		overview.value = ov || overview.value
 		hotGears.value = (gg && gg.list) || []
 		hotAlbums.value = (aa && aa.list) || []
+		pairPool.value = (pool && pool.list) || []
 		animateCounters()
 	} catch (e) {
 		console.warn('[home] load failed:', e)
@@ -1109,6 +1164,145 @@ function openLink(url) {
 }
 
 /* ================= 探索 ================= */
+.daily {
+	margin-top: 28rpx;
+	padding: 30rpx 28rpx 26rpx;
+	border-radius: 32rpx;
+	background-color: #141413;
+	color: #faf9f5;
+	box-sizing: border-box;
+}
+
+.daily__top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12rpx;
+	margin-bottom: 22rpx;
+}
+
+.daily__k {
+	font-size: 18rpx;
+	letter-spacing: 1.5rpx;
+	color: #b0aea5;
+}
+
+.daily__date {
+	font-size: 18rpx;
+	color: #87867f;
+}
+
+.daily__main {
+	display: flex;
+	align-items: center;
+	gap: 22rpx;
+}
+
+.daily__disc {
+	width: 132rpx;
+	height: 132rpx;
+	padding: 10rpx;
+	border-radius: 50%;
+	background: repeating-radial-gradient(circle at 50% 50%, #161616 0rpx, #161616 3rpx, #2c2c2a 4rpx, #111 8rpx);
+	box-sizing: border-box;
+	flex-shrink: 0;
+}
+
+.daily__cover {
+	width: 100%;
+	height: 100%;
+	border-radius: 50%;
+	display: block;
+}
+
+.daily__info {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 6rpx;
+}
+
+.daily__title {
+	font-size: 36rpx;
+	line-height: 1.25;
+	color: #faf9f5;
+}
+
+.daily__artist {
+	font-size: 22rpx;
+	color: #b0aea5;
+}
+
+.daily__profile {
+	margin-top: 6rpx;
+	align-self: flex-start;
+	font-size: 19rpx;
+	padding: 4rpx 14rpx;
+	border-radius: 999rpx;
+	border: 1rpx solid rgba(250, 249, 245, 0.28);
+	color: #e8e6dc;
+}
+
+.daily__gears {
+	margin-top: 24rpx;
+	display: flex;
+	flex-direction: column;
+	gap: 10rpx;
+}
+
+.daily-gear {
+	display: flex;
+	align-items: center;
+	gap: 16rpx;
+	padding: 16rpx 18rpx;
+	border-radius: 18rpx;
+	background-color: rgba(250, 249, 245, 0.08);
+	border: 1rpx solid rgba(250, 249, 245, 0.12);
+}
+
+.daily-gear__no {
+	font-size: 18rpx;
+	color: #87867f;
+	flex-shrink: 0;
+}
+
+.daily-gear__main {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 3rpx;
+}
+
+.daily-gear__name {
+	font-size: 24rpx;
+	font-weight: 600;
+	color: #faf9f5;
+}
+
+.daily-gear__reason {
+	font-size: 19rpx;
+	color: #b0aea5;
+}
+
+.daily-gear__score {
+	flex-shrink: 0;
+	font-size: 30rpx;
+	font-weight: 600;
+	color: #faf9f5;
+	font-variant-numeric: tabular-nums;
+}
+
+.daily__more {
+	display: block;
+	margin-top: 20rpx;
+	font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+	font-size: 19rpx;
+	color: #b0aea5;
+	letter-spacing: 0.5rpx;
+}
+
 .lab-entry {
 	display: flex;
 	flex-direction: column;
