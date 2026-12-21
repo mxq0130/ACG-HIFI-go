@@ -171,6 +171,8 @@ exports.main = async (event = {}) => {
 			if (category) base.category = category;
 
 			if (type === 'gear') {
+				const brand = cleanStr(event.brand, 30);
+				if (brand) base.brand = brand;
 				const hasMin = event.priceMin !== null && event.priceMin !== undefined && event.priceMin !== '';
 				const hasMax = event.priceMax !== null && event.priceMax !== undefined && event.priceMax !== '';
 				if (hasMin && hasMax) base.price = _.gte(Number(event.priceMin)).and(_.lte(Number(event.priceMax)));

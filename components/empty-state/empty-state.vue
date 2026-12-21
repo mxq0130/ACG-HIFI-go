@@ -42,7 +42,8 @@ function onAction() {
 	width: 140rpx;
 	height: 140rpx;
 	border-radius: 50%;
-	background: radial-gradient(circle at 30% 30%, rgba(124, 92, 255, 0.28), rgba(255, 92, 138, 0.08));
+	background-color: #eceae4;
+	border: 1rpx solid #e5e2da;
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -57,13 +58,13 @@ function onAction() {
 .empty__title {
 	font-size: 30rpx;
 	font-weight: 600;
-	color: #f2f3ff;
+	color: #1c1c1c;
 }
 
 .empty__desc {
 	margin-top: 12rpx;
 	font-size: 24rpx;
-	color: #9aa0bb;
+	color: #5f5f5d;
 	line-height: 1.6;
 }
 
@@ -72,6 +73,6 @@ function onAction() {
 	height: 76rpx;
 	padding: 0 44rpx;
 	font-size: 26rpx;
-	border-radius: 999rpx;
+	border-radius: 16rpx;
 }
 </style>

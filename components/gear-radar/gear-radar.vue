@@ -16,6 +16,7 @@ import { SCORE_DIMS } from '@/common/constants.js'
 
 const props = defineProps({
 	scores: { type: Object, default: () => ({}) },
+	dims: { type: Array, default: () => SCORE_DIMS },
 	canvasId: { type: String, default: 'gear-radar' },
 	sizeRpx: { type: Number, default: 520 }
 })
@@ -28,7 +29,7 @@ function draw() {
 	const cx = size / 2
 	const cy = size / 2
 	const radius = size * 0.30
-	const n = SCORE_DIMS.length
+	const n = props.dims.length
 	const ctx = uni.createCanvasContext(props.canvasId, instance.proxy)
 
 	const pointAt = (index, ratio) => {
@@ -49,7 +50,7 @@ function draw() {
 			else ctx.lineTo(p.x, p.y)
 		}
 		ctx.closePath()
-		ctx.setStrokeStyle(lv === 1 ? 'rgba(155,124,255,0.45)' : 'rgba(255,255,255,0.10)')
+		ctx.setStrokeStyle(lv === 1 ? 'rgba(28,28,28,0.30)' : 'rgba(28,28,28,0.08)')
 		ctx.setLineWidth(1)
 		ctx.stroke()
 	})
@@ -60,7 +61,7 @@ function draw() {
 		ctx.beginPath()
 		ctx.moveTo(cx, cy)
 		ctx.lineTo(p.x, p.y)
-		ctx.setStrokeStyle('rgba(255,255,255,0.10)')
+		ctx.setStrokeStyle('rgba(28,28,28,0.08)')
 		ctx.setLineWidth(1)
 		ctx.stroke()
 	}
@@ -68,7 +69,7 @@ function draw() {
 	// 3. 数据多边形
 	ctx.beginPath()
 	for (let i = 0; i < n; i++) {
-		const dim = SCORE_DIMS[i]
+		const dim = props.dims[i]
 		const raw = Number(props.scores && props.scores[dim.key])
 		const ratio = Math.max(0, Math.min(10, isFinite(raw) ? raw : 0)) / 10
 		const p = pointAt(i, ratio)
@@ -76,21 +77,21 @@ function draw() {
 		else ctx.lineTo(p.x, p.y)
 	}
 	ctx.closePath()
-	ctx.setFillStyle('rgba(124,92,255,0.30)')
+	ctx.setFillStyle('rgba(28,28,28,0.12)')
 	ctx.fill()
-	ctx.setStrokeStyle('#9b7cff')
+	ctx.setStrokeStyle('#1c1c1c')
 	ctx.setLineWidth(2)
 	ctx.stroke()
 
 	// 4. 数据点
 	for (let i = 0; i < n; i++) {
-		const dim = SCORE_DIMS[i]
+		const dim = props.dims[i]
 		const raw = Number(props.scores && props.scores[dim.key])
 		const ratio = Math.max(0, Math.min(10, isFinite(raw) ? raw : 0)) / 10
 		const p = pointAt(i, ratio)
 		ctx.beginPath()
 		ctx.arc(p.x, p.y, 4, 0, 2 * Math.PI)
-		ctx.setFillStyle('#ff5c8a')
+		ctx.setFillStyle('#1c1c1c')
 		ctx.fill()
 	}
 
@@ -99,12 +100,12 @@ function draw() {
 	ctx.setTextAlign('center')
 	ctx.setTextBaseline('middle')
 	for (let i = 0; i < n; i++) {
-		const dim = SCORE_DIMS[i]
+		const dim = props.dims[i]
 		const p = pointAt(i, 1.32)
 		const raw = Number(props.scores && props.scores[dim.key])
-		ctx.setFillStyle('#c9cdee')
+		ctx.setFillStyle('rgba(28,28,28,0.55)')
 		ctx.fillText(dim.label, p.x, p.y - uni.upx2px(10))
-		ctx.setFillStyle('#9b7cff')
+		ctx.setFillStyle('#1c1c1c')
 		ctx.fillText(isFinite(raw) ? raw.toFixed(1) : '—', p.x, p.y + uni.upx2px(18))
 	}
 
@@ -127,6 +128,12 @@ onMounted(redraw)
 
 watch(
 	() => props.scores,
+	() => redraw(),
+	{ deep: true }
+)
+
+watch(
+	() => props.dims,
 	() => redraw(),
 	{ deep: true }
 )

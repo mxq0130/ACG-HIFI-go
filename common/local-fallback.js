@@ -57,6 +57,7 @@ function localCall(action, p = {}) {
 		let list = db[col].filter((it) => {
 			if (!matchKeyword(it, type, p.keyword)) return false
 			if (p.category && it.category !== p.category) return false
+				if (type === 'gear' && p.brand && it.brand !== p.brand) return false
 			if (type === 'gear') {
 				if (p.priceMin !== null && p.priceMin !== undefined && p.priceMin !== '' && it.price < Number(p.priceMin)) return false
 				if (p.priceMax !== null && p.priceMax !== undefined && p.priceMax !== '' && it.price > Number(p.priceMax)) return false

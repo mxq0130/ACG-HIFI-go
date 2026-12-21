@@ -11,8 +11,8 @@
 [![uni-app](https://img.shields.io/badge/uni-app-Vue3%20%3Cscript%20setup%3E-42b883?logo=vue.js&logoColor=white)](https://uniapp.dcloud.net.cn/)
 [![uniCloud](https://img.shields.io/badge/uniCloud-%E5%85%8D%E8%B4%B9%E6%9C%8D%E5%8A%A1%E7%A9%BA%E9%97%B4-2563eb)](https://unicloud.dcloud.net.cn/)
 [![Platform](https://img.shields.io/badge/Platform-H5%20%7C%20%E5%B0%8F%E7%A8%8B%E5%BA%8F%20%7C%20App-7c5cff)](#)
-[![Dataset](https://img.shields.io/badge/%E8%A3%85%E5%A4%87%E6%95%B0%E6%8D%AE-181%20%E4%BB%B6-%2322d3ee)](#-%E6%95%B0%E6%8D%AE%E6%9D%A5%E6%BA%90%E4%B8%8E%E8%87%B4%E8%B0%A2)
-[![Vinyls](https://img.shields.io/badge/%E5%94%B1%E7%89%87%E5%A2%99-187%20%E5%BC%A0-%23ff5c8a)](#-%E6%95%B0%E6%8D%AE%E6%9D%A5%E6%BA%90%E4%B8%8E%E8%87%B4%E8%B0%A2)
+[![Dataset](https://img.shields.io/badge/%E8%A3%85%E5%A4%87%E6%95%B0%E6%8D%AE-181%20%E4%BB%B6-%2322d3ee)](#-%E6%95%B0%E6%8D%AE%E8%AF%B4%E6%98%8E%E4%B8%8E%E8%87%B4%E8%B0%A2)
+[![Vinyls](https://img.shields.io/badge/%E5%94%B1%E7%89%87%E5%A2%99-187%20%E5%BC%A0-%23ff5c8a)](#-%E6%95%B0%E6%8D%AE%E8%AF%B4%E6%98%8E%E4%B8%8E%E8%87%B4%E8%B0%A2)
 [![License](https://img.shields.io/badge/License-MITNC--1.0%20(%E5%8F%8D%20Anthropic)-ffc857)](#-%E5%BC%80%E6%BA%90%E5%8D%8F%E8%AE%AE%E9%87%8D%E7%82%B9%E5%A3%B0%E6%98%8E)
 
 ### 🚨 本项目采用 **MITNC-1.0（反 Anthropic 协议）** 开源 🚨
@@ -42,8 +42,8 @@
 - [📂 目录结构](#-目录结构)
 - [🗄 数据模型](#-数据模型)
 - [☁️ uniCloud 云函数 API](#%EF%B8%8F-unicloud-云函数-api)
-- [🕷 数据来源与致谢](#-数据来源与致谢)
-  - [装备数据：毁HiFi（huihifi.com）实测档案](#装备数据毁hifihuihifi%E2%80%8Dcom实测档案)
+- [📊 数据说明与致谢](#-数据说明与致谢)
+  - [装备数据：HiFi 实测档案](#装备数据hifi-实测档案)
   - [唱片数据：网易云音乐歌单「流行  ACG  OST」](#唱片数据网易云音乐歌单流行--acg--ost)
   - [数据产出与可复现脚本](#数据产出与可复现脚本)
   - [数据合规声明](#数据合规声明)
@@ -58,13 +58,16 @@
 
 **ACG·HIFI·GO** 是一个面向 **HiFi 烧友 + ACG 爱好者** 的 uni-app 轻社交内容展示与收集平台：
 
-- 🎧 **烧友装备库**：收录 **181 件** 真实 HiFi 装备（头戴大耳 / 入耳式耳机 / 真无线 HiFi / 小尾巴 / 便携播放器 / 桌面音源），每件装备都来自 **毁HiFi（huihifi.com）实测档案**，带 **31 点实测频响曲线（RAW_FR）**、真实规格参数、参考价格与五维听感评分。
+- 🎧 **烧友装备库**：收录 **181 件** 真实 HiFi 装备（头戴大耳 / 入耳式耳机 / 真无线 HiFi / 小尾巴 / 便携播放器 / 桌面音源），每件装备都带 **31 点实测频响曲线（RAW_FR）**、规格参数、参考价格与五维听感评分，并支持按 **49 个品牌** 分类筛选。
 - 💿 **二次元唱片墙**：整体取自网易云音乐歌单 **「流行  ACG  OST」**（id `18674305415`），485 首里逐首探测音源可用性，最终 **187 首可播** 的 ACG 歌曲配上本地化专辑封面、LRC 歌词、时长、分类与乐评上墙。
-- 🎬 **一镜到底的视觉语言**：首页是一条连续滚动长卷——极光背景随进度做色相偏移，一枚黑胶唱片贯穿全卷，随滚动旋转、位移、缩放；段落进入视口依次揭示，数字滚动计数。
-- 🎵 **黑胶沉浸播放器**：点开任意一张唱片，黑胶旋转、唱臂落下、7 段均衡器律动、LRC 歌词逐行居中点亮，实时进度条可拖拽切歌。
+- 🎬 **一镜到底的视觉语言**：首页是一条连续滚动长卷——暖纸色多层晕染背景随进度柔和漂移，一枚炭黑黑胶唱片贯穿全卷，随滚动旋转、位移、缩放；段落进入视口依次揭示，数字滚动计数。
+- 🎵 **黑胶沉浸播放器**：点开任意一张唱片，黑胶旋转、唱臂落下、7 段均衡器律动、LRC 歌词逐行居中点亮，实时进度条可拖拽切歌；全局单例播放引擎 + 底部迷你播放条，**切换到其他页面 / 后台时音乐继续播放不中断**。
 - 👥 **轻社交**：点赞、心愿单 / 收藏、评论、发布与编辑自己的装备或唱片，「我的柜子」集中管理发布与收藏。
 - 📴 **离线兜底**：当 uniCloud 未配置或网络不可用时自动切换内置种子数据（Local Fallback），保证任何环境下都能完整演示。
 - 📱 **多端**：uni-app Vue3 语法，一套代码可编译到 H5、微信小程序、App。
+
+- 🎨 **Lovable 设计系统**：全站采用暖纸极简风——奶油底 `#f7f4ed`、炭黑 `#1c1c1c`、暖灰细边框 `#eceae4`、负字距大标题、全圆角药丸胶囊与内阴影深色按钮，取代早期暗色霓虹风。
+
 
 > 关键词：`uni-app` · `Vue 3` · `<script setup>` · `uniCloud` · `uniCloud DB Schema` · `云函数` · `频响曲线 Canvas` · `LRC 歌词滚动` · `一镜到底滚动动效` · `HiFi` · `ACG`
 
@@ -78,13 +81,21 @@
 | :---: | :---: |
 | ![首页 Hero](docs/screenshots/home-hero.png) | ![首页装备库](docs/screenshots/home-gear.png) |
 
-| 一镜到底首页 · 二次元唱片墙 | 装备详情 · 实测频响曲线 |
+| 一镜到底首页 · 二次元唱片墙 | 一镜到底首页 · 探索入口 |
 | :---: | :---: |
-| ![首页唱片墙](docs/screenshots/home-wall.png) | ![装备详情](docs/screenshots/gear-detail.png) |
+| ![首页唱片墙](docs/screenshots/home-wall.png) | ![首页探索](docs/screenshots/home-explore.png) |
 
-| 二次元唱片墙（黑胶墙） | 黑胶沉浸播放器（歌词动效） |
+| 烧友装备库 · 品牌筛选弹层 | 装备详情 · 频响曲线与五维雷达 |
+| :---: | :---: |
+| ![装备库](docs/screenshots/gear-list.png) · ![品牌筛选](docs/screenshots/gear-brand-sheet.png) | ![装备详情](docs/screenshots/gear-detail.png) |
+
+| 唱片墙（按分类分区 3 列陈列） | 黑胶沉浸播放器 |
 | :---: | :---: |
 | ![唱片墙](docs/screenshots/wall.png) | ![黑胶播放器](docs/screenshots/player.png) |
+
+| 底部迷你播放条（跨页面继续播放） |
+| :---: |
+| ![迷你播放条](docs/screenshots/mini-player.png) |
 
 ---
 
@@ -96,27 +107,27 @@
 
 | 镜头 | 段落 | 内容与动效 |
 | :---: | --- | --- |
-| `00` | **Hero** | `ACG·HIFI·GO / 烧友装备库 × 二次元唱片墙` 大标题、实时统计（装备数 / 唱片数 / 共鸣次数，带缓动滚动计数）、下划鼠标滚动提示 |
-| `01` | **烧友装备库** | 四格 KPI（实测装备 / 6 大品类 / 31 点频响 / 5 维评分）、六大品类胶囊依次入场、热门 Top3 装备卡片、渐变 CTA |
-| `02` | **二次元唱片墙** | 双排反向无限跑马灯黑胶封面（纯 CSS `@keyframes` + `mask` 渐隐），黑胶旋转、唱臂、均衡器卖点胶囊 |
-| `03` | **听感流程** | 4 步「毁HiFi 实测频响 → 五维评分 → 唱片播放 → 轻社交」流程卡 + 24 段数据均衡器律动 |
-| `04` | **探索入口** | 搜索入口、装备 / 唱片双入口卡、发布装备 / 发布唱片 / 我的柜子快捷入口、项目与数据来源页脚 |
+| `00` | **Hero** | `ACG·HIFI·GO / 烧友装备库 × 二次元唱片墙` 大标题、实时统计（装备数 / 唱片数 / 共鸣次数，带缓动滚动计数）、下滑探索药丸按钮 |
+| `01` | **烧友装备库** | 四格 KPI（装备档案 / 6 大品类 / 31 点频响 / 5 维评分）、六大品类胶囊依次入场、热门 Top3 装备卡片、深色主 CTA |
+| `02` | **二次元唱片墙** | 双排反向无限跑马灯黑胶封面（纯 CSS `@keyframes` + `mask` 渐隐），黑胶旋转 + 唱臂起落 + LRC 歌词 + 跨页播放卖点胶囊 |
+| `03` | **听感流程** | 4 步「频响曲线 → 五维评分 → 唱片播放 → 轻社交」流程卡 + 24 段数据均衡器律动 |
+| `04` | **探索入口** | 搜索入口、装备 / 唱片双入口卡、发布装备 / 发布唱片 / 我的柜子快捷入口、项目与开源协议页脚 |
 
 **一镜到底的核心实现：**
 
-1. **固定极光背景 + 动态色相**：`position: fixed` 的极光与透视网格背景，根据滚动进度输出 `filter: hue-rotate(<progress × 140>deg)`，镜头从蓝紫 → 玫红 → 青金连续过渡。
-2. **贯穿全卷的黑胶**：一枚固定定位的黑胶唱片（`.ol__orb`，含实测封面或 GO 标志）按滚动进度实时计算 `translate3d + rotate + scale + opacity`，公式化「镜头跟随」：`x = sin(p·2.2π)·120`、`y = 120 + sin(p·1.6π)·160`、`rotate = p·900°`。
+1. **固定暖纸背景 + 分层晕染**：`position: fixed` 的奶油底上叠三团低饱和暖色径向渐变（蜜桃 / 奶油黄 / 雾蓝），按滚动进度输出不同的 `translate3d + scale + opacity`，镜头平缓流动，不使用高饱和霓虹色相偏移。
+2. **贯穿全卷的黑胶**：一枚固定定位的炭黑黑胶唱片（`.ol__orb`，含封面或 GO 标志）按滚动进度实时计算 `translate3d + rotate + scale + opacity`，公式化「镜头跟随」：`x = sin(p·2.2π)·90 − 10`、`y = 60 + sin(p·1.6π)·170`、`rotate = p·900°`，低透明度靠右悬挂、不遮挡正文。
 3. **段落揭示与视口判定**：`onReady` 通过 `uni.createSelectorQuery().select('#secN').boundingClientRect()` 测量 5 段页面绝对位置，滚动时以 `scrollTop + winH × 0.42` 判定当前段落，给段落加上 `.is-on` 触发「上浮 + 渐显」，右侧进度轨同步高亮并可点击 `uni.pageScrollTo` 跳转。
 4. **数字缓动计数**：`animateCounters()` 以 16ms 定时器 + `easeOutCubic`，让 `181 / 187 / 点赞数` 从 0 滚动到位。
-5. **纯 CSS 细节动效**：星屑闪烁、极光漂浮、跑马灯黑胶旋转（`translateX(-50%)` 无缝循环）、品类胶囊 `ol-rise` 依次升起。
+5. **纯 CSS 细节动效**：暖色晕染流动、双排黑胶跑马灯反向旋转（`translateX(-50%)` 无缝循环）、品类胶囊 `cat-in` 依次升起、下滑箭头轻浮。
 
 ### 二、烧友装备库（Gear Archive）
 
 - **6 大品类**：`头戴大耳` · `入耳式耳机` · `真无线HiFi` · `小尾巴` · `便携播放器` · `桌面音源`
-- **真机频响曲线**：详情页 `<freq-curve>` 组件用 Canvas 2D 绘制 31 个对数频点（20Hz–20kHz）相对 1kHz 的声压曲线，带深色网格、青色发光线、峰值点标注。
+- **真机频响曲线**：详情页 `<freq-curve>` 组件用 Canvas 2D 绘制 31 个对数频点（20Hz–20kHz）相对 1kHz 的声压曲线，带暖纸底网格、炭黑曲线、峰值点标注与 1kHz 基准线。
 - **五维听感雷达**：`<gear-radar>` Canvas 雷达图 + 五条维度进度条。耳机维度为「高频 / 中频 / 低频 / 声场 / 佩戴」，前端设备（小尾巴 / 播放器 / 桌面音源）按 `scoreDimsOf(category)` 自动切换为「高频 / 中频 / 低频 / 分离 / 体验」。
-- **真实参数网格**：参考价格（0 元显示「价格待定」）、分类、以及来自毁HiFi 的 `specs`（产品属性 / 佩戴方式 / 物理结构 / 单元配置 / 输出插头 / 实测曲线等）逐条展示。
-- **检索与筛选**（`pages/gear/list.vue`）：关键词搜索、分类胶囊、价位区间（全价位 / ¥500 以下 / ¥500-2000 / ¥2000-5000 / ¥5000 以上）、5 种排序（最新 / 人气 / 评分 / 价格升降）、分页加载（8 条/页）、下拉刷新。
+- **真实参数网格**：参考价格（0 元显示「价格待定」）、分类、以及 `specs`（产品属性 / 佩戴方式 / 物理结构 / 单元配置 / 输出插头 / 实测曲线等）逐条展示。
+- **检索与筛选**（`pages/gear/list.vue`）：关键词搜索、分类胶囊、**品牌筛选弹层（49 个品牌，按收录数排序，可单独清除 / 一键重置）**、价位区间（全价位 / ¥500 以下 / ¥500-2000 / ¥2000-5000 / ¥5000 以上）、已选筛选摘要标签、5 种排序（最新 / 人气 / 评分 / 价格升降）、分页加载（8 条/页）、下拉刷新。
 - **选品口径**：以有线耳机与前端播放器为主角；**剔除主流降噪无线耳机 / 游戏耳机等大众 TWS**，真无线品类仅保留「水月雨 知更鸟」「HIFIMAN SVANAR WIRELESS」「Noble FOKUS REX5」「StAX SPIRIT S10」等 **12 款纯 HiFi 作品**。
 
 **品类分布（181 件）：**
@@ -132,34 +143,35 @@
 
 ### 三、二次元唱片墙（Vinyl Wall）
 
-`pages/album/list.vue` 重写为沉浸式黑胶墙：
+`pages/album/list.vue` 重构为「按分类分区的 3 列陈列架」：
 
-- **2 列黑胶卡片**：每张唱片 = 封套 + 从右侧探出的黑胶唱片 + 封套角标（品类）+ 播放三角；卡片入场 `card-in` 依次上浮，黑胶闲置时轻缓摆动，正在播放时持续旋转。
-- **吸顶筛选条**：搜索（唱片 / 歌手 / 专辑）、6 大分类（`游戏原声` `动画OP/ED` `VOCALOID` `东方同人` `日系流行` `同人独立`）、年份区间（2015-2019 / 2020-2022 / 2023-2024 / 2025-2026）、排序弹层（最新 / 人气 / 评分 / 年份）。
-- **上滑分页 + 下拉刷新**；加载中显示黑胶骨架屏；空态引导重置筛选。
-- **点唱片即开播**：点击任意卡片打开全屏黑胶播放器，**播放队列 = 当前已加载的整面墙**，支持上一首 / 下一首循环切歌。
-- **🎲 随机放一张**：底部悬浮按钮随机挑一首可播曲目直接开播。
+- **摆放逻辑重构**：唱片按 `游戏原声 / 动画OP/ED / VOCALOID / 东方同人 / 日系流行 / 同人独立` 自动分区，每个分区一条「分类名 + 张数 + 细分隔线」标题；格子只保留 1:1 方形封面 + 标题 + 歌手，等宽三列、统一间距，彻底取代此前封套 + 探出黑胶 + 播放三角混排的杂乱摆放。
+- **正在播放态**：正在播放的那一张封面加炭黑描边，左上角显示 3 格律动条，暂停时律动条回落；其余唱片保持安静。
+- **筛选区**：搜索（唱片 / 歌手 / 专辑 / 标签）、6 大分类胶囊、年份胶囊（横向滚动，**排序胶囊固定在右侧不随滚动消失**）、排序弹层（最新 / 人气 / 评分 / 年份）。
+- **上滑分页 + 下拉刷新**：加载中显示 3 列方形骨架屏，空态引导重置筛选。
+- **点封面即播**：调用全局 `playQueue(list, index)` 并展开全屏黑胶，**播放队列 = 当前已加载的整面墙**；头部「随机」按钮随机挑一首可播曲目开播。
 
 **分类分布（187 首）：** 游戏原声 66 · 动画 OP/ED 30 · 日系流行 43 · 同人独立 25 · VOCALOID 20 · 东方同人 3。
 
 ### 四、黑胶沉浸播放器（Vinyl Player）
 
-`components/vinyl-player/vinyl-player.vue`，全屏固定覆盖层（`z-index: 9999`）：
+播放器拆分为 **全局单例 Store（`common/player.js`）+ 迷你播放条（`components/mini-player`）+ 全屏舞台（`components/vinyl-player`）** 三层：
 
 | 模块 | 说明 |
 | --- | --- |
-| 🎨 氛围背景 | 当前封面模糊放大 + 径向遮罩 + 两团随音乐漂浮的极光（颜色取自歌曲 `theme` 主题色） |
-| 💿 黑胶唱片 | CSS 多层径向渐变纹路 + 3 圈沟槽 + 中心 240rpx 封套标签 + 高光扫掠；`animation-play-state` 随播放 / 暂停真实启停 |
-| 🦾 唱臂 | 播放时以 `cubic-bezier(0.34, 1.3, 0.5, 1)` 弹性下落贴合唱片，暂停 / 关闭时抬起 |
-| 🎚 均衡器 | 7 段渐变均衡条，每段独立时长与相位，暂停时回落静止 |
-| 🎤 歌词 | 解析 LRC `[mm:ss.xx]` 标签（支持一行多时间标签与时间轴排序去重），二分查找当前行；5 行歌词窗口 `mask` 渐隐，轨道以 `cubic-bezier` 平滑滚动使当前行居中放大高亮（粉紫辉光） |
-| ⏯ 控制 | 进度条拖拽 `seek`、上一首 / 播放暂停 / 下一首、`乐评 ⓘ` 直达详情页、`⌄` 关闭并暂停 |
-| ⚠️ 容错 | 无 `neteaseId` 或外链加载失败（VIP / 版权）时展示错误态与「重试 / 重新加载」按钮，不会卡死 |
+| 🔊 全局单例引擎 | 模块级 `uni.createInnerAudioContext()` 只创建一次、事件只绑定一次；`playerState` 响应式状态与页面生命周期解耦——**离开页面、切换 tab、跳转详情时音频实例不销毁，音乐继续播放**（H5 端同步 `navigator.mediaSession` 系统媒体控制） |
+| 📎 迷你播放条 | 每个页面只放一个 `<mini-player page="xxx" />`：封面 + 标题 + 进度细线 + 播放/暂停 + 下一首，tab 页自动抬高到原生 tabBar 上方；点击即展开全屏舞台 |
+| 🎨 氛围背景 | 奶油底 + 蜜桃 / 奶油黄 / 雾蓝三层低饱和径向晕染，取代早期极光霓虹 |
+| 💿 黑胶唱片 | CSS 多层径向渐变纹路 + 3 圈沟槽 + 中心封套标签 + 锥形高光；`animation-play-state` 随播放 / 暂停真实启停 |
+| 🦾 唱臂 | 圆心底座 + 炭黑细杆 + 描边唱头，播放时以 `cubic-bezier(0.34, 1.3, 0.5, 1)` 从 `-15°` 弹性落至 `35°` 压在外圈沟槽上，暂停 / 关闭时抬起 |
+| 🎚 均衡器 | 顶栏 5 段炭黑律动条，暂停时回落静止 |
+| 🎤 歌词 | 解析 LRC `[mm:ss.xx]` 标签（支持一行多时间标签与时间轴排序去重），二分查找当前行；5 行歌词窗口 `mask` 渐隐，轨道以 `cubic-bezier` 平滑滚动使当前行居中放大高亮 |
+| ⏯ 控制 | 进度条拖拽 `seek`、上一首 / 播放暂停 / 下一首、`乐评 ↗` 直达详情页、`⌄` 收起全屏（音乐不暂停，回到迷你条继续播） |
+| ⚠️ 容错 | 无 `neteaseId` 或外链加载失败（VIP / 版权）时展示错误态与「重新加载」按钮，不会卡死 |
 
-- **音源**：网易云音乐官方外链 `https://music.163.com/song/media/outer/url?id=<neteaseId>.mp3`，运行时实时拼装、不存死链；VIP 曲目 302 到 `/404` 时播放器自动提示。
-- **播放引擎**：`uni.createInnerAudioContext()`，跨端可用（H5 / 小程序 / App）。
-- 详情页（`pages/detail/detail.vue`）同样提供「黑胶舞台播放」入口、LRC 歌词展开预览与「网易云 ↗」跳转。
-
+- **音源**：网易云音乐官方外链 `https://music.163.com/song/media/outer/url?id=<neteaseId>.mp3`，运行时实时拼装、不存死链；VIP 曲目返回失败时播放器自动提示。
+- **实测验证**：H5 实机播放中点击收起全屏 → 切到装备 tab，音频 `paused=false`、播放时间从 4.25s 连续走到 8.5s，新页面底部出现迷你播放条（见 `docs/screenshots/mini-player.png`）。
+- 详情页（`pages/detail/detail.vue`）同样提供「黑胶舞台播放」入口、LRC 歌词展开预览与「网易云 ↗」跳转，播放同样走全局 Store。
 ### 五、轻社交互动
 
 - **点赞**：`like` 云函数原子自增 / 自减，前端本地记录已赞状态；详情页实时反映数量。
@@ -204,11 +216,11 @@ callApi ──▶ uniCloud.callFunction({ name: 'api', data: { action, ...payloa
 | 前端框架 | **uni-app**（Vue 3 + `<script setup>` 组合式 API） |
 | 构建 | Vite 5 + `@dcloudio/vite-plugin-uni`；日常开发使用 **HBuilderX（最新版）** 运行到 H5 / 微信开发者工具 / 真机 |
 | 状态与工具 | Vue `ref / reactive / computed / watch`、`uni-app` 生命周期（`onLoad / onShow / onReady / onPageScroll / onReachBottom / onPullDownRefresh`） |
-| UI | 自研暗色霓虹视觉体系（`App.vue` 全局变量与基础类）+ `uni-ui`（`uni-search-bar`、`uni-popup`、`uni-load-more`、`uni-segmented-control`） |
-| 自研组件 | `item-card` · `gear-radar`（Canvas 雷达图）· `freq-curve`（Canvas 频响曲线）· `rate-stars` · `empty-state` · `vinyl-player`（黑胶播放器） |
+| UI | 自研 **Lovable 暖纸设计系统**（`App.vue` 全局 token 与基础类：奶油底 / 炭黑 / 暖灰边框 / 负字距 / 内阴影按钮）+ `uni-popup` 弹层 |
+| 自研组件 | `item-card` · `gear-radar`（Canvas 雷达图）· `freq-curve`（Canvas 频响曲线）· `rate-stars` · `empty-state` · `mini-player`（迷你播放条）· `vinyl-player`（全屏黑胶舞台） |
 | 后端 | **uniCloud 云函数**（单云函数 `api` 路由分发）+ **uniCloud 云数据库**（`gears` / `albums` / `comments` / `favorites`，带 DB Schema）+ 云存储（封面上传） |
-| 音频 | `uni.createInnerAudioContext` + 网易云音乐官方外链音源 + 自研 LRC 解析器 |
-| 数据工程 | Node.js ESM 脚本（`scripts/`）：毁HiFi 档案整理、网易云歌单探测与补全、频响下采样、五维评分推算、封面下载与压缩 |
+| 音频 | `common/player.js` 全局单例 `uni.createInnerAudioContext` + 网易云音乐官方外链音源 + 自研 LRC 解析器（跨页面 / 后台不中断） |
+| 数据工程 | Node.js ESM 脚本（`scripts/`）：HiFi 实测档案整理、网易云歌单探测与补全、频响下采样、五维评分推算、封面下载与压缩 |
 
 **请求架构：**
 
@@ -233,7 +245,7 @@ common/api.js ──────▶ 云函数 api / index.js ──▶ uniCloud 
 
 ```
 ACG-HIFI-go/
-├── App.vue                      # 应用入口：匿名身份初始化 + 全局暗色霓虹样式
+├── App.vue                      # 应用入口：匿名身份初始化 + 全局 Lovable 暖纸样式
 ├── main.js                      # Vue 3 入口
 ├── manifest.json                # uni-app 应用配置
 ├── pages.json                   # 页面路由 / tabBar / 导航栏样式
@@ -245,25 +257,27 @@ ACG-HIFI-go/
 │   ├── freq-curve/freq-curve.vue      # Canvas 实测频响曲线（31 对数频点）
 │   ├── gear-radar/gear-radar.vue      # Canvas 五维听感雷达
 │   ├── item-card/item-card.vue        # 装备 / 唱片通用列表卡
+│   ├── mini-player/mini-player.vue    # 全局迷你播放条 + 全屏播放器挂载点
 │   ├── rate-stars/rate-stars.vue
-│   └── vinyl-player/vinyl-player.vue  # 黑胶沉浸播放器（旋转/唱臂/均衡器/LRC）
+│   └── vinyl-player/vinyl-player.vue  # 全屏黑胶舞台（旋转/唱臂/均衡器/LRC）
 ├── common/
 │   ├── api.js                   # callApi 统一封装 + 云函数不可用自动降级
 │   ├── constants.js             # 分类 / 价位 / 年份 / 排序 / 五维维度 / 31 频点 / 外链拼装
 │   ├── dirty.js                 # 全局脏标记（发布/点赞后驱动列表刷新）
 │   ├── format.js                # formatPrice / formatDuration / dateText / timeAgo…
 │   ├── local-fallback.js        # 离线演示内存数据库（完整 API 语义）
+│   ├── player.js                # 全局单例播放器 Store（跨页面不中断）
 │   └── store.js                 # ownerKey、昵称等本地身份
 ├── pages/
 │   ├── index/index.vue          # 一镜到底首页（5 段长卷滚动动效）
-│   ├── gear/list.vue            # 烧友装备库：搜索/分类/价位/排序/分页
-│   ├── album/list.vue           # 二次元唱片墙：黑胶墙 + 筛选 + 播放器
+│   ├── gear/list.vue            # 烧友装备库：搜索/分类/品牌/价位/排序/分页
+│   ├── album/list.vue           # 二次元唱片墙：按分类分区 3 列陈列 + 筛选 + 随机播放
 │   ├── detail/detail.vue        # 详情：频响曲线/五维雷达/黑胶播放/歌词/评论/点赞收藏
 │   ├── publish/publish.vue      # 发布与编辑（装备 / 唱片）
 │   ├── search/search.vue        # 全局搜索
 │   └── mine/mine.vue            # 我的柜子（发布、收藏、昵称）
 ├── static/
-│   ├── covers/gears/*.jpg       # 181 张毁HiFi 装备封面（本地化，最长边 640px）
+│   ├── covers/gears/*.jpg       # 181 张装备封面（本地化，最长边 640px）
 │   ├── covers/albums/*.jpg      # 187 张专辑封面（本地化，420px）
 │   ├── tabbar/                  # tabBar 图标
 │   └── ...
@@ -299,16 +313,16 @@ ACG-HIFI-go/
 | `price` | number | 参考价格（元），`0` 表示价格待定 |
 | `unitConfig` | string | 单元配置（如 `1动圈+4动铁`） |
 | `wearing` | string | 佩戴 / 形态（如 `入耳式` / `头戴式`） |
-| `specs` | array\<{k,v}\> | 毁HiFi 原始规格键值对 |
+| `specs` | array\<{k,v}\> | 装备规格键值对（产品属性 / 佩戴方式 / 单元配置 / 输出插头等） |
 | `fr` | number[31] | 实测频响曲线，20Hz–20kHz 对数等距 31 点，相对 1kHz 的 dB 值；前端设备为空数组 |
 | `scores` | object | `{ high, mid, low, soundstage, comfort }` 五维 0–10 分（前端设备后两维语义为分离 / 体验） |
 | `overall` | number | 综合评分（五维均值，1 位小数） |
 | `tags` | string[] | 最多 5 个标签 |
 | `review` | string | 听感点评（5–500 字） |
 | `cover` | string | 封面地址（官方数据为本地 `/static/covers/gears/<id>.jpg`，用户发布为云存储 fileID） |
-| `source` / `sourceUuid` | string | 数据来源标识（`huihifi`）与毁HiFi 原始条目 id |
+| `source` / `sourceUuid` | string | 数据来源标识（`archive`）与原始条目 id |
 | `likes` / `favorites` / `commentCount` | number | 互动计数 |
-| `owner` / `ownerName` | string | 发布者匿名身份 / 昵称（官方数据为 `official` / `毁HiFi 实测档案`） |
+| `owner` / `ownerName` | string | 发布者匿名身份 / 昵称（官方数据为 `official` / `收录档案`） |
 | `createdAt` / `updatedAt` | number | 时间戳（ms） |
 
 ### `albums`（二次元唱片墙 · 187 条）
@@ -325,7 +339,7 @@ ACG-HIFI-go/
 | `duration` | number | 时长（毫秒） |
 | `rating` | number | 评分 0–10 |
 | `lyrics` | string | LRC 原文（≤6000 字，186 首有歌词） |
-| `theme` | string | 主题色 hex（播放器极光与标签色） |
+| `theme` | string | 主题色 hex（标签色等） |
 | `tags` / `review` / `cover` | — | 同装备 |
 | `likes` / `favorites` / `commentCount` / `owner` / `ownerName` | — | 同装备 |
 
@@ -364,15 +378,15 @@ Schema 文件位于 `uniCloud-alipay/database/*.schema.json`，字段长度、�
 
 ---
 
-## 🕷 数据来源与致谢
+## 📊 数据说明与致谢
 
-### 装备数据：毁HiFi（huihifi.com）实测档案
+### 装备数据：HiFi 实测档案
 
-- 全部 **181 件** 装备均来自 [毁HiFi](https://huihifi.com/) 公开评测档案，涵盖其 `earbuds / headphones / portable / desk` 四个评测分类；已过滤掉「Target / 曲线目标」类非产品条目。
-- 每件装备的 `name / brand / category / price / specs / RAW_FR 频响 / 封面 / 点评` 均从对应评测详情整理而来；`source:'huihifi'`、`sourceUuid` 保留原始条目 ID 便于溯源。
-- 频响曲线由毁HiFi 实测 RAW_FR 下采样为 **31 个对数等距频点**（20Hz–20kHz，以 1kHz 归零）；五维评分由脚本 `scripts/build-gears-seed.mjs` 按频响分段统计 + 结构 / 价格特征推算生成，属本项目二次加工，仅供参考。
-- 已**剔除主流无线耳机 / 降噪 TWS / 游戏耳机**等「智商税」品类；无线仅保留「水月雨 知更鸟」为代表的 12 款纯 HiFi 作品。
-- 封面图片来自 `cdn.huihifi.com`，已下载至本地 `static/covers/gears/` 并压缩到最长边 640px / q80（约 6.7MB）仅作展示用途；版权归原作者与毁HiFi 所有。
+- 全部 **181 件** 装备均整理自公开 HiFi 评测档案（有线耳机与前端播放器为主），已过滤掉非产品条目；应用界面内不再展示具体来源平台名称。
+- 每件装备包含 `name / brand / category / price / specs / fr[31] / 封面 / 点评` 等字段，`sourceUuid` 保留原始条目 ID 便于内部溯源；`brand` 字段同时用于装备库品牌筛选（49 个品牌）。
+- 频响曲线为 **31 个对数等距频点**（20Hz–20kHz，以 1kHz 归零）；五维评分由脚本 `scripts/build-gears-seed.mjs` 按频响分段统计 + 结构 / 价格特征推算生成，属本项目二次加工，仅供参考。
+- 已**剔除主流无线耳机 / 降噪 TWS / 游戏耳机**等非 HiFi 品类；真无线仅保留「水月雨 知更鸟」为代表的 12 款纯 HiFi 作品。
+- 装备封面已下载至本地 `static/covers/gears/` 并压缩到最长边 640px / q80（约 6.7MB）仅作展示用途；版权归原权利人所有。
 
 ### 唱片数据：网易云音乐歌单「流行  ACG  OST」
 
@@ -391,7 +405,7 @@ scripts/data/netease-playlist-raw.json  ──▶ scripts/build-albums-seed.mjs 
 
 | 数据集 | 条数 | 关键字段 | 说明 |
 | --- | :---: | --- | --- |
-| `huihifi-gears-raw.json` | 181 | `specs, fr[31], sourceUuid, cover` | 毁HiFi 详情整理原始数据（91KB） |
+| `huihifi-gears-raw.json` | 181 | `specs, fr[31], sourceUuid, cover` | HiFi 实测整理原始数据（91KB） |
 | `netease-playlist-raw.json` | 187 | `neteaseId, album, duration, lyrics, year, cover` | 网易云歌单可播曲目快照（288KB） |
 | `seed-gears.json` | 181 | 完整 `gears` 文档 | 云函数种子 & 离线兜底数据 |
 | `seed-albums.json` | 187 | 完整 `albums` 文档（含歌词） | 云函数种子 & 离线兜底数据 |
@@ -444,9 +458,9 @@ npm run build:mp-weixin
 
 - 无需注册登录：首次启动自动生成匿名 `ownerKey`，昵称默认「匿名烧友」，可在「我的柜子」修改。
 - 实机演示路径：
-  1. 首页一镜到底上下滚动（观察极光变色、黑胶跟随、段落揭示、数字滚动）；点击右侧进度点跳转段落。
-  2. 进入烧友装备库 → 搜「水月雨」→ 选分类「入耳式耳机」→ 打开任意装备详情（看实测频响曲线、五维雷达、规格参数）→ 点赞、加心愿单、发一条评论。
-  3. 进入唱片墙 → 点任意黑胶 → 黑胶旋转、唱臂落下、均衡器律动、歌词逐行点亮 → 拖拽进度 → 切歌 → 点「乐评 ⓘ」进入唱片详情。
+  1. 首页一镜到底上下滚动（观察暖色晕染流动、黑胶跟随、段落揭示、数字滚动）；点击右侧进度点跳转段落。
+  2. 进入烧友装备库 → 搜「水月雨」→ 选分类「入耳式耳机」→ 点工具栏「品牌：全部」弹出 49 品牌面板选「水月雨 MoonDrop」→ 打开任意装备详情（看频响曲线、五维雷达、规格参数）→ 点赞、加心愿单、发一条评论。
+  3. 进入唱片墙 → 观察按分类分区的 3 列整齐陈列 → 点任意封面 → 黑胶旋转、唱臂落下、均衡器律动、歌词逐行点亮 → 拖拽进度 → 收起全屏，**切到装备 / 我的页面，底部迷你播放条仍在播放** → 点击迷你条重新展开。
   4. 发布一张装备 / 唱片 → 在「我的柜子」看到记录 → 编辑 / 删除。
 
 ---
@@ -458,11 +472,11 @@ npm run build:mp-weixin
 | uni-app 移动应用开发 | Vue 3 `<script setup>`，7 个页面 + tabBar + 自定义组件，H5 / 小程序 / App 多端 |
 | 后端与数据库（免运维） | uniCloud 免费服务空间：单云函数 `api` 15 个 action + 4 张表 + DB Schema + 云存储封面上传 |
 | 功能数量与完整度 | 首页、装备库、唱片墙、详情、发布 / 编辑、搜索、我的柜子 7 大页面；列表筛选排序分页、频响曲线、五维雷达、黑胶播放器、歌词滚动、点赞、收藏、评论、发布 CRUD、全局搜索、离线兜底 |
-| 创新与技术亮点 | **一镜到底首页**（滚动驱动黑胶 / 色相流动 / 段落揭示）、**Canvas 实测频响曲线**、**LRC 歌词滚动黑胶播放器**、**离线降级兜底**、**数据工程脚本（抓取 → 清洗 → 评分推算 → 种子）** |
-| 数据量与真实性 | 181 件毁HiFi 实测装备（含真机频响）+ 187 首网易云可播 ACG 唱片，全部封面本地化 |
+| 创新与技术亮点 | **Lovable 暖纸设计系统**、**一镜到底首页**（滚动驱动黑胶 / 暖色晕染流动 / 段落揭示）、**全局单例播放器（跨页面 / 后台不中断 + 迷你播放条）**、**Canvas 频响曲线**、**LRC 歌词滚动黑胶舞台**、**离线降级兜底**、**数据工程脚本（抓取 → 清洗 → 评分推算 → 种子）** |
+| 数据量与真实性 | 181 件 HiFi 装备（含真机频响、49 个品牌）+ 187 首网易云可播 ACG 唱片，全部封面本地化 |
 | 文档与规范 | 本 README、`LICENSE`（MITNC-1.0）、代码分层清晰、命名规范、git 分支提交历史（feature 分支 `--no-ff` 合并） |
 | 代码托管 | GitHub 与 Gitee 双仓库同名 `ACG-HIFI-go` 公开托管 |
-| 实机演示 | HBuilderX 运行 H5 / 小程序 / 真机；内置离线兜底，断网也能演；截图见 `docs/screenshots/` |
+| 实机演示 | HBuilderX 运行 H5 / 小程序 / 真机；实机播放切页不断音、品牌筛选、唱片墙分类陈列均可现场演示；内置离线兜底，断网也能演；截图见 `docs/screenshots/` |
 
 ---
 

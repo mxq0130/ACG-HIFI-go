@@ -1,6 +1,9 @@
 <template>
-	<view class="page detail-page">
-		<view v-if="loading" class="loading-tip">加载中…</view>
+	<view class="detail-page">
+		<view v-if="loading" class="loading-tip">
+			<view class="loading-tip__spinner"></view>
+			<text>加载中…</text>
+		</view>
 
 		<empty-state
 			v-else-if="!item"
@@ -12,7 +15,7 @@
 		/>
 
 		<template v-else>
-			<!-- 头图 -->
+			<!-- ===== 头图 ===== -->
 			<view class="hero" :class="'tone-' + tone">
 				<image v-if="item.cover" class="hero__img" :src="item.cover" mode="aspectFill" />
 				<view v-else class="hero__fallback">
@@ -27,32 +30,34 @@
 				</view>
 			</view>
 
-			<!-- 唱片：黑胶播放入口（一镜到底动效） -->
-			<view v-if="!isGear" class="card panel play-panel">
-				<view class="play-panel__disc" :class="{ 'play-panel__disc--on': playerVisible }">
-					<image v-if="item.cover" class="play-panel__cover" :src="item.cover" mode="aspectFill" />
-					<view class="play-panel__hole"></view>
+			<!-- ===== 唱片：黑胶播放入口 ===== -->
+			<view v-if="!isGear" class="panel play-panel">
+				<view class="play-panel__disc" :class="{ 'play-panel__disc--on': isThisPlaying }">
+					<view class="play-panel__vinyl">
+						<image v-if="item.cover" class="play-panel__cover" :src="item.cover" mode="aspectFill" />
+						<view class="play-panel__hole"></view>
+					</view>
 				</view>
 				<view class="play-panel__info">
 					<text class="play-panel__title ellipsis">{{ item.title }}</text>
 					<text class="play-panel__sub ellipsis">{{ item.artist }}<text v-if="item.album"> · 《{{ item.album }}》</text></text>
-					<text class="play-panel__meta">{{ item.duration ? formatDuration(item.duration) : '时长未知' }} · {{ item.neteaseId ? '网易云外链音源 #' + item.neteaseId : '暂无音源' }}</text>
+					<text class="play-panel__meta">{{ item.duration ? formatDuration(item.duration) : '时长未知' }} · {{ item.neteaseId ? '外链音源已就绪' : '暂无音源' }}</text>
 					<view class="play-panel__btns">
-						<view class="play-panel__btn play-panel__btn--main" :class="{ 'play-panel__btn--off': !item.neteaseId }" hover-class="btn-hover" @tap="openPlayer">
+						<view class="play-panel__btn play-panel__btn--main" :class="{ 'play-panel__btn--off': !item.neteaseId }" hover-class="press" @tap="openPlayer">
 							<text class="play-panel__btn-icon">▶</text>
 							<text>黑胶舞台播放</text>
 						</view>
-						<view class="play-panel__btn" hover-class="btn-hover" @tap="openNetease">网易云 ↗</view>
+						<view class="play-panel__btn play-panel__btn--ghost" hover-class="press" @tap="openNetease">网易云 ↗</view>
 					</view>
 				</view>
 			</view>
 
-			<!-- 评分与热度 -->
-			<view class="card panel score-panel">
+			<!-- ===== 评分与热度 ===== -->
+			<view class="panel score-panel">
 				<view class="score-panel__left">
 					<text class="score-panel__num">{{ scoreText }}</text>
 					<view class="score-panel__stars">
-						<rate-stars :value="stars" :size="30" />
+						<rate-stars :value="stars" :size="26" />
 					</view>
 					<text class="score-panel__label">{{ isGear ? '综合听感评分' : '唱片评分' }}</text>
 				</view>
@@ -74,13 +79,13 @@
 
 			<!-- 标签 -->
 			<view class="tags-row" v-if="tags.length">
-				<text class="chip chip--sm" v-for="t in tags" :key="t">#{{ t }}</text>
+				<text class="chip chip--sm" v-for="t in tags" :key="t"># {{ t }}</text>
 			</view>
 
-			<!-- 装备：参数 + 五维雷达图 -->
+			<!-- ===== 装备：参数 + 频响曲线 + 五维雷达 ===== -->
 			<template v-if="isGear">
-				<view class="card panel">
-					<view class="panel__title">⚙️ 参考参数 <text class="panel__hint">数据来源：毁HiFi 实测档案</text></view>
+				<view class="panel">
+					<view class="panel__title">参考参数</view>
 					<view class="spec-grid">
 						<view class="spec" v-for="(s, si) in gearSpecs" :key="si">
 							<text class="spec__label">{{ s.k }}</text>
@@ -89,17 +94,17 @@
 					</view>
 				</view>
 
-				<!-- 实测频响曲线 -->
-				<view v-if="hasFreq" class="card panel">
-					<view class="panel__title">📈 实测频响曲线 <text class="panel__hint">RAW_FR · 31 对数频点</text></view>
+				<view v-if="hasFreq" class="panel">
+					<view class="panel__title">频响曲线 <text class="panel__hint">31 个对数频点</text></view>
 					<freq-curve :fr="item.fr" :height-rpx="340" canvas-id="gearFreq" />
-					<view class="freq-note">横轴 20Hz–20kHz 对数刻度，纵轴 -15 ~ +15 dB；曲线以 1kHz 为 0 dB 基准，由毁HiFi 专业测试设备实测后下采样为 31 个对数等距频点。越平直代表三频越均衡，峰值代表该频段能量越突出。</view>
+					<view class="freq-note">横轴 20Hz–20kHz 对数刻度，纵轴 -15 ~ +15 dB；以 1kHz 为 0 dB 基准，共 31 个对数等距频点。越平直代表三频越均衡，峰值代表该频段能量越突出。</view>
 				</view>
 
-				<!-- 五维听感 -->
-				<view class="card panel">
-					<view class="panel__title">📡 五维听感 <text class="panel__hint">{{ isSource ? '前端设备维度：分离度 / 使用体验' : '耳机器材维度' }}</text></view>
-					<gear-radar :scores="item.scores || {}" :size-rpx="560" />
+				<view class="panel">
+					<view class="panel__title">五维听感 <text class="panel__hint">{{ isSource ? '前端设备维度：分离度 / 使用体验' : '耳机器材维度' }}</text></view>
+					<view class="radar-wrap">
+						<gear-radar :scores="item.scores || {}" :dims="dims" :size-rpx="540" />
+					</view>
 					<view class="dim-list">
 						<view class="dim" v-for="d in dims" :key="d.key">
 							<text class="dim__label">{{ d.label }}</text>
@@ -112,10 +117,10 @@
 				</view>
 			</template>
 
-			<!-- 唱片：信息 -->
+			<!-- ===== 唱片：信息 + 歌词 ===== -->
 			<template v-else>
-				<view class="card panel">
-					<view class="panel__title">💿 唱片信息</view>
+				<view class="panel">
+					<view class="panel__title">唱片信息</view>
 					<view class="info-row">
 						<text class="info-row__label">艺术家 / 社团</text>
 						<text class="info-row__value">{{ item.artist || '—' }}</text>
@@ -140,49 +145,44 @@
 						<text class="info-row__label">时长</text>
 						<text class="info-row__value">{{ item.duration ? formatDuration(item.duration) : '—' }}</text>
 					</view>
-					<view v-if="item.neteaseId" class="info-row">
-						<text class="info-row__label">网易云歌曲 ID</text>
-						<text class="info-row__value">{{ item.neteaseId }}</text>
-					</view>
 				</view>
 
-				<!-- 歌词（LRC 解析后的文本，可展开） -->
-				<view v-if="lyricLines.length" class="card panel">
-					<view class="panel__title">🎤 歌词 <text class="panel__hint">LRC 逐行解析</text></view>
+				<view v-if="lyricLines.length" class="panel">
+					<view class="panel__title">歌词 <text class="panel__hint">LRC 逐行解析</text></view>
 					<view class="lyric-box" :class="{ 'lyric-box--open': lyricOpen }">
 						<text v-for="(l, li) in lyricPreview" :key="li" class="lyric-box__line">{{ l }}</text>
 					</view>
-					<view class="lyric-toggle" hover-class="btn-hover" @tap="lyricOpen = !lyricOpen">{{ lyricOpen ? '收起歌词 ▴' : `展开全部 ${lyricLines.length} 行歌词 ▾` }}</view>
+					<view class="lyric-toggle" hover-class="press" @tap="lyricOpen = !lyricOpen">{{ lyricOpen ? '收起歌词 ▴' : `展开全部 ${lyricLines.length} 行歌词 ▾` }}</view>
 				</view>
 			</template>
 
-			<!-- 点评 -->
-			<view class="card panel">
-				<view class="panel__title">{{ isGear ? '🎙 听感点评' : '📝 乐评短评' }}</view>
+			<!-- ===== 点评 ===== -->
+			<view class="panel">
+				<view class="panel__title">{{ isGear ? '听感点评' : '乐评短评' }}</view>
 				<text class="review-text">{{ item.review }}</text>
 				<view class="review-meta">—— {{ item.ownerName || '匿名烧友' }} · {{ dateText(item.createdAt) }}</view>
 			</view>
 
-			<!-- 互动操作 -->
+			<!-- ===== 互动 ===== -->
 			<view class="actions">
-				<view class="action-btn" :class="{ 'action-btn--liked': liked }" hover-class="btn-hover" @tap="toggleLike">
-					<text class="action-btn__icon">{{ liked ? '❤️' : '🤍' }}</text>
+				<view class="action-btn" :class="{ 'action-btn--on': liked }" hover-class="press" @tap="toggleLike">
+					<text class="action-btn__icon">{{ liked ? '♥' : '♡' }}</text>
 					<text>点赞 {{ item.likes || 0 }}</text>
 				</view>
-				<view class="action-btn" :class="{ 'action-btn--faved': favorited }" hover-class="btn-hover" @tap="toggleFavorite">
-					<text class="action-btn__icon">{{ favorited ? '⭐' : '☆' }}</text>
+				<view class="action-btn" :class="{ 'action-btn--on': favorited }" hover-class="press" @tap="toggleFavorite">
+					<text class="action-btn__icon">{{ favorited ? '★' : '☆' }}</text>
 					<text>{{ isGear ? '心愿单' : '收藏' }} {{ item.favorites || 0 }}</text>
 				</view>
 			</view>
 
 			<view class="mine-actions" v-if="isOwner">
-				<view class="btn btn--ghost mine-actions__btn" hover-class="btn-hover" @tap="goEdit">✏️ 编辑</view>
-				<view class="btn btn--danger mine-actions__btn" hover-class="btn-hover" @tap="onRemove">🗑 删除</view>
+				<view class="mine-actions__btn mine-actions__btn--ghost" hover-class="press" @tap="goEdit">编辑</view>
+				<view class="mine-actions__btn mine-actions__btn--danger" hover-class="press" @tap="onRemove">删除</view>
 			</view>
 
-			<!-- 评论区 -->
-			<view class="card panel comments">
-				<view class="panel__title">💬 评论 <text class="panel__count">{{ comments.length }}</text></view>
+			<!-- ===== 评论区 ===== -->
+			<view class="panel comments">
+				<view class="panel__title">评论 <text class="panel__count">{{ comments.length }}</text></view>
 
 				<view v-if="comments.length" class="comment-list">
 					<view class="comment" v-for="c in comments" :key="c._id">
@@ -197,7 +197,10 @@
 						</view>
 					</view>
 				</view>
-				<empty-state v-else icon="💬" title="还没有评论" desc="来抢个沙发，说说你的听感吧" />
+				<view v-else class="comment-empty">
+					<text class="comment-empty__title">还没有评论</text>
+					<text class="comment-empty__desc">来抢个沙发，说说你的听感吧</text>
+				</view>
 
 				<view class="comment-input">
 					<input
@@ -209,7 +212,7 @@
 						confirm-type="send"
 						@confirm="submitComment"
 					/>
-					<view class="comment-input__btn" :class="{ 'comment-input__btn--disabled': sending }" hover-class="btn-hover" @tap="submitComment">
+					<view class="comment-input__btn" :class="{ 'comment-input__btn--disabled': sending }" hover-class="press" @tap="submitComment">
 						{{ sending ? '发送中' : '发送' }}
 					</view>
 				</view>
@@ -217,28 +220,25 @@
 			</view>
 		</template>
 
-		<!-- 唱片黑胶舞台（详情页单曲队列） -->
-		<vinyl-player
-			:visible="playerVisible"
-			:playlist="playerPlaylist"
-			:index="0"
-			@close="playerVisible = false"
-		/>
+		<!-- 全局迷你播放条 + 全屏黑胶播放器 -->
+		<mini-player page="detail" />
 	</view>
 </template>
 
 <script setup>
 /**
- * 详情页（装备 / 唱片共用）
+ * 详情页（装备 / 唱片共用）· Lovable 暖纸极简风
  * 功能：详情展示、五维雷达图、点赞、收藏/心愿单、评论增删、本人编辑/删除
+ * 播放：接入 common/player.js 全局单例，播放中跳转其他页面音乐不中断
  */
 import { ref, computed } from 'vue'
-import { onLoad } from '@dcloudio/uni-app'
+import { onLoad, onShow } from '@dcloudio/uni-app'
 import { callApi, toastError, toastSuccess } from '@/common/api.js'
 import { getOwnerKey, getDisplayName } from '@/common/store.js'
 import { SCORE_DIMS, SOURCE_CATEGORIES, scoreDimsOf, neteaseSongUrl } from '@/common/constants.js'
 import { formatPrice, formatDuration, dateText, timeAgo, firstChar, colorIndex } from '@/common/format.js'
 import { markDirty } from '@/common/dirty.js'
+import { playerState, currentTrack, playTrack, openFull, setActivePage } from '@/common/player.js'
 
 const type = ref('gear')
 const id = ref('')
@@ -251,7 +251,6 @@ const commentText = ref('')
 const sending = ref(false)
 const ownerKey = ref('')
 const displayName = computed(() => getDisplayName())
-const playerVisible = ref(false)
 const lyricOpen = ref(false)
 
 const isGear = computed(() => type.value === 'gear')
@@ -259,14 +258,16 @@ const isSource = computed(() => !!(item.value && SOURCE_CATEGORIES.indexOf(item.
 const dims = computed(() => (item.value ? scoreDimsOf(item.value.category) : SCORE_DIMS))
 const heroSub = computed(() => {
 	if (!item.value) return ''
-	if (isGear.value) return `${item.value.brand} · ${item.value.owner === 'official' ? '毁HiFi 实测档案' : '烧友分享'}`
+	if (isGear.value) return `${item.value.brand} · ${item.value.owner === 'official' ? '收录档案' : '烧友分享'}`
 	const parts = [item.value.artist]
 	if (item.value.year) parts.push(item.value.year + ' 年')
 	if (item.value.source) parts.push(item.value.source)
 	return parts.filter(Boolean).join(' · ')
 })
 
-/** 装备参数：参考价格 / 分类 / 官方 specs 列表（去重、过滤空值） */
+const isThisPlaying = computed(() => !!(item.value && currentTrack.value && currentTrack.value._id === item.value._id && playerState.playing))
+
+/** 装备参数：参考价格 / 分类 / specs 列表（过滤空值） */
 const gearSpecs = computed(() => {
 	if (!item.value || !isGear.value) return []
 	const base = [
@@ -290,15 +291,15 @@ const lyricLines = computed(() => {
 	return out
 })
 const lyricPreview = computed(() => (lyricOpen.value ? lyricLines.value : lyricLines.value.slice(0, 10)))
-const playerPlaylist = computed(() => (item.value && !isGear.value ? [item.value] : []))
 
 function openPlayer() {
 	if (!item.value) return
 	if (!item.value.neteaseId) {
-		uni.showToast({ title: '这首唱片暂无网易云外链音源', icon: 'none' })
+		uni.showToast({ title: '这首唱片暂无外链音源', icon: 'none' })
 		return
 	}
-	playerVisible.value = true
+	playTrack(item.value)
+	openFull()
 }
 
 function openNetease() {
@@ -359,6 +360,10 @@ onLoad(async (query) => {
 		liked.value = false
 	}
 	await loadAll()
+})
+
+onShow(() => {
+	setActivePage('detail')
 })
 
 async function loadAll() {
@@ -422,7 +427,7 @@ function onRemove() {
 	uni.showModal({
 		title: '确认删除',
 		content: '删除后不可恢复，关联的评论与收藏也会一并清理',
-		confirmColor: '#ff5c6c',
+		confirmColor: '#1c1c1c',
 		success: (res) => {
 			if (res.confirm) doRemove()
 		}
@@ -481,7 +486,7 @@ function removeComment(c) {
 	uni.showModal({
 		title: '删除评论',
 		content: '确定删除这条评论吗？',
-		confirmColor: '#ff5c6c',
+		confirmColor: '#1c1c1c',
 		success: async (res) => {
 			if (!res.confirm) return
 			try {
@@ -506,57 +511,85 @@ function goBack() {
 
 <style scoped>
 .detail-page {
-	padding-bottom: 80rpx;
+	min-height: 100vh;
+	background-color: #f7f4ed;
+	padding: 20rpx 32rpx 300rpx;
+	box-sizing: border-box;
+	color: #1c1c1c;
 }
 
+.press {
+	opacity: 0.8;
+}
+
+/* ===== 加载 ===== */
 .loading-tip {
-	padding: 120rpx 0;
-	text-align: center;
-	font-size: 24rpx;
-	color: #626889;
-}
-
-/* 头图 */
-.hero {
-	position: relative;
-	height: 440rpx;
-	border-radius: 32rpx;
-	overflow: hidden;
-	margin-bottom: 24rpx;
-}
-
-.hero__img {
-	width: 100%;
-	height: 100%;
-}
-
-.tone-0 { background: linear-gradient(135deg, #4338ca, #7c3aed); }
-.tone-1 { background: linear-gradient(135deg, #0e7490, #2563eb); }
-.tone-2 { background: linear-gradient(135deg, #be185d, #f97316); }
-.tone-3 { background: linear-gradient(135deg, #4d7c0f, #0d9488); }
-.tone-4 { background: linear-gradient(135deg, #7c2d12, #b91c1c); }
-.tone-5 { background: linear-gradient(135deg, #334155, #0f766e); }
-
-.hero__fallback {
-	width: 100%;
-	height: 100%;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
+	gap: 20rpx;
+	padding: 220rpx 0;
+	font-size: 25rpx;
+	color: #5f5f5d;
+}
+
+.loading-tip__spinner {
+	width: 48rpx;
+	height: 48rpx;
+	border-radius: 50%;
+	border: 4rpx solid #e5e2da;
+	border-top-color: #1c1c1c;
+	animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+	to { transform: rotate(360deg); }
+}
+
+/* ===== 头图 ===== */
+.hero {
+	position: relative;
+	height: 560rpx;
+	border-radius: 32rpx;
+	overflow: hidden;
+	border: 1rpx solid #eceae4;
+	background: linear-gradient(135deg, #f6c4a8, #f2ddb0 55%, #b9cdf2);
+	box-shadow: 0 8rpx 24rpx rgba(28, 28, 28, 0.08);
+}
+
+.hero__img {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	display: block;
+}
+
+.hero__fallback {
+	position: absolute;
+	left: 0;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 14rpx;
 }
 
 .hero__fallback-icon {
-	font-size: 120rpx;
+	font-size: 110rpx;
 	line-height: 1;
 }
 
 .hero__fallback-text {
-	margin-top: 16rpx;
 	font-size: 34rpx;
-	font-weight: 800;
+	font-weight: 600;
 	letter-spacing: 2rpx;
-	color: rgba(255, 255, 255, 0.9);
+	color: #1c1c1c;
 }
 
 .hero__mask {
@@ -564,447 +597,142 @@ function goBack() {
 	left: 0;
 	right: 0;
 	bottom: 0;
-	height: 260rpx;
-	background: linear-gradient(180deg, rgba(13, 15, 28, 0) 0%, rgba(13, 15, 28, 0.92) 100%);
+	height: 62%;
+	background: linear-gradient(180deg, rgba(20, 19, 17, 0) 0%, rgba(20, 19, 17, 0.72) 100%);
 }
 
 .hero__badge {
 	position: absolute;
-	left: 28rpx;
-	top: 28rpx;
-	padding: 8rpx 20rpx;
+	left: 26rpx;
+	top: 26rpx;
+	padding: 8rpx 22rpx;
 	border-radius: 999rpx;
-	font-size: 22rpx;
-	color: #ffffff;
-	background-color: rgba(13, 15, 28, 0.62);
-	border: 1rpx solid rgba(255, 255, 255, 0.18);
+	background-color: rgba(252, 251, 248, 0.94);
+	color: #1c1c1c;
+	font-size: 21rpx;
+	font-weight: 600;
+	letter-spacing: 0.5rpx;
 }
 
 .hero__info {
 	position: absolute;
 	left: 28rpx;
 	right: 28rpx;
-	bottom: 26rpx;
+	bottom: 28rpx;
+	display: flex;
+	flex-direction: column;
 }
 
 .hero__title {
-	font-size: 44rpx;
-	font-weight: 800;
-	color: #ffffff;
-	line-height: 1.25;
+	font-size: 46rpx;
+	font-weight: 600;
+	letter-spacing: -1.2rpx;
+	line-height: 1.2;
+	color: #fcfbf8;
 }
 
 .hero__sub {
-	margin-top: 8rpx;
-	font-size: 25rpx;
-	color: rgba(230, 226, 255, 0.8);
+	margin-top: 10rpx;
+	font-size: 24rpx;
+	color: rgba(252, 251, 248, 0.82);
+	line-height: 1.5;
 }
 
-/* 面板 */
+/* ===== 通用卡片 ===== */
 .panel {
-	padding: 28rpx;
-	margin-bottom: 24rpx;
+	margin-top: 22rpx;
+	padding: 30rpx;
+	border-radius: 28rpx;
+	background-color: #fcfbf8;
+	border: 1rpx solid #eceae4;
+	box-sizing: border-box;
 }
 
 .panel__title {
-	font-size: 29rpx;
-	font-weight: 700;
-	color: #f2f3ff;
-	margin-bottom: 20rpx;
+	display: flex;
+	align-items: baseline;
+	flex-wrap: wrap;
+	gap: 12rpx;
+	font-size: 30rpx;
+	font-weight: 600;
+	letter-spacing: -0.6rpx;
+	color: #1c1c1c;
+	margin-bottom: 22rpx;
+}
+
+.panel__hint {
+	font-size: 20rpx;
+	font-weight: 400;
+	color: #5f5f5d;
 }
 
 .panel__count {
-	margin-left: 6rpx;
-	color: #9b7cff;
-	font-size: 25rpx;
-}
-
-/* 评分面板 */
-.score-panel {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-}
-
-.score-panel__left {
-	display: flex;
-	flex-direction: column;
-	align-items: flex-start;
-}
-
-.score-panel__num {
-	font-size: 72rpx;
-	font-weight: 800;
-	line-height: 1;
-	color: #ffc857;
-}
-
-.score-panel__stars {
-	margin-top: 10rpx;
-}
-
-.score-panel__label {
-	margin-top: 10rpx;
-	font-size: 22rpx;
-	color: #7d82a0;
-}
-
-.score-panel__stats {
-	display: flex;
-	gap: 36rpx;
-}
-
-.stat {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-}
-
-.stat__num {
-	font-size: 34rpx;
-	font-weight: 700;
-	color: #f2f3ff;
-	line-height: 1.2;
-}
-
-.stat__label {
-	margin-top: 6rpx;
 	font-size: 21rpx;
-	color: #7d82a0;
-}
-
-.tags-row {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 12rpx;
-	margin: 0 4rpx 24rpx;
-}
-
-/* 参数 */
-.spec-grid {
-	display: flex;
-	flex-wrap: wrap;
-}
-
-.spec {
-	width: 50%;
-	padding: 12rpx 0;
-	display: flex;
-	flex-direction: column;
-}
-
-.spec__label {
-	font-size: 22rpx;
-	color: #7d82a0;
-}
-
-.spec__value {
-	margin-top: 6rpx;
-	font-size: 30rpx;
-	font-weight: 700;
-	color: #f2f3ff;
-}
-
-.spec__value--price {
-	color: #ffc857;
-}
-
-/* 维度条 */
-.dim-list {
-	margin-top: 8rpx;
-}
-
-.dim {
-	display: flex;
-	align-items: center;
-	margin-top: 16rpx;
-}
-
-.dim__label {
-	width: 84rpx;
-	font-size: 24rpx;
-	color: #9aa0bb;
-}
-
-.dim__track {
-	flex: 1;
-	height: 14rpx;
+	font-weight: 600;
+	color: #5f5f5d;
+	padding: 2rpx 14rpx;
 	border-radius: 999rpx;
-	background-color: #262a4a;
-	overflow: hidden;
+	border: 1rpx solid #eceae4;
+	background-color: #f7f4ed;
 }
 
-.dim__bar {
-	height: 100%;
-	border-radius: 999rpx;
-	background: linear-gradient(90deg, #7c5cff, #ff5c8a);
-}
-
-.dim__val {
-	width: 70rpx;
-	text-align: right;
-	font-size: 24rpx;
-	font-weight: 700;
-	color: #ffc857;
-}
-
-/* 唱片信息行 */
-.info-row {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	padding: 18rpx 0;
-	border-bottom: 1rpx solid rgba(255, 255, 255, 0.06);
-}
-
-.info-row:last-child {
-	border-bottom: none;
-	padding-bottom: 0;
-}
-
-.info-row__label {
-	font-size: 24rpx;
-	color: #7d82a0;
-}
-
-.info-row__value {
-	font-size: 27rpx;
-	color: #f2f3ff;
-	font-weight: 600;
-	max-width: 70%;
-	text-align: right;
-}
-
-/* 点评 */
-.review-text {
-	display: block;
-	font-size: 28rpx;
-	line-height: 1.8;
-	color: #d5d8f0;
-	white-space: pre-wrap;
-}
-
-.review-meta {
-	margin-top: 18rpx;
-	text-align: right;
-	font-size: 22rpx;
-	color: #626889;
-}
-
-/* 互动 */
-.actions {
-	display: flex;
-	gap: 20rpx;
-	margin-bottom: 24rpx;
-}
-
-.action-btn {
-	flex: 1;
-	height: 92rpx;
-	border-radius: 24rpx;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	gap: 10rpx;
-	font-size: 27rpx;
-	color: #d5d8f0;
-	background-color: #171a2e;
-	border: 1rpx solid rgba(255, 255, 255, 0.08);
-}
-
-.action-btn__icon {
-	font-size: 32rpx;
-}
-
-.action-btn--liked {
-	background-color: rgba(255, 92, 138, 0.14);
-	border-color: rgba(255, 92, 138, 0.5);
-	color: #ff9ebb;
-}
-
-.action-btn--faved {
-	background-color: rgba(255, 200, 87, 0.12);
-	border-color: rgba(255, 200, 87, 0.5);
-	color: #ffd47f;
-}
-
-.mine-actions {
-	display: flex;
-	gap: 20rpx;
-	margin-bottom: 24rpx;
-}
-
-.mine-actions__btn {
-	flex: 1;
-	height: 84rpx;
-	font-size: 27rpx;
-}
-
-/* 评论 */
-.comment-list {
-	margin-bottom: 8rpx;
-}
-
-.comment {
-	display: flex;
-	padding: 20rpx 0;
-	border-bottom: 1rpx solid rgba(255, 255, 255, 0.05);
-}
-
-.comment__avatar {
-	width: 64rpx;
-	height: 64rpx;
-	border-radius: 50%;
-	flex-shrink: 0;
-	margin-right: 18rpx;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	font-size: 28rpx;
-	font-weight: 700;
-	color: #ffffff;
-	background: linear-gradient(135deg, #7c5cff, #ff5c8a);
-}
-
-.comment__main {
-	flex: 1;
-	min-width: 0;
-}
-
-.comment__head {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-}
-
-.comment__nick {
-	font-size: 25rpx;
-	font-weight: 600;
-	color: #c9cdee;
-}
-
-.comment__time {
-	font-size: 21rpx;
-	color: #626889;
-}
-
-.comment__content {
-	display: block;
-	margin-top: 8rpx;
-	font-size: 27rpx;
-	color: #e6e8fa;
-	line-height: 1.6;
-	word-break: break-all;
-}
-
-.comment__del {
-	display: inline-block;
-	margin-top: 8rpx;
-	font-size: 22rpx;
-	color: #ff7a88;
-}
-
-.comment-input {
-	display: flex;
-	align-items: center;
-	gap: 16rpx;
-	margin-top: 20rpx;
-}
-
-.comment-input__field {
-	flex: 1;
-	height: 80rpx;
-	padding: 0 24rpx;
-	border-radius: 20rpx;
-	background-color: #0f1224;
-	border: 1rpx solid rgba(255, 255, 255, 0.08);
-	font-size: 26rpx;
-	color: #f2f3ff;
-}
-
-.input-ph {
-	color: #626889;
-}
-
-.comment-input__btn {
-	height: 80rpx;
-	padding: 0 32rpx;
-	border-radius: 20rpx;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	font-size: 26rpx;
-	font-weight: 600;
-	color: #ffffff;
-	background: linear-gradient(120deg, #7c5cff, #ff5c8a);
-}
-
-.comment-input__btn--disabled {
-	opacity: 0.5;
-}
-
-.comment-input__tip {
-	margin-top: 14rpx;
-	font-size: 20rpx;
-	color: #4b5070;
-}
-
-/* 面板小提示 */
-.panel__hint {
-	margin-left: 10rpx;
-	font-size: 20rpx;
-	font-weight: 400;
-	color: #636888;
-}
-
-/* 唱片 · 黑胶舞台播放入口 */
+/* ===== 唱片播放入口 ===== */
 .play-panel {
 	display: flex;
 	align-items: center;
-	gap: 24rpx;
-	background: linear-gradient(135deg, rgba(58, 27, 70, 0.55), rgba(15, 17, 40, 0.9));
-	border: 1rpx solid rgba(255, 92, 138, 0.22);
+	padding: 26rpx;
 }
 
 .play-panel__disc {
-	position: relative;
+	width: 188rpx;
+	height: 188rpx;
 	flex-shrink: 0;
-	width: 156rpx;
-	height: 156rpx;
+	margin-right: 24rpx;
 	border-radius: 50%;
-	padding: 12rpx;
-	background: repeating-radial-gradient(circle at 50% 50%, #0d0e17 0rpx, #0d0e17 4rpx, #1d1f32 5rpx, #0c0d15 9rpx);
-	box-shadow: 0 10rpx 30rpx rgba(0, 0, 0, 0.6), 0 0 0 2rpx rgba(255, 255, 255, 0.07);
+	background: repeating-radial-gradient(circle at 50% 50%, #161616 0rpx, #161616 3rpx, #262626 4rpx, #131313 8rpx);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-shadow: 0 10rpx 24rpx rgba(28, 28, 28, 0.2);
+	animation: disc-spin 14s linear infinite;
+	animation-play-state: paused;
 }
 
 .play-panel__disc--on {
-	animation: detail-spin 6s linear infinite;
+	animation-play-state: running;
 }
 
-@keyframes detail-spin {
+@keyframes disc-spin {
 	from { transform: rotate(0deg); }
 	to { transform: rotate(360deg); }
+}
+
+.play-panel__vinyl {
+	position: relative;
+	width: 104rpx;
+	height: 104rpx;
+	border-radius: 50%;
+	overflow: hidden;
+	border: 5rpx solid #eceae4;
+	background: linear-gradient(135deg, #f6c4a8, #f2ddb0 55%, #b9cdf2);
 }
 
 .play-panel__cover {
 	width: 100%;
 	height: 100%;
-	border-radius: 50%;
-	border: 4rpx solid rgba(255, 255, 255, 0.2);
-	box-sizing: border-box;
 }
 
 .play-panel__hole {
 	position: absolute;
 	left: 50%;
 	top: 50%;
-	width: 18rpx;
-	height: 18rpx;
-	margin-left: -9rpx;
-	margin-top: -9rpx;
+	width: 16rpx;
+	height: 16rpx;
+	margin-left: -8rpx;
+	margin-top: -8rpx;
 	border-radius: 50%;
-	background-color: #0b0c16;
-	border: 3rpx solid rgba(255, 255, 255, 0.55);
+	background-color: #1c1c1c;
+	border: 3rpx solid #fcfbf8;
 }
 
 .play-panel__info {
@@ -1015,91 +743,515 @@ function goBack() {
 }
 
 .play-panel__title {
-	font-size: 31rpx;
-	font-weight: 800;
-	color: #ffffff;
+	font-size: 32rpx;
+	font-weight: 600;
+	letter-spacing: -0.6rpx;
+	color: #1c1c1c;
+	line-height: 1.3;
 }
 
 .play-panel__sub {
-	margin-top: 6rpx;
+	margin-top: 8rpx;
 	font-size: 23rpx;
-	color: #c9cdee;
+	color: #5f5f5d;
 }
 
 .play-panel__meta {
 	margin-top: 6rpx;
 	font-size: 20rpx;
-	color: #7d82a0;
+	color: rgba(28, 28, 28, 0.42);
 }
 
 .play-panel__btns {
-	margin-top: 16rpx;
+	margin-top: 18rpx;
 	display: flex;
-	gap: 14rpx;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 12rpx;
 }
 
 .play-panel__btn {
-	padding: 12rpx 24rpx;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8rpx;
+	height: 68rpx;
+	padding: 0 26rpx;
 	border-radius: 999rpx;
 	font-size: 23rpx;
-	color: #e6e8ff;
-	background-color: rgba(255, 255, 255, 0.08);
-	border: 1rpx solid rgba(255, 255, 255, 0.12);
+	font-weight: 600;
+	white-space: nowrap;
+	box-sizing: border-box;
 }
 
 .play-panel__btn--main {
-	display: flex;
-	align-items: center;
-	gap: 8rpx;
-	font-weight: 700;
-	color: #ffffff;
-	background: linear-gradient(120deg, #ff5c8a, #7c5cff);
-	border-color: transparent;
-	box-shadow: 0 10rpx 26rpx rgba(255, 92, 138, 0.36);
+	background-color: #1c1c1c;
+	color: #fcfbf8;
+	box-shadow: inset 0 1rpx 0 0 rgba(255, 255, 255, 0.2), inset 0 0 0 1rpx rgba(0, 0, 0, 0.2), 0 2rpx 4rpx 0 rgba(0, 0, 0, 0.05);
 }
 
 .play-panel__btn--off {
-	opacity: 0.5;
+	opacity: 0.4;
+}
+
+.play-panel__btn--ghost {
+	border: 1rpx solid rgba(28, 28, 28, 0.4);
+	color: #1c1c1c;
+	background-color: transparent;
 }
 
 .play-panel__btn-icon {
 	font-size: 20rpx;
+	line-height: 1;
 }
 
-/* 频响曲线 */
-.freq-axis {
-	margin-top: 10rpx;
+/* ===== 评分面板 ===== */
+.score-panel {
 	display: flex;
-	justify-content: space-between;
-	font-size: 19rpx;
-	color: #636888;
+	align-items: center;
+	gap: 24rpx;
+}
+
+.score-panel__left {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	padding-right: 26rpx;
+	border-right: 1rpx solid #eceae4;
+	flex-shrink: 0;
+}
+
+.score-panel__num {
+	font-size: 88rpx;
+	font-weight: 600;
+	letter-spacing: -3rpx;
+	line-height: 1;
+	color: #1c1c1c;
+	font-variant-numeric: tabular-nums;
+}
+
+.score-panel__stars {
+	margin-top: 12rpx;
+}
+
+.score-panel__label {
+	margin-top: 8rpx;
+	font-size: 21rpx;
+	color: #5f5f5d;
+}
+
+.score-panel__stats {
+	flex: 1;
+	display: flex;
+	align-items: center;
+	justify-content: space-around;
+	min-width: 0;
+}
+
+.stat {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.stat__num {
+	font-size: 36rpx;
+	font-weight: 600;
+	letter-spacing: -0.8rpx;
+	color: #1c1c1c;
+	line-height: 1.1;
+	font-variant-numeric: tabular-nums;
+}
+
+.stat__label {
+	margin-top: 8rpx;
+	font-size: 21rpx;
+	color: #5f5f5d;
+}
+
+/* ===== 标签 ===== */
+.tags-row {
+	margin-top: 22rpx;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12rpx;
+}
+
+/* ===== 参数网格 ===== */
+.spec-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 14rpx;
+}
+
+.spec {
+	display: flex;
+	flex-direction: column;
+	padding: 20rpx 22rpx;
+	border-radius: 18rpx;
+	background-color: #f7f4ed;
+	border: 1rpx solid #eceae4;
+	min-width: 0;
+}
+
+.spec__label {
+	font-size: 21rpx;
+	color: #5f5f5d;
+}
+
+.spec__value {
+	margin-top: 8rpx;
+	font-size: 26rpx;
+	font-weight: 600;
+	color: #1c1c1c;
+	line-height: 1.4;
+	word-break: break-all;
+}
+
+.spec__value--price {
+	font-size: 30rpx;
+	letter-spacing: -0.6rpx;
 }
 
 .freq-note {
-	margin-top: 14rpx;
+	margin-top: 18rpx;
 	font-size: 21rpx;
-	line-height: 1.6;
-	color: #7d82a0;
+	line-height: 1.7;
+	color: #5f5f5d;
 }
 
-/* 歌词预览 */
+/* ===== 雷达 ===== */
+.radar-wrap {
+	display: flex;
+	justify-content: center;
+}
+
+.dim-list {
+	margin-top: 14rpx;
+	display: flex;
+	flex-direction: column;
+	gap: 18rpx;
+}
+
+.dim {
+	display: flex;
+	align-items: center;
+	gap: 16rpx;
+}
+
+.dim__label {
+	width: 84rpx;
+	font-size: 23rpx;
+	color: #5f5f5d;
+	flex-shrink: 0;
+}
+
+.dim__track {
+	flex: 1;
+	height: 10rpx;
+	border-radius: 999rpx;
+	background-color: #eceae4;
+	overflow: hidden;
+}
+
+.dim__bar {
+	height: 100%;
+	border-radius: 999rpx;
+	background-color: #1c1c1c;
+	transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dim__val {
+	width: 56rpx;
+	text-align: right;
+	font-size: 24rpx;
+	font-weight: 600;
+	color: #1c1c1c;
+	flex-shrink: 0;
+	font-variant-numeric: tabular-nums;
+}
+
+/* ===== 信息行 ===== */
+.info-row {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 24rpx;
+	padding: 20rpx 0;
+	border-bottom: 1rpx solid #eceae4;
+}
+
+.info-row:last-child {
+	border-bottom: none;
+	padding-bottom: 0;
+}
+
+.info-row__label {
+	font-size: 23rpx;
+	color: #5f5f5d;
+	flex-shrink: 0;
+}
+
+.info-row__value {
+	font-size: 25rpx;
+	font-weight: 600;
+	color: #1c1c1c;
+	text-align: right;
+	word-break: break-all;
+}
+
+/* ===== 歌词 ===== */
 .lyric-box {
 	display: flex;
 	flex-direction: column;
-	gap: 10rpx;
+	gap: 12rpx;
+	padding: 24rpx;
+	border-radius: 18rpx;
+	background-color: #f7f4ed;
+	border: 1rpx solid #eceae4;
+	max-height: 520rpx;
+	overflow: hidden;
+}
+
+.lyric-box--open {
+	max-height: none;
 }
 
 .lyric-box__line {
 	font-size: 25rpx;
-	line-height: 1.5;
-	color: #c9cdee;
+	line-height: 1.6;
+	color: #5f5f5d;
+	text-align: center;
 }
 
 .lyric-toggle {
 	margin-top: 20rpx;
-	text-align: center;
+	height: 68rpx;
+	border-radius: 999rpx;
+	border: 1rpx solid rgba(28, 28, 28, 0.35);
+	display: flex;
+	align-items: center;
+	justify-content: center;
 	font-size: 23rpx;
-	color: #9b7cff;
-	padding: 10rpx 0 2rpx;
+	font-weight: 600;
+	color: #1c1c1c;
+}
+
+/* ===== 点评 ===== */
+.review-text {
+	display: block;
+	font-size: 27rpx;
+	line-height: 1.8;
+	color: #1c1c1c;
+	white-space: pre-wrap;
+}
+
+.review-meta {
+	margin-top: 18rpx;
+	font-size: 22rpx;
+	color: #5f5f5d;
+	text-align: right;
+}
+
+/* ===== 互动 ===== */
+.actions {
+	margin-top: 22rpx;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 16rpx;
+}
+
+.action-btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10rpx;
+	height: 92rpx;
+	border-radius: 16rpx;
+	border: 1rpx solid rgba(28, 28, 28, 0.35);
+	background-color: #fcfbf8;
+	font-size: 26rpx;
+	font-weight: 600;
+	color: #1c1c1c;
+	white-space: nowrap;
+	box-sizing: border-box;
+	transition: all 0.18s ease;
+}
+
+.action-btn--on {
+	background-color: #1c1c1c;
+	border-color: #1c1c1c;
+	color: #fcfbf8;
+	box-shadow: inset 0 1rpx 0 0 rgba(255, 255, 255, 0.2), inset 0 0 0 1rpx rgba(0, 0, 0, 0.2), 0 2rpx 4rpx 0 rgba(0, 0, 0, 0.05);
+}
+
+.action-btn__icon {
+	font-size: 30rpx;
+	line-height: 1;
+}
+
+.mine-actions {
+	margin-top: 16rpx;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 16rpx;
+}
+
+.mine-actions__btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 84rpx;
+	border-radius: 16rpx;
+	font-size: 25rpx;
+	font-weight: 600;
+	box-sizing: border-box;
+}
+
+.mine-actions__btn--ghost {
+	border: 1rpx solid rgba(28, 28, 28, 0.4);
+	color: #1c1c1c;
+	background-color: transparent;
+}
+
+.mine-actions__btn--danger {
+	color: #b42318;
+	border: 1rpx solid rgba(180, 35, 24, 0.35);
+	background-color: transparent;
+}
+
+/* ===== 评论 ===== */
+.comment {
+	display: flex;
+	align-items: flex-start;
+	gap: 18rpx;
+	padding: 22rpx 0;
+	border-bottom: 1rpx solid #eceae4;
+}
+
+.comment__avatar {
+	width: 68rpx;
+	height: 68rpx;
+	border-radius: 50%;
+	flex-shrink: 0;
+	background-color: #eceae4;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 26rpx;
+	font-weight: 600;
+	color: #1c1c1c;
+}
+
+.comment__main {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+}
+
+.comment__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12rpx;
+}
+
+.comment__nick {
+	font-size: 25rpx;
+	font-weight: 600;
+	color: #1c1c1c;
+}
+
+.comment__time {
+	font-size: 20rpx;
+	color: rgba(28, 28, 28, 0.42);
+	flex-shrink: 0;
+}
+
+.comment__content {
+	margin-top: 10rpx;
+	font-size: 26rpx;
+	line-height: 1.7;
+	color: #1c1c1c;
+	word-break: break-all;
+}
+
+.comment__del {
+	margin-top: 10rpx;
+	align-self: flex-start;
+	font-size: 21rpx;
+	color: #5f5f5d;
+	text-decoration: underline;
+}
+
+.comment-empty {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8rpx;
+	padding: 40rpx 0 46rpx;
+}
+
+.comment-empty__title {
+	font-size: 27rpx;
+	font-weight: 600;
+	color: #1c1c1c;
+}
+
+.comment-empty__desc {
+	font-size: 22rpx;
+	color: #5f5f5d;
+}
+
+.comment-input {
+	display: flex;
+	align-items: center;
+	gap: 12rpx;
+	margin-top: 24rpx;
+}
+
+.comment-input__field {
+	flex: 1;
+	min-width: 0;
+	height: 82rpx;
+	padding: 0 26rpx;
+	border-radius: 999rpx;
+	background-color: #f7f4ed;
+	border: 1rpx solid #e5e2da;
+	font-size: 25rpx;
+	color: #1c1c1c;
+	box-sizing: border-box;
+}
+
+.input-ph {
+	color: rgba(28, 28, 28, 0.38);
+}
+
+.comment-input__btn {
+	flex-shrink: 0;
+	height: 82rpx;
+	padding: 0 34rpx;
+	border-radius: 999rpx;
+	background-color: #1c1c1c;
+	color: #fcfbf8;
+	font-size: 24rpx;
+	font-weight: 600;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	white-space: nowrap;
+	box-shadow: inset 0 1rpx 0 0 rgba(255, 255, 255, 0.2), inset 0 0 0 1rpx rgba(0, 0, 0, 0.2), 0 2rpx 4rpx 0 rgba(0, 0, 0, 0.05);
+}
+
+.comment-input__btn--disabled {
+	opacity: 0.5;
+}
+
+.comment-input__tip {
+	margin-top: 18rpx;
+	font-size: 20rpx;
+	color: rgba(28, 28, 28, 0.42);
+	text-align: center;
 }
 </style>

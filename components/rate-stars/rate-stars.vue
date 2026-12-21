@@ -33,7 +33,7 @@ const percent = computed(() => {
 }
 
 .rate__bg {
-	color: #2c3156;
+	color: rgba(28, 28, 28, 0.14);
 	white-space: nowrap;
 }
 
@@ -43,6 +43,6 @@ const percent = computed(() => {
 	top: 0;
 	overflow: hidden;
 	white-space: nowrap;
-	color: #ffc857;
+	color: #1c1c1c;
 }
 </style>
