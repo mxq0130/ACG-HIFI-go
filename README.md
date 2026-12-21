@@ -356,6 +356,7 @@ callApi ──▶ uniCloud.callFunction({ name: 'api', data: { action, ...payloa
 - **新增「听歌报告」页面**：总览、曲风环形图、Top 歌手、近 30 天热力图、时段分布与最近在听。
 - **云端与工程质量**：云函数新增 `acoustic` action、本地同语义兜底、`api.js` 超时 6s；抽出 `common/acoustic.js`、`common/listen-report.js` 纯函数与 17 条 Node 单测；`package.json` 版本升至 `2.0.0` 并新增 `npm test`。
 - **界面与入口更新**：首页探索区新增墨黑「声学实验室」卡片与「听歌报告」快捷入口；装备详情页频响面板新增实验室入口；我的柜子新增两张工具卡；重截 2.0 实机截图 6 张。
+- **发行说明**：本版本与 1.0 的发行说明见 `docs/releases/v2.0.0.md`、`docs/releases/v1.0.0.md`。
 
 ---
 
