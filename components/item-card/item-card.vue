@@ -34,7 +34,7 @@
 
 <script setup>
 /**
- * ItemCard 通用条目行（Anthropic 编辑风：无卡片盒子，只用顶部发丝线分隔）
+ * ItemCard 通用条目行（纸感编辑风：无卡片盒子，只用顶部发丝线分隔）
  * 复用场景：装备列表 / 搜索结果 / 我的柜子
  */
 import { computed } from 'vue'

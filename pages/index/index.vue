@@ -213,7 +213,7 @@
 			</view>
 
 			<view class="home-foot__meta">
-				<text class="home-foot__line">墨熙情</text>
+				<text class="home-foot__line">墨熙情 · 独立开发</text>
 				<text class="home-foot__line">唱片音源：网易云音乐歌单「流行  ACG  OST」id 18674305415</text>
 			</view>
 		</view>
@@ -225,7 +225,7 @@
 
 <script setup>
 /**
- * 首页 · 一镜到底（One-Take Scroll）· Anthropic 编辑排版风
+ * 首页 · 一镜到底（One-Take Scroll）· 纸感编辑排版风
  * 单页长卷，5 个镜头段落：Hero → 烧友装备库 → 二次元唱片墙 → 听感流程 → 探索入口
  * 镜头语言：
  *   1) 象牙纸底，无品牌彩色晕染；一枚黑胶唱片贯穿全卷，随滚动进度旋转、位移、缩放

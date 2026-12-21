@@ -10,7 +10,7 @@ onLaunch(() => {
 
 <style>
 /* ============================================================
- * ACG·HIFI·GO Design System — Anthropic Analysis (getdesign.md)
+ * ACG·HIFI·GO Design System — 纸感编辑排版风（象牙纸 · 燕麦面 · 墨黑 · 发丝线）
  * 象牙纸底 #faf9f5 · 燕麦卡片 #f5f4ed · 强燕麦 #e8e6dc · 墨黑 #141413
  * 发丝线 #dedcd1 分隔，无阴影、无品牌彩色；衬线体陈述句 + 无衬线界面 +
  * 等宽大写索引小标签；深色 #141413 页脚带。
