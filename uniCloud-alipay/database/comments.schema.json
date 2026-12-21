@@ -1,0 +1,20 @@
+{
+	"bsonType": "object",
+	"required": ["targetId", "targetType", "ownerKey", "nickname", "content"],
+	"permission": {
+		"read": true,
+		"create": false,
+		"update": false,
+		"delete": false
+	},
+	"description": "评论集合：装备与唱片共用，通过 targetType + targetId 关联",
+	"properties": {
+		"_id": { "description": "记录 ID，系统自动生成" },
+		"targetId": { "bsonType": "string", "title": "被评论内容 ID" },
+		"targetType": { "bsonType": "string", "title": "被评论内容类型", "enum": ["gear", "album"] },
+		"ownerKey": { "bsonType": "string", "title": "评论者标识" },
+		"nickname": { "bsonType": "string", "title": "评论者昵称", "maxLength": 20 },
+		"content": { "bsonType": "string", "title": "评论内容", "maxLength": 200 },
+		"createdAt": { "bsonType": "timestamp", "title": "评论时间" }
+	}
+}

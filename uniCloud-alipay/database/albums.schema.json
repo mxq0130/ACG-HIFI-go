@@ -1,0 +1,30 @@
+{
+	"bsonType": "object",
+	"required": ["title", "artist", "source", "category", "year", "rating", "review", "owner"],
+	"permission": {
+		"read": true,
+		"create": false,
+		"update": false,
+		"delete": false
+	},
+	"description": "二次元唱片墙集合：OST / OP/ED / 角色歌 / 同人 / 游戏原声（写操作统一走云函数 api）",
+	"properties": {
+		"_id": { "description": "记录 ID，系统自动生成" },
+		"title": { "bsonType": "string", "title": "唱片 / 专辑名称", "maxLength": 60 },
+		"artist": { "bsonType": "string", "title": "艺术家 / 社团 / 歌手", "maxLength": 40 },
+		"source": { "bsonType": "string", "title": "出处（番剧 / 游戏）", "maxLength": 40 },
+		"category": { "bsonType": "string", "title": "分类", "enum": ["OST", "OP/ED", "角色歌", "同人", "游戏原声"] },
+		"year": { "bsonType": "int", "title": "发行年份" },
+		"rating": { "bsonType": "double", "title": "评分（0-10）" },
+		"tags": { "bsonType": "array", "title": "标签", "maxLength": 5 },
+		"review": { "bsonType": "string", "title": "乐评 / 短评", "maxLength": 500 },
+		"cover": { "bsonType": "string", "title": "封面图", "description": "云存储 fileID / 网络地址 / 本地静态路径" },
+		"likes": { "bsonType": "int", "title": "点赞数", "defaultValue": 0 },
+		"favorites": { "bsonType": "int", "title": "收藏数", "defaultValue": 0 },
+		"commentCount": { "bsonType": "int", "title": "评论数", "defaultValue": 0 },
+		"owner": { "bsonType": "string", "title": "发布者标识", "description": "本地匿名 ownerKey；官方种子数据为 official" },
+		"ownerName": { "bsonType": "string", "title": "发布者昵称" },
+		"createdAt": { "bsonType": "timestamp", "title": "收录时间" },
+		"updatedAt": { "bsonType": "timestamp", "title": "更新时间" }
+	}
+}
