@@ -1,13 +1,14 @@
 {
   "name": "acg-hifi-go",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "ACG·HIFI·GO —— 烧友装备库 × 二次元唱片墙（uni-app Vue3 + uniCloud）",
+  "description": "ACG·HIFI·GO —— 烧友装备库 × 二次元唱片墙 × 声学实验室（uni-app Vue3 + uniCloud）",
   "author": "墨熙情",
   "license": "SEE LICENSE IN LICENSE",
   "scripts": {
     "dev:h5": "uni",
-    "build:h5": "uni build -p h5"
+    "build:h5": "uni build -p h5",
+    "test": "node --test"
   },
   "dependencies": {
     "@dcloudio/uni-app": "3.0.0-alpha-5040120261219001",
