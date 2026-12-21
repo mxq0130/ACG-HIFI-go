@@ -16,7 +16,7 @@ const strip = (src) => src.replace(/^import .*$/gm, '').replace(/^export /gm, ''
 const code = [
 	strip(fs.readFileSync(path.join(root, 'common', 'constants.js'), 'utf8')),
 	strip(fs.readFileSync(path.join(root, 'common', 'acoustic.js'), 'utf8')),
-	'export { FR_FREQS, PEQ_BANDS, PEQ_PRESETS, PERSONA_QUESTIONS, applyPeq, frSimilarity, topSimilar, computeProfile, pickPersona, matchScore, matchGears, bandEnergy, sanitizeGains, isValidFr }'
+	'export { FR_FREQS, PEQ_BANDS, PEQ_PRESETS, PERSONA_QUESTIONS, applyPeq, frSimilarity, topSimilar, computeProfile, pickPersona, matchScore, matchGears, bandEnergy, sanitizeGains, isValidFr, diffFr, TARGET_CURVES, getTargetCurve, suggestPeq }'
 ].join('\n')
 const A = await import('data:text/javascript;base64,' + Buffer.from(code).toString('base64'))
 
@@ -109,4 +109,41 @@ test('bandEnergy：三段能量可计算且保留 1 位小数', () => {
 
 test('sanitizeGains：超界截断、按 0.5 步进取整', () => {
 	assert.deepEqual(A.sanitizeGains([99, -99, 1.26, 1.24, 0, 0, 0, 0, 0, 0]).slice(0, 4), [12, -12, 1.5, 1])
+})
+
+test('diffFr：逐频点求差且保留 1 位小数', () => {
+	const a = new Array(31).fill(0)
+	const b = new Array(31).fill(0)
+	a[0] = 2.1
+	b[0] = 1.0
+	a[1] = 1.3
+	b[1] = 1.0
+	const d = A.diffFr(a, b)
+	assert.equal(d.length, 31)
+	assert.deepEqual(d.slice(0, 3), [1.1, 0.3, 0])
+	assert.equal(A.diffFr([], FR_A).length, 0)
+	assert.equal(A.diffFr(FR_A, FR_B).length, 31)
+})
+
+test('内置参考目标曲线：3 条、每条 31 点且数值合法', () => {
+	assert.equal(A.TARGET_CURVES.length, 3)
+	for (const t of A.TARGET_CURVES) {
+		assert.equal(t.fr.length, 31)
+		assert.ok(t.fr.every((v) => Number.isFinite(v) && Math.abs(v) < 24))
+		assert.ok(t.label && t.key)
+	}
+	assert.equal(A.getTargetCurve('vocal').key, 'vocal')
+	assert.equal(A.getTargetCurve('not-exist').key, A.TARGET_CURVES[0].key)
+})
+
+test('suggestPeq：步进 0.5、限幅 ±12，拟合后与目标曲线更接近', () => {
+	const target = A.getTargetCurve('acg').fr
+	const neutral = new Array(31).fill(0)
+	const gains = A.suggestPeq(neutral, target)
+	assert.equal(gains.length, 10)
+	assert.ok(gains.every((g) => Math.abs(g) <= 12 && Math.round(g * 2) === g * 2))
+	const before = A.frSimilarity(neutral, target)
+	const after = A.frSimilarity(A.applyPeq(neutral, gains), target)
+	assert.ok(after > before, `自动拟合后相似度应提升：${before} -> ${after}`)
+	assert.deepEqual(A.suggestPeq([], target), new Array(10).fill(0))
 })

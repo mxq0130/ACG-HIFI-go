@@ -74,6 +74,12 @@
 					</view>
 				</view>
 
+				<view class="lab__mode">
+					<text class="chip" :class="{ 'chip--active': compareMode === 'raw' }" hover-class="btn-hover" @tap="compareMode = 'raw'">实测曲线</text>
+					<text class="chip" :class="{ 'chip--active': compareMode === 'diff' }" hover-class="btn-hover" @tap="compareMode = 'diff'">相对 A 差值</text>
+					<text class="mono lab__mode-hint">{{ compareMode === 'diff' ? 'B / C 减去 A 后的频响差（dB）' : '原始 31 点频响曲线' }}</text>
+				</view>
+
 				<view class="lab__chart card">
 					<freq-compare :curves="compareCurves" :height-rpx="430" :min-db="-18" :max-db="18" />
 				</view>
@@ -130,7 +136,27 @@
 					<view class="lab__peq-legend">
 						<view class="lab__peq-leg"><view class="lab__peq-dash"></view><text>原声频响</text></view>
 						<view class="lab__peq-leg"><view class="lab__peq-solid"></view><text>PEQ 模拟结果</text></view>
+						<view class="lab__peq-leg"><view class="lab__peq-dash lab__peq-dash--target"></view><text>参考目标曲线</text></view>
 					</view>
+				</view>
+
+				<view class="lab__target">
+					<view class="lab__target-head">
+						<text class="mono lab__target-k">TARGET · 参考目标</text>
+						<text class="mono lab__target-fit">贴合度 {{ peqFit.after }}%</text>
+					</view>
+					<view class="lab__target-chips">
+						<text
+							v-for="t in TARGET_CURVES"
+							:key="t.key"
+							class="chip"
+							:class="{ 'chip--active': targetKey === t.key }"
+							hover-class="btn-hover"
+							@tap="targetKey = t.key"
+						>{{ t.label }}</text>
+						<text class="chip chip--auto" hover-class="btn-hover" @tap="applyAutoPeq">按目标自动拟合 10 段 PEQ</text>
+					</view>
+					<text class="lab__target-desc">{{ targetCurve.desc }}<text v-if="peqFit.after > peqFit.before">（当前拟合使目标贴合度由 {{ peqFit.before }}% 提升至 {{ peqFit.after }}%）</text></text>
 				</view>
 
 				<scroll-view scroll-x class="lab__presets" :show-scrollbar="false">
@@ -361,8 +387,9 @@ import { fetchAcousticGears } from '@/common/api.js'
 import { setActivePage } from '@/common/player.js'
 import { GEAR_CATEGORIES } from '@/common/constants.js'
 import {
-	PEQ_BANDS, PEQ_PRESETS, PERSONA_QUESTIONS,
-	applyPeq, frSimilarity, topSimilar, computeProfile, pickPersona, matchGears, bandEnergy, sanitizeGains
+	PEQ_BANDS, PEQ_PRESETS, PERSONA_QUESTIONS, TARGET_CURVES,
+	applyPeq, frSimilarity, topSimilar, computeProfile, pickPersona, matchGears, bandEnergy, sanitizeGains,
+	diffFr, getTargetCurve, suggestPeq
 } from '@/common/acoustic.js'
 
 const TABS = [
@@ -488,25 +515,48 @@ const compareStats = computed(() => {
 		energy: bandEnergy(gear.fr)
 	}))
 })
-const compareCurves = computed(() =>
-	compareStats.value.map((s, i) => ({
+const compareMode = ref('raw')
+const compareCurves = computed(() => {
+	const stats = compareStats.value
+	if (!stats.length) return []
+	const baseFr = stats[0].gear.fr
+	if (compareMode.value === 'diff') {
+		return stats.map((s, i) => ({
+			label: i === 0 ? 'A' : SLOT_LETTERS[i] + '-A',
+			fr: i === 0 ? new Array(baseFr.length).fill(0) : diffFr(s.gear.fr, baseFr),
+			color: SLOT_COLORS[i],
+			dashed: i > 0
+		}))
+	}
+	return stats.map((s, i) => ({
 		label: SLOT_LETTERS[i],
 		fr: s.gear.fr,
 		color: SLOT_COLORS[i],
 		dashed: i > 0
 	}))
-)
+})
 
 /* ---------------- 02 PEQ 模拟 ---------------- */
 const gains = ref(new Array(PEQ_BANDS.length).fill(0))
 const presetKey = ref('flat')
+const targetKey = ref('acg')
+const targetCurve = computed(() => getTargetCurve(targetKey.value))
 const peqSimulated = computed(() => (base.value ? applyPeq(base.value.fr, gains.value) : []))
 const peqCurves = computed(() => {
 	if (!base.value) return []
 	return [
 		{ label: '原声', fr: base.value.fr, color: '#87867f', dashed: true },
-		{ label: 'PEQ', fr: peqSimulated.value, color: '#141413', dashed: false }
+		{ label: 'PEQ', fr: peqSimulated.value, color: '#141413', dashed: false },
+		{ label: '目标', fr: targetCurve.value.fr, color: '#4f6475', dashed: true }
 	]
+})
+const peqFit = computed(() => {
+	if (!base.value) return { before: 0, after: 0 }
+	const target = targetCurve.value.fr
+	return {
+		before: frSimilarity(base.value.fr, target),
+		after: frSimilarity(peqSimulated.value, target)
+	}
 })
 const peqDelta = computed(() => {
 	if (!base.value) return { low: 0, mid: 0, high: 0 }
@@ -515,6 +565,12 @@ const peqDelta = computed(() => {
 	const r = (x) => Math.round(x * 10) / 10
 	return { low: r(b.low - a.low), mid: r(b.mid - a.mid), high: r(b.high - a.high) }
 })
+function applyAutoPeq() {
+	if (!base.value) return
+	gains.value = suggestPeq(base.value.fr, targetCurve.value.fr)
+	presetKey.value = ''
+	uni.showToast({ title: `已按「${targetCurve.value.label}」拟合 10 段 PEQ`, icon: 'none', duration: 1800 })
+}
 function applyPreset(p) {
 	presetKey.value = p.key
 	gains.value = sanitizeGains(p.gains)
@@ -771,4 +827,16 @@ function copyResult() {
 .lab__pick-plus { font-size: 30rpx; color: #30302e; width: 40rpx; text-align: center; flex-shrink: 0; }
 .lab__pick-empty { padding: 60rpx 0; text-align: center; color: #87867f; font-size: 24rpx; }
 .lab__sheet-pad { height: calc(48rpx + env(safe-area-inset-bottom)); }
+
+/* v3.0 对比模式 / PEQ 目标拟合 */
+.lab__mode { display: flex; align-items: center; flex-wrap: wrap; gap: 10rpx 12rpx; margin: 18rpx 0 14rpx; }
+.lab__mode-hint { margin-left: auto; font-size: 18rpx; color: #87867f; }
+.lab__peq-dash--target { border-top-color: #4f6475; }
+.lab__target { margin: 18rpx 0 4rpx; padding: 22rpx; border-radius: 20rpx; background: #f5f4ed; border: 1rpx solid #e8e6dc; }
+.lab__target-head { display: flex; align-items: center; justify-content: space-between; gap: 12rpx; }
+.lab__target-k { font-size: 18rpx; color: #87867f; letter-spacing: 0.5rpx; }
+.lab__target-fit { font-size: 20rpx; color: #141413; font-weight: 600; }
+.lab__target-chips { display: flex; flex-wrap: wrap; gap: 10rpx; margin-top: 14rpx; }
+.lab__target-desc { display: block; margin-top: 14rpx; font-size: 20rpx; line-height: 1.65; color: #5e5d59; }
+.chip--auto { background: #141413 !important; color: #faf9f5 !important; border-color: #141413 !important; font-weight: 600; }
 </style>

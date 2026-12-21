@@ -294,6 +294,7 @@ exports.main = async (event = {}) => {
 			const type = event.type;
 			if (!isValidType(type)) throw new Error('参数错误：未知的内容类型');
 			const id = cleanStr(event.id, 64);
+			if (!id) throw new Error('缺少内容 ID');
 			const ownerKey = cleanStr(event.ownerKey, 40);
 			const col = db.collection(COLLECTION[type]);
 			const oldRes = await col.doc(id).get();
@@ -310,6 +311,7 @@ exports.main = async (event = {}) => {
 			const type = event.type;
 			if (!isValidType(type)) throw new Error('参数错误：未知的内容类型');
 			const id = cleanStr(event.id, 64);
+			if (!id) throw new Error('缺少内容 ID');
 			const ownerKey = cleanStr(event.ownerKey, 40);
 			const col = db.collection(COLLECTION[type]);
 			const oldRes = await col.doc(id).get();
@@ -327,8 +329,15 @@ exports.main = async (event = {}) => {
 			const type = event.type;
 			if (!isValidType(type)) throw new Error('参数错误：未知的内容类型');
 			const id = cleanStr(event.id, 64);
+			if (!id) throw new Error('缺少内容 ID');
 			const delta = event.delta === -1 ? -1 : 1;
 			const col = db.collection(COLLECTION[type]);
+			const pre = await col.doc(id).get();
+			const oldDoc = pre.data && pre.data[0];
+			if (!oldDoc) throw new Error('内容不存在或已被删除');
+			if (delta < 0 && (Number(oldDoc.likes) || 0) <= 0) {
+				return { code: 0, data: { likes: 0 } };
+			}
 			await col.doc(id).update({ likes: _.inc(delta) });
 			const after = await col.doc(id).get();
 			const doc = after.data && after.data[0];
@@ -340,14 +349,20 @@ exports.main = async (event = {}) => {
 			const targetType = event.targetType;
 			if (!isValidType(targetType)) throw new Error('参数错误：未知的内容类型');
 			const targetId = cleanStr(event.targetId, 64);
+			if (!targetId) throw new Error('缺少内容 ID');
 			const ownerKey = cleanStr(event.ownerKey, 40);
 			if (!ownerKey) throw new Error('缺少本地身份标识');
 			const itemCol = db.collection(COLLECTION[targetType]);
+			const targetRes = await itemCol.doc(targetId).get();
+			const targetDoc = targetRes.data && targetRes.data[0];
+			if (!targetDoc) throw new Error('内容不存在或已被删除');
 			const favCol = db.collection('favorites');
 			const existRes = await favCol.where({ targetId, ownerKey }).limit(1).get();
 			if (existRes.data && existRes.data.length) {
 				await favCol.doc(existRes.data[0]._id).remove();
-				await itemCol.doc(targetId).update({ favorites: _.inc(-1) });
+				if ((Number(targetDoc.favorites) || 0) > 0) {
+					await itemCol.doc(targetId).update({ favorites: _.inc(-1) });
+				}
 				return { code: 0, data: { favorited: false } };
 			}
 			await favCol.add({ targetId, targetType, ownerKey, createdAt: Date.now() });
@@ -372,12 +387,15 @@ exports.main = async (event = {}) => {
 
 		if (action === 'commentAdd') {
 			const targetId = cleanStr(event.targetId, 64);
+			if (!targetId) throw new Error('缺少内容 ID');
 			const targetType = event.targetType;
 			if (!isValidType(targetType)) throw new Error('参数错误：未知的内容类型');
 			const ownerKey = cleanStr(event.ownerKey, 40);
 			if (!ownerKey) throw new Error('缺少本地身份标识');
-			const content = cleanStr(event.content, 200);
-			if (!content) throw new Error('评论内容不能为空');
+			const rawContent = String(event.content === undefined || event.content === null ? '' : event.content).trim();
+			if (!rawContent) throw new Error('评论内容不能为空');
+			if (rawContent.length > 200) throw new Error('评论最多 200 字');
+			const content = cleanStr(rawContent, 200);
 			const targetRes = await db.collection(COLLECTION[targetType]).doc(targetId).get();
 			if (!targetRes.data || !targetRes.data.length) throw new Error('内容不存在或已被删除');
 			const doc = {
@@ -444,9 +462,18 @@ exports.main = async (event = {}) => {
 			return { code: 0, data: { list } };
 		}
 
-		/* -------- 初始化种子数据（可重复调用：已有数据则跳过） -------- */
+		/* -------- 初始化种子数据（可重复调用：已有数据则跳过；force 需管理员密钥） -------- */
 		if (action === 'seed') {
 			const force = !!event.force;
+			if (force) {
+				// 安全加固：force 会清空并重写集合，必须先在 uniCloud 控制台为云函数配置环境变量 SEED_ADMIN_KEY，
+				// 再由管理员在客户端控制台传入相同的 adminKey；未配置时一律拒绝，避免被任意调用清库。
+				const expected = String(process.env.SEED_ADMIN_KEY || '');
+				const provided = cleanStr(event.adminKey, 128);
+				if (!expected || !provided || provided !== expected) {
+					throw new Error('强制初始化已禁用：请先配置云函数环境变量 SEED_ADMIN_KEY 并传入正确的 adminKey');
+				}
+			}
 			const result = {};
 			const targets = [
 				{ type: 'gear', name: 'gears', rows: seedGears },

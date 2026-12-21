@@ -288,3 +288,80 @@ export function sanitizeGains(gains) {
 		return clamp(Math.round(v * 2) / 2, -12, 12)
 	})
 }
+
+/** 两条频响逐频点求差：a - b（用于对比页「相对基准差值」视图） */
+export function diffFr(a, b) {
+	if (!isValidFr(a) || !isValidFr(b)) return []
+	return FR_FREQS.map((_, i) => Math.round((Number(a[i]) - Number(b[i])) * 10) / 10)
+}
+
+/** 用对数频率插值把 [频率, dB] 锚点展开成 31 点参考曲线 */
+function curveFromAnchors(anchors) {
+	const pts = anchors.map(([f, db]) => ({ f: Math.log10(f), db: Number(db) }))
+	return FR_FREQS.map((f) => {
+		const x = Math.log10(f)
+		if (x <= pts[0].f) return Math.round((pts[0].db + (x - pts[0].f) * 3) * 10) / 10
+		for (let i = 1; i < pts.length; i++) {
+			if (x <= pts[i].f) {
+				const a = pts[i - 1]
+				const b = pts[i]
+				const t = (x - a.f) / Math.max(1e-6, b.f - a.f)
+				return Math.round((a.db + (b.db - a.db) * t) * 10) / 10
+			}
+		}
+		const last = pts[pts.length - 1]
+		return Math.round((last.db - (x - last.f) * 8) * 10) / 10
+	})
+}
+
+/**
+ * 内置参考目标曲线（均为本项目按常见听感取向手工设定的锚点，并非任何第三方测量数据）
+ *  - balanced 均衡参考：微低频增益 + 平直中频 + 轻微高频衰减
+ *  - vocal    人声参考：中频与 2-3kHz 存在感更强，高频顺滑
+ *  - acg      ACG 清亮：低频弹性 + 中高频亮度 + 空气感
+ */
+export const TARGET_CURVES = [
+	{
+		key: 'balanced',
+		label: '均衡参考',
+		desc: '低频微提、中频平直、极高频自然衰减，适合作为杂食基准。',
+		fr: curveFromAnchors([[20, 3], [60, 3], [120, 2], [250, 0.5], [500, 0], [1000, 0], [2000, 1.5], [4000, 1], [8000, 0.5], [12000, -1], [16000, -3], [20000, -5]])
+	},
+	{
+		key: 'vocal',
+		label: '人声参考',
+		desc: '中频与 2-3kHz 更突出，人声口型清晰，高频顺滑不刺。',
+		fr: curveFromAnchors([[20, 1.5], [60, 1.5], [120, 1], [250, 0.5], [500, 0.5], [1000, 0], [2000, 2], [3000, 2.5], [4000, 1.5], [8000, 1], [12000, 1.5], [16000, -1], [20000, -3]])
+	},
+	{
+		key: 'acg',
+		label: 'ACG 清亮',
+		desc: '低频有弹性、3kHz 与 8-12kHz 更亮，适合电子与女声 ACG。',
+		fr: curveFromAnchors([[20, 2.5], [60, 2.5], [120, 2], [250, 1], [500, 0.5], [1000, 0], [2000, 1.5], [3000, 2.5], [4000, 2], [6000, 0.5], [8000, 2.5], [12000, 2.5], [16000, 0], [20000, -2]])
+	}
+]
+
+export function getTargetCurve(key) {
+	return TARGET_CURVES.find((t) => t.key === key) || TARGET_CURVES[0]
+}
+
+/**
+ * 自动 PEQ 建议：把频响曲线朝目标曲线拟合，返回 10 段建议增益（步进 0.5dB，限幅 ±12dB）。
+ * 做法：对每个 PEQ 频段，以其中心频率为圆心按对数频率高斯权重，统计目标差值 (target - fr) 的加权平均。
+ */
+export function suggestPeq(fr, targetFr) {
+	if (!isValidFr(fr) || !isValidFr(targetFr)) return new Array(PEQ_BANDS.length).fill(0)
+	const gains = PEQ_BANDS.map((band) => {
+		let num = 0
+		let den = 0
+		FR_FREQS.forEach((f, i) => {
+			const x = Math.log2(f / band.freq) / 0.75
+			const w = Math.exp(-0.5 * x * x)
+			const delta = clamp(Number(targetFr[i]) - Number(fr[i]), -15, 15)
+			num += delta * w
+			den += w
+		})
+		return den ? num / den : 0
+	})
+	return sanitizeGains(gains)
+}

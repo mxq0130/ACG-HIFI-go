@@ -376,17 +376,33 @@ function chooseCover() {
 		sourceType: ['album', 'camera'],
 		success: (res) => {
 			const path = res.tempFilePaths && res.tempFilePaths[0]
-			if (path) uploadCover(path)
+			if (!path) return
+			const file = (res.tempFiles && res.tempFiles[0]) || {}
+			const maxSize = 5 * 1024 * 1024
+			if (Number(file.size) > maxSize) {
+				uni.showToast({ title: '封面图片不能超过 5MB，请换一张', icon: 'none', duration: 2200 })
+				return
+			}
+			const extMatch = /\.([a-zA-Z0-9]+)$/.exec(file.path || path)
+			const mimeMap = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif' }
+			const ext = (extMatch ? extMatch[1].toLowerCase() : '') || mimeMap[String(file.type || '').toLowerCase()] || ''
+			if (['jpg', 'jpeg', 'png', 'webp', 'gif'].indexOf(ext) === -1) {
+				uni.showToast({ title: '仅支持 JPG / PNG / WebP / GIF 图片', icon: 'none', duration: 2200 })
+				return
+			}
+			if (typeof uniCloud === 'undefined' || !uniCloud || typeof uniCloud.uploadFile !== 'function') {
+				uni.showToast({ title: '离线演示模式暂不支持上传封面，可直接不传封面发布', icon: 'none', duration: 2400 })
+				return
+			}
+			uploadCover(path, ext)
 		}
 	})
 }
 
-async function uploadCover(filePath) {
+async function uploadCover(filePath, ext) {
 	uploading.value = true
 	uni.showLoading({ title: '封面上传中…', mask: true })
 	try {
-		const m = /\.([a-zA-Z0-9]+)$/.exec(filePath)
-		const ext = m ? m[1] : 'jpg'
 		const cloudPath = `acghifi/${type.value}/${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`
 		const res = await uniCloud.uploadFile({ filePath, cloudPath })
 		if (!res || !res.fileID) throw new Error('上传失败，请重试')
