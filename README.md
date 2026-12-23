@@ -32,6 +32,7 @@
 ## 📖 目录
 
 - [✨ 项目简介](#-项目简介)
+- [👥 组员分工与开发环境](#-组员分工与开发环境)
 - [🆕 v3.0 核心升级](#-v30-核心升级)
 - [🎨 设计语言与动效](#-设计语言与动效)
 - [📸 界面预览](#-界面预览)
@@ -78,6 +79,29 @@
 - 📱 **多端**：uni-app Vue3 语法，一套代码可编译到 H5、微信小程序、App。
 
 > 关键词：`uni-app` · `Vue 3` · `<script setup>` · `uniCloud` · `云函数` · `DB Schema` · `频响曲线 Canvas` · `PEQ 参数均衡器` · `目标曲线自动拟合` · `频响相似度推荐` · `听感搭配引擎` · `本命耳机测试` · `聆听状态` · `听歌报告` · `LRC 歌词滚动` · `一镜到底` · `Node Test` · `GitHub Actions` · `HiFi` · `ACG`
+
+---
+
+## 👥 组员分工与开发环境
+
+本项目由 **墨熙情** 以「独立组（1 人）」形式独立完成，选题、开发、测试、部署、文档与演示录制均由本人承担，并在 Gitee 保留完整的分支与提交记录。
+
+| 分工角色 | 具体任务 | 负责人 |
+| --- | --- | --- |
+| 页面开发 | 9 个页面的结构搭建与样式排版：一镜到底首页、装备库、唱片墙、详情、发布/编辑、搜索、我的柜子、声学实验室、听歌报告；`pages.json` 页面路径与导航配置 | 墨熙情 |
+| 交互逻辑 | Vue 3 `<script setup>`、`v-for` / `v-if` / `v-model` / `computed`，筛选排序、分页与下拉刷新、全局播放器、歌词滚动、队列抽屉、听感搭配、表单校验与弹窗提示 | 墨熙情 |
+| 云开发模块 | 支付宝云免费服务空间配置；`gears` / `albums` / `comments` / `favorites` 四张集与 DB Schema；单云函数 `api` 的 16 个 action；云数据库 CRUD、云存储封面上传、离线同语义兜底 | 墨熙情 |
+| Git 协同与文档 | GitHub / Gitee 双公开仓库、`main` 与 `feature/*` 分支、合并记录与标签、Release 发布、README / CHANGELOG、单元测试与 CI、项目报告、截图与演示视频 | 墨熙情 |
+
+| 开发环境 | 版本 / 说明 |
+| --- | --- |
+| 操作系统 | Windows 11 |
+| 开发工具 | HBuilderX 5.39（Windows） |
+| 前端框架 | uni-app + Vue 3（`<script setup>`） |
+| 运行环境 | Node.js 26.13.1（要求 ≥ 22.12）、npm 11.20.0 |
+| 云开发 | uniCloud 支付宝云免费服务空间（云目录 `uniCloud-alipay`） |
+| 版本管理 | Git 2.52.0，GitHub 与 Gitee 双远程公开仓库 |
+| 验证浏览器 | Microsoft Edge（H5 移动视口 390×844 / 720×1280） |
 
 ---
 
@@ -661,6 +685,13 @@ node scripts/build-albums-seed.mjs
 
 ### 方式一：HBuilderX 运行（推荐，实机演示）
 
+0. **拉取代码**（已拿到源码包时可直接跳到第 1 步）：
+   ```bash
+   git clone https://gitee.com/mo-xiqinger/acg-hifi-go.git
+   cd acg-hifi-go
+   git pull origin main
+   ```
+   如需切换历史版本，可执行 `git checkout v3.0.0`。
 1. 安装 / 更新 **HBuilderX 最新版**，`文件 → 导入 → 从本地目录导入` 选择本项目根目录 `ACG-HIFI-go`。
 2. **纯前端快速预览（零配置）**：直接 `运行 → 运行到浏览器 → Chrome / Edge`。即使没有配置 uniCloud，`common/api.js` 也会自动降级到 `local-fallback.js`，首页、装备库、频响曲线、唱片墙、黑胶播放器、发布、点赞评论、听感搭配、聆听状态全部可用。CLI 构建的纯静态 H5 在未接入 uniCloud 运行时，首次请求会在约 6s 超时后切换离线数据。
 3. **接入 uniCloud（免费服务空间）**：
@@ -719,7 +750,9 @@ npm test
   - 装备详情（`localg_1`，首件装备《王者时代 kinera 芙蕾雅华纳 3.0》）：听感搭配 3 行，首行日系流行唱片 87 MATCH。
   - 声学实验室：对比模式切换「相对 A 差值」成功；PEQ 目标 chips 4 个（3 目标 + 自动拟合）；点击自动拟合后贴合度 **66% → 86%**，10 段增益均按 0.5dB 步进更新。
   - 控制台仅有纯 CLI H5 环境预期的 uniCloud 运行提示，无业务 JS 异常。
+- **云端歌词补全（验收修复）**：云端列表接口为性能剔除了 `lyrics` 大字段，`common/player.js` 在播放时按需通过 `detail` 拉取并补齐 LRC，唱片墙云端模式同样显示逐行歌词。
 - **3.0 新增截图**：`pairing-home.png`、`pairing-detail.png`、`lab-diff.png`、`wall-status.png`；更新 `home-explore.png`、`lab-peq.png`。
+- **实机验收截图与证据**：`docs/screenshots/` 包含首页、装备列表、唱片列表、详情、播放器、声学实验室、听歌报告、发布页、云端 CRUD 8 张操作截图与 Gitee 仓库 / 提交记录截图；`docs/evidence/cloud-crud-log.json` 记录了真实云函数调用返回（新增前 181 → 新增后 182 → 删除后 181）。
 
 ---
 
@@ -766,6 +799,19 @@ npm test
 > 6. 协议同时体现 **MIT-FC 1.0 式反 Anthropic** 的立场：反对 Anthropic 以任何形式无偿摄取本项目成果。
 >
 > **任何方式的使用、克隆、下载、运行、引用或分发，均视为你已阅读并同意 [`LICENSE`](./LICENSE) 全部条款。**
+
+---
+
+## 📦 课程验收材料
+
+| 材料 | 路径 | 说明 |
+| --- | --- | --- |
+| 项目开发报告 | [`docs/report/ACG-HIFI-GO-项目开发报告.docx`](./docs/report/ACG-HIFI-GO-项目开发报告.docx) | 含选题说明、功能介绍、技术清单、核心技术说明、Git 协同方案、分工明细、开发难点与实机截图 |
+| 演示视频 | [`docs/demo/ACG-HIFI-GO-v3.0-演示视频.mp4`](./docs/demo/ACG-HIFI-GO-v3.0-演示视频.mp4) | 3 分 14 秒，720×1280，真实 uniCloud 环境录屏 + 中文旁白 + 同步字幕 |
+| 视频说明 | [`docs/demo/演示视频说明.md`](./docs/demo/演示视频说明.md) | 分镜、旁白文案与各段对应功能 |
+| 源码包 | 课程提交目录（项目根目录）中的 `独立组-uni-app期末项目-ACG-HIFI-GO.zip` | 由仓库源码打包，已剔除 `node_modules`、`unpackage`、`.git`，导入 HBuilderX 并关联云空间即可运行 |
+| 实机截图 | [`docs/screenshots/`](./docs/screenshots/) | 首页、列表页、详情页、云数据库操作、Gitee 提交记录等 |
+| 云端与提交证据 | [`docs/evidence/`](./docs/evidence/) | 云数据库 CRUD 实际返回日志、Gitee 提交记录 API 快照 |
 
 ---
 

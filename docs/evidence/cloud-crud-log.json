@@ -1,0 +1,245 @@
+{
+  "steps": [
+    {
+      "at": "2026-12-23T07:40:34.122Z",
+      "action": "overview",
+      "payload": {},
+      "response": {
+        "code": 0,
+        "data": {
+          "gears": 181,
+          "albums": 187,
+          "likes": 369759
+        }
+      }
+    },
+    {
+      "at": "2026-12-23T07:40:34.863Z",
+      "action": "ui-publish-submit",
+      "url": "http://localhost:5173/#/pages/detail/detail?type=gear&id=6b2b7af29488e60a5bcf2739"
+    },
+    {
+      "at": "2026-12-23T07:40:37.608Z",
+      "action": "overview",
+      "payload": {},
+      "response": {
+        "code": 0,
+        "data": {
+          "gears": 182,
+          "albums": 187,
+          "likes": 369759
+        }
+      }
+    },
+    {
+      "at": "2026-12-23T07:40:37.676Z",
+      "action": "myPublish",
+      "payload": {
+        "ownerKey": "umxztp7bx6lkb9g"
+      },
+      "response": {
+        "code": 0,
+        "data": {
+          "list": [
+            {
+              "type": "gear",
+              "item": {
+                "_id": "6b2b7af29488e60a5bcf2739",
+                "brand": "ACG Lab",
+                "category": "入耳式耳机",
+                "commentCount": 0,
+                "cover": "",
+                "createdAt": 1798011634177,
+                "favorites": 0,
+                "likes": 0,
+                "name": "云端示例耳机",
+                "overall": 7,
+                "owner": "umxztp7bx6lkb9g",
+                "ownerName": "匿名烧友",
+                "price": 999,
+                "review": "用于课程验收演示 uniCloud 云数据库新增、查询、编辑与删除；声音清亮，适合 ACG 女声与小编制。",
+                "scores": {
+                  "comfort": 7,
+                  "high": 7,
+                  "low": 7,
+                  "mid": 7,
+                  "soundstage": 7
+                },
+                "tags": [
+                  "云端测试",
+                  "人声",
+                  "小编制"
+                ],
+                "unitConfig": "1DD + 2BA 三分频",
+                "updatedAt": 1798011634177,
+                "wearing": "入耳式"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "at": "2026-12-23T07:40:41.120Z",
+      "action": "mine-body",
+      "text": "我的柜子 匿 匿名烧友 修改昵称 本地匿名身份 · umxztp7bx6… · 无需登录 1 我发布装备 0 我发布唱片 0 收藏 / 心愿 0 获赞总数 REPORT 听歌报告 还没有收听记录，去唱片墙听一首 查看档案 ↗ LAB 声学实验室 频响对比 · PEQ · 同频推荐 · 本命测试 进入实验室 ↗ 我的发布 我的收藏 / 心愿单 🎧 ACG 云端示例耳机 ACG Lab · 入耳式耳机 ★★★★★ ★★★★★ 7.0 · ♥ 0 # 云端测试 # 人声 ¥999 入耳式 首页 装备 唱片 我的"
+    },
+    {
+      "at": "2026-12-23T07:40:47.849Z",
+      "action": "ui-edit-submit",
+      "url": "http://localhost:5173/#/pages/publish/publish?type=gear&id=6b2b7af29488e60a5bcf2739"
+    },
+    {
+      "at": "2026-12-23T07:40:50.592Z",
+      "action": "list",
+      "payload": {
+        "type": "gear",
+        "keyword": "云端示例耳机",
+        "pageSize": 10,
+        "page": 1
+      },
+      "response": {
+        "code": 0,
+        "data": {
+          "list": [
+            {
+              "_id": "6b2b7af29488e60a5bcf2739",
+              "brand": "ACG Lab",
+              "category": "入耳式耳机",
+              "commentCount": 0,
+              "cover": "",
+              "createdAt": 1798011634177,
+              "favorites": 0,
+              "likes": 0,
+              "name": "云端示例耳机 · 已编辑",
+              "overall": 7,
+              "owner": "umxztp7bx6lkb9g",
+              "ownerName": "匿名烧友",
+              "price": 999,
+              "scores": {
+                "comfort": 7,
+                "high": 7,
+                "low": 7,
+                "mid": 7,
+                "soundstage": 7
+              },
+              "tags": [
+                "云端测试",
+                "人声",
+                "小编制"
+              ],
+              "unitConfig": "1DD + 2BA 三分频",
+              "updatedAt": 1798011647225,
+              "wearing": "入耳式"
+            }
+          ],
+          "total": 1,
+          "page": 1,
+          "pageSize": 10,
+          "hasMore": false
+        }
+      }
+    },
+    {
+      "at": "2026-12-23T07:40:52.189Z",
+      "action": "ui-delete-submit",
+      "url": "http://localhost:5173/#/pages/mine/mine",
+      "body": "我的柜子 匿 匿名烧友 修改昵称 本地匿名身份 · umxztp7bx6… · 无需登录 0 我发布装备 0 我发布唱片 0 收藏 / 心愿 0 获赞总数 REPORT 听歌报告 还没有收听记录，去唱片墙听一首 查看档案 ↗ LAB 声学实验室 频响对比 · PEQ · 同频推荐 · 本命测试 进入实验室 ↗ 我的发布 我的收藏 / 心愿单 📦 你还没有发布过内容 发布一件装备或一张唱片，把柜子填满吧 去发布 首页 装备 唱片 我的 已删除"
+    },
+    {
+      "at": "2026-12-23T07:40:54.322Z",
+      "action": "overview",
+      "payload": {},
+      "response": {
+        "code": 0,
+        "data": {
+          "gears": 181,
+          "albums": 187,
+          "likes": 369759
+        }
+      }
+    },
+    {
+      "at": "2026-12-23T07:40:54.385Z",
+      "action": "detail",
+      "payload": {
+        "type": "gear",
+        "id": "6b2b7af29488e60a5bcf2739"
+      },
+      "response": {
+        "code": -1,
+        "msg": "内容不存在或已被删除"
+      }
+    }
+  ],
+  "startedAt": "2026-12-23T07:40:27.376Z",
+  "createdId": "6b2b7af29488e60a5bcf2739",
+  "ownerKey": "umxztp7bx6lkb9g",
+  "updateVerify": {
+    "code": 0,
+    "data": {
+      "list": [
+        {
+          "_id": "6b2b7af29488e60a5bcf2739",
+          "brand": "ACG Lab",
+          "category": "入耳式耳机",
+          "commentCount": 0,
+          "cover": "",
+          "createdAt": 1798011634177,
+          "favorites": 0,
+          "likes": 0,
+          "name": "云端示例耳机 · 已编辑",
+          "overall": 7,
+          "owner": "umxztp7bx6lkb9g",
+          "ownerName": "匿名烧友",
+          "price": 999,
+          "scores": {
+            "comfort": 7,
+            "high": 7,
+            "low": 7,
+            "mid": 7,
+            "soundstage": 7
+          },
+          "tags": [
+            "云端测试",
+            "人声",
+            "小编制"
+          ],
+          "unitConfig": "1DD + 2BA 三分频",
+          "updatedAt": 1798011647225,
+          "wearing": "入耳式"
+        }
+      ],
+      "total": 1,
+      "page": 1,
+      "pageSize": 10,
+      "hasMore": false
+    }
+  },
+  "apiCalls": [
+    "POST http://127.0.0.1:7000/cloudfunctions/api",
+    "POST http://127.0.0.1:7000/cloudfunctions/api",
+    "POST http://127.0.0.1:7000/cloudfunctions/api",
+    "POST http://127.0.0.1:7000/cloudfunctions/api",
+    "POST http://127.0.0.1:7000/cloudfunctions/api",
+    "POST http://127.0.0.1:7000/cloudfunctions/api",
+    "POST http://127.0.0.1:7000/cloudfunctions/api",
+    "POST http://127.0.0.1:7000/cloudfunctions/api",
+    "POST http://127.0.0.1:7000/cloudfunctions/api",
+    "POST http://127.0.0.1:7000/cloudfunctions/api",
+    "POST http://127.0.0.1:7000/cloudfunctions/api",
+    "POST http://127.0.0.1:7000/cloudfunctions/api",
+    "POST http://127.0.0.1:7000/cloudfunctions/api",
+    "POST http://127.0.0.1:7000/cloudfunctions/api",
+    "POST http://127.0.0.1:7000/cloudfunctions/api",
+    "POST http://127.0.0.1:7000/cloudfunctions/api",
+    "POST http://127.0.0.1:7000/cloudfunctions/api",
+    "POST http://127.0.0.1:7000/cloudfunctions/api",
+    "POST http://127.0.0.1:7000/cloudfunctions/api",
+    "POST http://127.0.0.1:7000/cloudfunctions/api",
+    "POST http://127.0.0.1:7000/cloudfunctions/api",
+    "POST http://127.0.0.1:7000/cloudfunctions/api"
+  ],
+  "networkCallCount": 21,
+  "finishedAt": "2026-12-23T07:40:54.323Z"
+}

@@ -1,0 +1,38 @@
+{
+  "at": "2026-12-23T07:41:52.505Z",
+  "id": "6b2b7b37319b8abfff4f5e31",
+  "detail": {
+    "code": 0,
+    "data": {
+      "_id": "6b2b7b37319b8abfff4f5e31",
+      "brand": "ACG Lab",
+      "category": "入耳式耳机",
+      "commentCount": 0,
+      "cover": "",
+      "createdAt": 1798011703089,
+      "favorites": 0,
+      "likes": 0,
+      "name": "云端示例耳机 · 已编辑",
+      "overall": 7,
+      "owner": "umxztqqd1g7o4gg",
+      "ownerName": "匿名烧友",
+      "price": 999,
+      "review": "用于课程验收演示 uniCloud 云数据库新增、查询、编辑与删除；声音清亮，适合 ACG 女声与小编制。",
+      "scores": {
+        "comfort": 7,
+        "high": 7,
+        "low": 7,
+        "mid": 7,
+        "soundstage": 7
+      },
+      "tags": [
+        "云端测试",
+        "人声",
+        "小编制"
+      ],
+      "unitConfig": "1DD + 2BA 三分频",
+      "updatedAt": 1798011706998,
+      "wearing": "入耳式"
+    }
+  }
+}

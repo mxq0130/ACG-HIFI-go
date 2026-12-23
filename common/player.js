@@ -10,6 +10,7 @@
  */
 import { reactive, computed } from 'vue'
 import { neteaseAudioUrl } from './constants.js'
+import { callApi } from './api.js'
 
 const HISTORY_KEY = 'acghifi_listen_history_v2'
 const MODE_KEY = 'acghifi_play_mode_v2'
@@ -64,6 +65,28 @@ let audio = null
 let bound = false
 let sessionStart = 0
 let currentEntry = null
+const lyricFetching = new Set()
+
+/**
+ * 云端列表接口为性能剔除了歌词大字段，播放到某首云端唱片时按需拉取详情补齐 LRC。
+ * 本地兜底种子本身已带歌词，不触发额外请求。
+ */
+function hydrateLyrics(track) {
+	if (!track || track.lyrics || !track._id || !track.title) return
+	const id = String(track._id)
+	if (id.startsWith('local') || lyricFetching.has(id)) return
+	lyricFetching.add(id)
+	callApi('detail', { type: 'album', id }).then((data) => {
+		const lyrics = data && data.lyrics
+		if (!lyrics) return
+		state.playlist.forEach((t) => {
+			if (t && String(t._id) === id && !t.lyrics) t.lyrics = lyrics
+		})
+		state.playlist = state.playlist.slice()
+	}).catch(() => {
+		lyricFetching.delete(id)
+	})
+}
 
 export const playerState = state
 export const currentTrack = computed(() => state.playlist[state.index] || null)
@@ -203,6 +226,7 @@ function load(autoplay = true) {
 	state.curSec = 0
 	state.durationSec = (Number(track.duration) || 0) / 1000
 	setMediaSession(track)
+	hydrateLyrics(track)
 	if (!track.neteaseId) {
 		state.playing = false
 		state.errorMsg = '这首唱片没有绑定网易云歌曲 ID，无法播放外链音源'

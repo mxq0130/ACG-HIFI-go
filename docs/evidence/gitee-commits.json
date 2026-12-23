@@ -1,0 +1,1274 @@
+[
+  {
+    "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/3f868a575b93480649df17c6f28a4a71a656ebdb",
+    "sha": "3f868a575b93480649df17c6f28a4a71a656ebdb",
+    "html_url": "https://gitee.com/mo-xiqinger/acg-hifi-go/commit/3f868a575b93480649df17c6f28a4a71a656ebdb",
+    "comments_url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/3f868a575b93480649df17c6f28a4a71a656ebdb/comments",
+    "commit": {
+      "author": {
+        "name": "墨熙情",
+        "date": "2026-12-22T05:53:31+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "墨熙情",
+        "date": "2026-12-22T05:53:31+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "message": "fix(h5): 重命名 uni-popup 的 keypress.js，避免被浏览器扩展拦截导致页面加载失败\n\n- 将 keypress.js 重命名为 esc-watcher.js 并更新 uni-popup.vue 引用\n- 解决广告/隐私扩展将 keypress.js 判定为按键记录脚本拦截（ERR_BLOCKED_BY_CLIENT）后，装备/唱片/我的等引入 uni-popup 的页面动态导入失败的问题\n",
+      "tree": {
+        "sha": "53301e68d49541ecf2d0c03440b9e8813fbd9e3a",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/git/trees/53301e68d49541ecf2d0c03440b9e8813fbd9e3a"
+      }
+    },
+    "author": null,
+    "committer": null,
+    "parents": [
+      {
+        "sha": "038f9f14da5da3c8d820e56a4082c2e9868a320b",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/038f9f14da5da3c8d820e56a4082c2e9868a320b"
+      }
+    ]
+  },
+  {
+    "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/038f9f14da5da3c8d820e56a4082c2e9868a320b",
+    "sha": "038f9f14da5da3c8d820e56a4082c2e9868a320b",
+    "html_url": "https://gitee.com/mo-xiqinger/acg-hifi-go/commit/038f9f14da5da3c8d820e56a4082c2e9868a320b",
+    "comments_url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/038f9f14da5da3c8d820e56a4082c2e9868a320b/comments",
+    "commit": {
+      "author": {
+        "name": "墨熙情",
+        "date": "2026-12-22T05:50:06+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "墨熙情",
+        "date": "2026-12-22T05:50:06+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "message": "fix(h5): 启动后预热页面模块，修复切换装备页偶发异步加载超时\n\n- 新增 common/preload-pages.js：H5 启动后错峰动态 import 其余页面，提前完成 Vite 按需编译\n- App.vue 仅在 H5 端调用 preloadH5Pages()，其它端条件编译剔除\n- 清理 HBuilderX 旧 Vite 缓存后验证所有 Tab 与二级页面均不再出现异步错误页\n",
+      "tree": {
+        "sha": "6e3dd95693531b4d2275946756ed5dadcd59fdaf",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/git/trees/6e3dd95693531b4d2275946756ed5dadcd59fdaf"
+      }
+    },
+    "author": null,
+    "committer": null,
+    "parents": [
+      {
+        "sha": "39735c176332c66b43bcc63d3b297ad01aa0c69e",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/39735c176332c66b43bcc63d3b297ad01aa0c69e"
+      }
+    ]
+  },
+  {
+    "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/39735c176332c66b43bcc63d3b297ad01aa0c69e",
+    "sha": "39735c176332c66b43bcc63d3b297ad01aa0c69e",
+    "html_url": "https://gitee.com/mo-xiqinger/acg-hifi-go/commit/39735c176332c66b43bcc63d3b297ad01aa0c69e",
+    "comments_url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/39735c176332c66b43bcc63d3b297ad01aa0c69e/comments",
+    "commit": {
+      "author": {
+        "name": "墨熙情",
+        "date": "2026-12-22T05:31:37+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "墨熙情",
+        "date": "2026-12-22T05:31:37+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "message": "merge: 合并 feature/v3.0，发布 ACG-HIFI-go 3.0.0\n",
+      "tree": {
+        "sha": "b9a2e34469e266abb27f0cd318803e59b82045a6",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/git/trees/b9a2e34469e266abb27f0cd318803e59b82045a6"
+      }
+    },
+    "author": null,
+    "committer": null,
+    "parents": [
+      {
+        "sha": "4b4ecd3e6c16b8000d087268051146e8b216acf1",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/4b4ecd3e6c16b8000d087268051146e8b216acf1"
+      },
+      {
+        "sha": "dfc1e354567f8e32e121bb04524a00193017999e",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/dfc1e354567f8e32e121bb04524a00193017999e"
+      }
+    ]
+  },
+  {
+    "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/dfc1e354567f8e32e121bb04524a00193017999e",
+    "sha": "dfc1e354567f8e32e121bb04524a00193017999e",
+    "html_url": "https://gitee.com/mo-xiqinger/acg-hifi-go/commit/dfc1e354567f8e32e121bb04524a00193017999e",
+    "comments_url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/dfc1e354567f8e32e121bb04524a00193017999e/comments",
+    "commit": {
+      "author": {
+        "name": "墨熙情",
+        "date": "2026-12-22T05:31:33+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "墨熙情",
+        "date": "2026-12-22T05:31:33+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "message": "feat(v3.0): 听感搭配引擎、声学实验室 3.0、聆听状态与安全加固\n\n- 新增 common/pairing.js 听感搭配引擎与首页今日搭配、详情页双向推荐\n- 声学实验室新增相对 A 差值视图、3 条参考目标曲线与自动 PEQ 拟合\n- 唱片墙新增想听/在听/听过状态筛选与徽标，详情页可切换\n- 云函数 seed 强制初始化需管理员密钥，写操作与封面上传校验增强\n- 单测扩充至 33 条，新增 CHANGELOG、GitHub Actions CI 与 v3.0.0 发行说明\n- README 按 3.0 全面重写，补充 3.0 实机截图\n",
+      "tree": {
+        "sha": "b9a2e34469e266abb27f0cd318803e59b82045a6",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/git/trees/b9a2e34469e266abb27f0cd318803e59b82045a6"
+      }
+    },
+    "author": null,
+    "committer": null,
+    "parents": [
+      {
+        "sha": "4b4ecd3e6c16b8000d087268051146e8b216acf1",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/4b4ecd3e6c16b8000d087268051146e8b216acf1"
+      }
+    ]
+  },
+  {
+    "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/4b4ecd3e6c16b8000d087268051146e8b216acf1",
+    "sha": "4b4ecd3e6c16b8000d087268051146e8b216acf1",
+    "html_url": "https://gitee.com/mo-xiqinger/acg-hifi-go/commit/4b4ecd3e6c16b8000d087268051146e8b216acf1",
+    "comments_url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/4b4ecd3e6c16b8000d087268051146e8b216acf1/comments",
+    "commit": {
+      "author": {
+        "name": "墨熙情",
+        "date": "2026-12-22T05:08:02+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "墨熙情",
+        "date": "2026-12-22T05:08:02+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "message": "docs(release): 添加 v1.0.0 与 v2.0.0 发行说明，署名统一为墨熙情\n",
+      "tree": {
+        "sha": "135c7c5028385eaf066c6552da551774ea6204cb",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/git/trees/135c7c5028385eaf066c6552da551774ea6204cb"
+      }
+    },
+    "author": null,
+    "committer": null,
+    "parents": [
+      {
+        "sha": "850796b456ce10ddcb07fb220ace680e9b12797e",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/850796b456ce10ddcb07fb220ace680e9b12797e"
+      }
+    ]
+  },
+  {
+    "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/850796b456ce10ddcb07fb220ace680e9b12797e",
+    "sha": "850796b456ce10ddcb07fb220ace680e9b12797e",
+    "html_url": "https://gitee.com/mo-xiqinger/acg-hifi-go/commit/850796b456ce10ddcb07fb220ace680e9b12797e",
+    "comments_url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/850796b456ce10ddcb07fb220ace680e9b12797e/comments",
+    "commit": {
+      "author": {
+        "name": "墨熙情",
+        "date": "2026-12-22T04:58:35+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "墨熙情",
+        "date": "2026-12-22T04:58:35+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "message": "merge: 合并 feature/v2.0，发布 ACG-HIFI-go 2.0.0\n",
+      "tree": {
+        "sha": "d25ef498bdb71e0508400d41ee25175d02797e7a",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/git/trees/d25ef498bdb71e0508400d41ee25175d02797e7a"
+      }
+    },
+    "author": null,
+    "committer": null,
+    "parents": [
+      {
+        "sha": "8ec68171070700185a00a79c8a845654a8c401c3",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/8ec68171070700185a00a79c8a845654a8c401c3"
+      },
+      {
+        "sha": "62a88b7db97e9ec101f6be1c08441f0f8ade3eb8",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/62a88b7db97e9ec101f6be1c08441f0f8ade3eb8"
+      }
+    ]
+  },
+  {
+    "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/62a88b7db97e9ec101f6be1c08441f0f8ade3eb8",
+    "sha": "62a88b7db97e9ec101f6be1c08441f0f8ade3eb8",
+    "html_url": "https://gitee.com/mo-xiqinger/acg-hifi-go/commit/62a88b7db97e9ec101f6be1c08441f0f8ade3eb8",
+    "comments_url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/62a88b7db97e9ec101f6be1c08441f0f8ade3eb8/comments",
+    "commit": {
+      "author": {
+        "name": "墨熙情",
+        "date": "2026-12-22T04:58:29+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "墨熙情",
+        "date": "2026-12-22T04:58:29+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "message": "docs(v2.0): 补充 17 条单元测试、2.0 实机截图与 README 更新\n\n- tests：acoustic 算法 9 条 + 听歌报告 8 条 node:test 单测\n- docs：新增实验室 4 图、播放队列、听歌报告共 6 张实机截图并更新首页/播放器/我的柜子截图\n- README：2.0 功能、技术架构、API、演示路径、更新日志与能力对照\n- package.json：版本 2.0.0 并加入 npm test 脚本\n",
+      "tree": {
+        "sha": "d25ef498bdb71e0508400d41ee25175d02797e7a",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/git/trees/d25ef498bdb71e0508400d41ee25175d02797e7a"
+      }
+    },
+    "author": null,
+    "committer": null,
+    "parents": [
+      {
+        "sha": "b70173e0afcad322d55bf554ab24aa0dccc2d323",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/b70173e0afcad322d55bf554ab24aa0dccc2d323"
+      }
+    ]
+  },
+  {
+    "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/b70173e0afcad322d55bf554ab24aa0dccc2d323",
+    "sha": "b70173e0afcad322d55bf554ab24aa0dccc2d323",
+    "html_url": "https://gitee.com/mo-xiqinger/acg-hifi-go/commit/b70173e0afcad322d55bf554ab24aa0dccc2d323",
+    "comments_url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/b70173e0afcad322d55bf554ab24aa0dccc2d323/comments",
+    "commit": {
+      "author": {
+        "name": "墨熙情",
+        "date": "2026-12-22T04:58:29+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "墨熙情",
+        "date": "2026-12-22T04:58:29+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "message": "feat(v2.0): 新增声学实验室与听歌报告，升级黑胶播放器 2.0\n\n- 声学实验室：多机频响对比（触摸游标）、10 段 PEQ 模拟、同频推荐、本命耳机测试\n- 播放器 2.0：播放队列抽屉、列表/单曲/随机三种模式、点击歌词跳转、收听历史记录\n- 听歌报告：总览、曲风环形图、Top 歌手、近 30 天热力图、时段分布、最近在听\n- 云函数新增 acoustic action 与本地同语义兜底，api 超时放宽到 6s\n- 首页、装备详情、我的柜子增加实验室与听歌报告入口\n",
+      "tree": {
+        "sha": "a04ccb749606bca8ea64cdfd1a18df931f2b0119",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/git/trees/a04ccb749606bca8ea64cdfd1a18df931f2b0119"
+      }
+    },
+    "author": null,
+    "committer": null,
+    "parents": [
+      {
+        "sha": "8ec68171070700185a00a79c8a845654a8c401c3",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/8ec68171070700185a00a79c8a845654a8c401c3"
+      }
+    ]
+  },
+  {
+    "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/8ec68171070700185a00a79c8a845654a8c401c3",
+    "sha": "8ec68171070700185a00a79c8a845654a8c401c3",
+    "html_url": "https://gitee.com/mo-xiqinger/acg-hifi-go/commit/8ec68171070700185a00a79c8a845654a8c401c3",
+    "comments_url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/8ec68171070700185a00a79c8a845654a8c401c3/comments",
+    "commit": {
+      "author": {
+        "name": "墨熙情",
+        "date": "2026-12-22T03:59:11+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "墨熙情",
+        "date": "2026-12-22T03:59:11+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "message": "Merge branch 'feature/readme-refresh': README 重写与截图排版修复，署名隐私精简\n",
+      "tree": {
+        "sha": "5fa764dcabdf04661e4bc1e8e3b5eac51bffeb88",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/git/trees/5fa764dcabdf04661e4bc1e8e3b5eac51bffeb88"
+      }
+    },
+    "author": null,
+    "committer": null,
+    "parents": [
+      {
+        "sha": "2ce368e5eff4c4c41df117574881042b6b0d3adc",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/2ce368e5eff4c4c41df117574881042b6b0d3adc"
+      },
+      {
+        "sha": "7aa43e595fa7250fbbf05978b340cf33523ec8c9",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/7aa43e595fa7250fbbf05978b340cf33523ec8c9"
+      }
+    ]
+  },
+  {
+    "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/7aa43e595fa7250fbbf05978b340cf33523ec8c9",
+    "sha": "7aa43e595fa7250fbbf05978b340cf33523ec8c9",
+    "html_url": "https://gitee.com/mo-xiqinger/acg-hifi-go/commit/7aa43e595fa7250fbbf05978b340cf33523ec8c9",
+    "comments_url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/7aa43e595fa7250fbbf05978b340cf33523ec8c9/comments",
+    "commit": {
+      "author": {
+        "name": "墨熙情",
+        "date": "2026-12-22T03:59:10+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "墨熙情",
+        "date": "2026-12-22T03:59:10+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "message": "docs(readme): 重写 README 并修复实机截图排版，精简署名隐私信息\n\n- README 全面重写：纸感编辑排版设计、一镜到底首页、装备库 / 唱片墙 / 黑胶播放器 / 轻社交 / 离线兜底与性能优化、数据与云函数说明\n- 界面预览改为定宽 HTML 图组（width=250）按主题分行，修复手机长截图在表格中被挤压、截断的问题；重新截取装备详情页首屏与开源页脚带\n- 作者区仅保留网名「墨熙情」与 GitHub / Gitee 账号，移除姓名、班级、学号等个人信息\n- 首页页脚署名同步精简为「墨熙情 · 独立开发」，package.json 作者同步为「墨熙情」\n- 清理代码注释与包描述中的设计参考名称，仅保留协议名称\n",
+      "tree": {
+        "sha": "5fa764dcabdf04661e4bc1e8e3b5eac51bffeb88",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/git/trees/5fa764dcabdf04661e4bc1e8e3b5eac51bffeb88"
+      }
+    },
+    "author": null,
+    "committer": null,
+    "parents": [
+      {
+        "sha": "2ce368e5eff4c4c41df117574881042b6b0d3adc",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/2ce368e5eff4c4c41df117574881042b6b0d3adc"
+      }
+    ]
+  },
+  {
+    "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/2ce368e5eff4c4c41df117574881042b6b0d3adc",
+    "sha": "2ce368e5eff4c4c41df117574881042b6b0d3adc",
+    "html_url": "https://gitee.com/mo-xiqinger/acg-hifi-go/commit/2ce368e5eff4c4c41df117574881042b6b0d3adc",
+    "comments_url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/2ce368e5eff4c4c41df117574881042b6b0d3adc/comments",
+    "commit": {
+      "author": {
+        "name": "墨熙情",
+        "date": "2026-12-22T03:35:12+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "墨熙情",
+        "date": "2026-12-22T03:35:12+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "message": "Merge branch 'feature/editorial-redesign': 编辑排版风重构 + 弹层层级修复 + 加载性能优化 + 首页开源页脚\n",
+      "tree": {
+        "sha": "deeb81813e0b68246f9083cc886bec3476571e81",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/git/trees/deeb81813e0b68246f9083cc886bec3476571e81"
+      }
+    },
+    "author": null,
+    "committer": null,
+    "parents": [
+      {
+        "sha": "89d14996c1103f119b0931686fbf52bf39a6de0d",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/89d14996c1103f119b0931686fbf52bf39a6de0d"
+      },
+      {
+        "sha": "d05d2fa15efab33f90b12464cd1c5f1381244123",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/d05d2fa15efab33f90b12464cd1c5f1381244123"
+      }
+    ]
+  },
+  {
+    "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/d05d2fa15efab33f90b12464cd1c5f1381244123",
+    "sha": "d05d2fa15efab33f90b12464cd1c5f1381244123",
+    "html_url": "https://gitee.com/mo-xiqinger/acg-hifi-go/commit/d05d2fa15efab33f90b12464cd1c5f1381244123",
+    "comments_url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/d05d2fa15efab33f90b12464cd1c5f1381244123/comments",
+    "commit": {
+      "author": {
+        "name": "墨熙情",
+        "date": "2026-12-22T03:35:11+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "墨熙情",
+        "date": "2026-12-22T03:35:11+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "message": "refactor(ui): 应用编辑排版风设计系统，修复底部弹层被 tabBar 遮挡，唱片墙与接口加载性能优化，首页新增开源页脚\n\n- 设计：全站切换编辑排版风（象牙纸底 #faf9f5 / 燕麦面 #f5f4ed / 墨黑 #141413 / 发丝线 #dedcd1，无阴影无品牌彩色，sans·serif·mono 三声部，发丝线列表行，统一 20rpx 按钮 / 32rpx 卡片 / 8rpx 图片圆角）\n- 首页：Hero 陈述句（粗体 sans 领起 + serif 承接）、精简统计标签；末尾新增墨黑开源页脚带（MITNC-1.0 协议原文 / GitHub / Gitee 三条链接 + 署名），独立于各段以压住右侧进度轨\n- 修复：H5 下 uni-popup 全局 z-index 提至 9999，盖过原生 tabBar；底部弹层加 max-height + 内部滚动 + 底部安全区，品牌筛选 / 排序弹层不再被菜单栏遮挡\n- 性能：api 本地降级模式记忆（不再每次等超时）；列表接口 lite 投影剔除 lyrics/fr/specs/review 大字段；唱片墙单次 pageSize=500 全量拉取后按分类分组渲染，解决只加载 8 条 / 需刷新 / 加载不全；封面 lazy-load\n- 数据脱敏：原始装备数据文件更名为 gears-raw.json，脚本注释与 schema 描述去除来源站点字样\n- 文档：README 更新为编辑排版风设计说明与性能优化说明，重截 docs/screenshots 全量实机截图（含 home-footer / gear-sort-sheet / mine / publish / search）\n",
+      "tree": {
+        "sha": "deeb81813e0b68246f9083cc886bec3476571e81",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/git/trees/deeb81813e0b68246f9083cc886bec3476571e81"
+      }
+    },
+    "author": null,
+    "committer": null,
+    "parents": [
+      {
+        "sha": "89d14996c1103f119b0931686fbf52bf39a6de0d",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/89d14996c1103f119b0931686fbf52bf39a6de0d"
+      }
+    ]
+  },
+  {
+    "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/89d14996c1103f119b0931686fbf52bf39a6de0d",
+    "sha": "89d14996c1103f119b0931686fbf52bf39a6de0d",
+    "html_url": "https://gitee.com/mo-xiqinger/acg-hifi-go/commit/89d14996c1103f119b0931686fbf52bf39a6de0d",
+    "comments_url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/89d14996c1103f119b0931686fbf52bf39a6de0d/comments",
+    "commit": {
+      "author": {
+        "name": "墨熙情",
+        "date": "2026-12-22T03:05:24+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "墨熙情",
+        "date": "2026-12-22T03:05:24+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "message": "Merge branch 'feature/lovable-redesign': 纸感编辑排版重构 + 全局播放器\n",
+      "tree": {
+        "sha": "76d150a047ec9c33f182091caa6acbea6c4a4f00",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/git/trees/76d150a047ec9c33f182091caa6acbea6c4a4f00"
+      }
+    },
+    "author": null,
+    "committer": null,
+    "parents": [
+      {
+        "sha": "bfbffb18250fdaa416d59864a52ba02fb8d15d04",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/bfbffb18250fdaa416d59864a52ba02fb8d15d04"
+      },
+      {
+        "sha": "5a10c4985eb184f75549fc75c9e788e4d70077f5",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/5a10c4985eb184f75549fc75c9e788e4d70077f5"
+      }
+    ]
+  },
+  {
+    "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/5a10c4985eb184f75549fc75c9e788e4d70077f5",
+    "sha": "5a10c4985eb184f75549fc75c9e788e4d70077f5",
+    "html_url": "https://gitee.com/mo-xiqinger/acg-hifi-go/commit/5a10c4985eb184f75549fc75c9e788e4d70077f5",
+    "comments_url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/5a10c4985eb184f75549fc75c9e788e4d70077f5/comments",
+    "commit": {
+      "author": {
+        "name": "墨熙情",
+        "date": "2026-12-22T03:05:23+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "墨熙情",
+        "date": "2026-12-22T03:05:23+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "message": "refactor(ui): 按纸感编辑排版设计系统全面重构前端，修复跨页播放中断，装备库新增品牌筛选，唱片墙改 3 列分类陈列架，清理数据来源标注\n",
+      "tree": {
+        "sha": "76d150a047ec9c33f182091caa6acbea6c4a4f00",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/git/trees/76d150a047ec9c33f182091caa6acbea6c4a4f00"
+      }
+    },
+    "author": null,
+    "committer": null,
+    "parents": [
+      {
+        "sha": "bfbffb18250fdaa416d59864a52ba02fb8d15d04",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/bfbffb18250fdaa416d59864a52ba02fb8d15d04"
+      }
+    ]
+  },
+  {
+    "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/bfbffb18250fdaa416d59864a52ba02fb8d15d04",
+    "sha": "bfbffb18250fdaa416d59864a52ba02fb8d15d04",
+    "html_url": "https://gitee.com/mo-xiqinger/acg-hifi-go/commit/bfbffb18250fdaa416d59864a52ba02fb8d15d04",
+    "comments_url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/bfbffb18250fdaa416d59864a52ba02fb8d15d04/comments",
+    "commit": {
+      "author": {
+        "name": "墨熙情",
+        "date": "2026-12-22T02:16:07+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "墨熙情",
+        "date": "2026-12-22T02:16:07+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "message": "Merge pull request: feature/vinyl-one-take 一镜到底首页与黑胶唱片墙播放器\n",
+      "tree": {
+        "sha": "349a248fb84af44ab4a180d06b6d264bf5e82491",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/git/trees/349a248fb84af44ab4a180d06b6d264bf5e82491"
+      }
+    },
+    "author": null,
+    "committer": null,
+    "parents": [
+      {
+        "sha": "45cec505b46e50065005ed579c83abd491c57e46",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/45cec505b46e50065005ed579c83abd491c57e46"
+      },
+      {
+        "sha": "3ef30e014192d3c76d051a680a00d0e994b66326",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/3ef30e014192d3c76d051a680a00d0e994b66326"
+      }
+    ]
+  },
+  {
+    "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/3ef30e014192d3c76d051a680a00d0e994b66326",
+    "sha": "3ef30e014192d3c76d051a680a00d0e994b66326",
+    "html_url": "https://gitee.com/mo-xiqinger/acg-hifi-go/commit/3ef30e014192d3c76d051a680a00d0e994b66326",
+    "comments_url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/3ef30e014192d3c76d051a680a00d0e994b66326/comments",
+    "commit": {
+      "author": {
+        "name": "墨熙情",
+        "date": "2026-12-22T02:15:59+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "墨熙情",
+        "date": "2026-12-22T02:15:59+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "message": "feat: 一镜到底首页、黑胶唱片墙播放器与频响曲线，全量接入装备实测与网易云歌单数据\n",
+      "tree": {
+        "sha": "349a248fb84af44ab4a180d06b6d264bf5e82491",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/git/trees/349a248fb84af44ab4a180d06b6d264bf5e82491"
+      }
+    },
+    "author": null,
+    "committer": null,
+    "parents": [
+      {
+        "sha": "45cec505b46e50065005ed579c83abd491c57e46",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/45cec505b46e50065005ed579c83abd491c57e46"
+      }
+    ]
+  },
+  {
+    "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/45cec505b46e50065005ed579c83abd491c57e46",
+    "sha": "45cec505b46e50065005ed579c83abd491c57e46",
+    "html_url": "https://gitee.com/mo-xiqinger/acg-hifi-go/commit/45cec505b46e50065005ed579c83abd491c57e46",
+    "comments_url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/45cec505b46e50065005ed579c83abd491c57e46/comments",
+    "commit": {
+      "author": {
+        "name": "墨熙情",
+        "date": "2026-12-22T01:13:09+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "墨熙情",
+        "date": "2026-12-22T01:13:09+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "message": "Merge pull request: feature/docs 项目文档\n",
+      "tree": {
+        "sha": "40a252ec5778d949b7e93a6d07e4c4c7cf75cb73",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/git/trees/40a252ec5778d949b7e93a6d07e4c4c7cf75cb73"
+      }
+    },
+    "author": null,
+    "committer": null,
+    "parents": [
+      {
+        "sha": "4f85da0030c132287f8a056a9c25c1beb1a98f92",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/4f85da0030c132287f8a056a9c25c1beb1a98f92"
+      },
+      {
+        "sha": "ba7dccc7860cf8b9eab910d4a7f8b927488a88ee",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/ba7dccc7860cf8b9eab910d4a7f8b927488a88ee"
+      }
+    ]
+  },
+  {
+    "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/4f85da0030c132287f8a056a9c25c1beb1a98f92",
+    "sha": "4f85da0030c132287f8a056a9c25c1beb1a98f92",
+    "html_url": "https://gitee.com/mo-xiqinger/acg-hifi-go/commit/4f85da0030c132287f8a056a9c25c1beb1a98f92",
+    "comments_url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/4f85da0030c132287f8a056a9c25c1beb1a98f92/comments",
+    "commit": {
+      "author": {
+        "name": "墨熙情",
+        "date": "2026-12-22T01:13:09+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "墨熙情",
+        "date": "2026-12-22T01:13:09+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "message": "Merge pull request: feature/mine 我的柜子\n",
+      "tree": {
+        "sha": "c2aef99466378e0ff1f90eb1ecae2f8a19b8d295",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/git/trees/c2aef99466378e0ff1f90eb1ecae2f8a19b8d295"
+      }
+    },
+    "author": null,
+    "committer": null,
+    "parents": [
+      {
+        "sha": "393b2cc1dc100ad48096e9196a584b8c3d805665",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/393b2cc1dc100ad48096e9196a584b8c3d805665"
+      },
+      {
+        "sha": "e8673825dfdf251fe36d330cffba9f298edc0fe1",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/e8673825dfdf251fe36d330cffba9f298edc0fe1"
+      }
+    ]
+  },
+  {
+    "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/ba7dccc7860cf8b9eab910d4a7f8b927488a88ee",
+    "sha": "ba7dccc7860cf8b9eab910d4a7f8b927488a88ee",
+    "html_url": "https://gitee.com/mo-xiqinger/acg-hifi-go/commit/ba7dccc7860cf8b9eab910d4a7f8b927488a88ee",
+    "comments_url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/ba7dccc7860cf8b9eab910d4a7f8b927488a88ee/comments",
+    "commit": {
+      "author": {
+        "name": "墨熙情",
+        "date": "2026-12-22T01:13:09+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "墨熙情",
+        "date": "2026-12-22T01:13:09+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "message": "docs: 编写 README（功能清单、云开发设计、运行步骤与协议说明）\n",
+      "tree": {
+        "sha": "40a252ec5778d949b7e93a6d07e4c4c7cf75cb73",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/git/trees/40a252ec5778d949b7e93a6d07e4c4c7cf75cb73"
+      }
+    },
+    "author": null,
+    "committer": null,
+    "parents": [
+      {
+        "sha": "4f85da0030c132287f8a056a9c25c1beb1a98f92",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/4f85da0030c132287f8a056a9c25c1beb1a98f92"
+      }
+    ]
+  },
+  {
+    "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/e8673825dfdf251fe36d330cffba9f298edc0fe1",
+    "sha": "e8673825dfdf251fe36d330cffba9f298edc0fe1",
+    "html_url": "https://gitee.com/mo-xiqinger/acg-hifi-go/commit/e8673825dfdf251fe36d330cffba9f298edc0fe1",
+    "comments_url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/e8673825dfdf251fe36d330cffba9f298edc0fe1/comments",
+    "commit": {
+      "author": {
+        "name": "墨熙情",
+        "date": "2026-12-22T01:13:09+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "墨熙情",
+        "date": "2026-12-22T01:13:09+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "message": "feat: 完成我的柜子（匿名身份、昵称修改、我的发布与心愿单）\n",
+      "tree": {
+        "sha": "c2aef99466378e0ff1f90eb1ecae2f8a19b8d295",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/git/trees/c2aef99466378e0ff1f90eb1ecae2f8a19b8d295"
+      }
+    },
+    "author": null,
+    "committer": null,
+    "parents": [
+      {
+        "sha": "393b2cc1dc100ad48096e9196a584b8c3d805665",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/393b2cc1dc100ad48096e9196a584b8c3d805665"
+      }
+    ]
+  },
+  {
+    "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/393b2cc1dc100ad48096e9196a584b8c3d805665",
+    "sha": "393b2cc1dc100ad48096e9196a584b8c3d805665",
+    "html_url": "https://gitee.com/mo-xiqinger/acg-hifi-go/commit/393b2cc1dc100ad48096e9196a584b8c3d805665",
+    "comments_url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/393b2cc1dc100ad48096e9196a584b8c3d805665/comments",
+    "commit": {
+      "author": {
+        "name": "墨熙情",
+        "date": "2026-12-22T01:13:08+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "墨熙情",
+        "date": "2026-12-22T01:13:08+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "message": "Merge pull request: feature/publish 发布与编辑页\n",
+      "tree": {
+        "sha": "093418f88ef87e022d390f965465ac2273b55799",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/git/trees/093418f88ef87e022d390f965465ac2273b55799"
+      }
+    },
+    "author": null,
+    "committer": null,
+    "parents": [
+      {
+        "sha": "ff0440b3a721b215c0178030a20f0c1ccc0b4cff",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/ff0440b3a721b215c0178030a20f0c1ccc0b4cff"
+      },
+      {
+        "sha": "87c360cb842f579eaadc7b357cca3736b4ce741b",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/87c360cb842f579eaadc7b357cca3736b4ce741b"
+      }
+    ]
+  },
+  {
+    "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/ff0440b3a721b215c0178030a20f0c1ccc0b4cff",
+    "sha": "ff0440b3a721b215c0178030a20f0c1ccc0b4cff",
+    "html_url": "https://gitee.com/mo-xiqinger/acg-hifi-go/commit/ff0440b3a721b215c0178030a20f0c1ccc0b4cff",
+    "comments_url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/ff0440b3a721b215c0178030a20f0c1ccc0b4cff/comments",
+    "commit": {
+      "author": {
+        "name": "墨熙情",
+        "date": "2026-12-22T01:13:08+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "墨熙情",
+        "date": "2026-12-22T01:13:08+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "message": "Merge pull request: feature/detail 详情页\n",
+      "tree": {
+        "sha": "9c10e82cdaa7def738e82447db7188192a05d69d",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/git/trees/9c10e82cdaa7def738e82447db7188192a05d69d"
+      }
+    },
+    "author": null,
+    "committer": null,
+    "parents": [
+      {
+        "sha": "e2ff0ed3b614b51744603e464293789d2a165103",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/e2ff0ed3b614b51744603e464293789d2a165103"
+      },
+      {
+        "sha": "b5cbf46eb40ebcf46f94ec465ead9381cdf2298d",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/b5cbf46eb40ebcf46f94ec465ead9381cdf2298d"
+      }
+    ]
+  },
+  {
+    "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/87c360cb842f579eaadc7b357cca3736b4ce741b",
+    "sha": "87c360cb842f579eaadc7b357cca3736b4ce741b",
+    "html_url": "https://gitee.com/mo-xiqinger/acg-hifi-go/commit/87c360cb842f579eaadc7b357cca3736b4ce741b",
+    "comments_url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/87c360cb842f579eaadc7b357cca3736b4ce741b/comments",
+    "commit": {
+      "author": {
+        "name": "墨熙情",
+        "date": "2026-12-22T01:13:08+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "墨熙情",
+        "date": "2026-12-22T01:13:08+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "message": "feat: 完成发布/编辑页（v-model 表单、逐字段校验、编辑回填）\n",
+      "tree": {
+        "sha": "093418f88ef87e022d390f965465ac2273b55799",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/git/trees/093418f88ef87e022d390f965465ac2273b55799"
+      }
+    },
+    "author": null,
+    "committer": null,
+    "parents": [
+      {
+        "sha": "ff0440b3a721b215c0178030a20f0c1ccc0b4cff",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/ff0440b3a721b215c0178030a20f0c1ccc0b4cff"
+      }
+    ]
+  },
+  {
+    "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/b5cbf46eb40ebcf46f94ec465ead9381cdf2298d",
+    "sha": "b5cbf46eb40ebcf46f94ec465ead9381cdf2298d",
+    "html_url": "https://gitee.com/mo-xiqinger/acg-hifi-go/commit/b5cbf46eb40ebcf46f94ec465ead9381cdf2298d",
+    "comments_url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/b5cbf46eb40ebcf46f94ec465ead9381cdf2298d/comments",
+    "commit": {
+      "author": {
+        "name": "墨熙情",
+        "date": "2026-12-22T01:13:08+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "墨熙情",
+        "date": "2026-12-22T01:13:08+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "message": "feat: 完成详情页（五维雷达图、点赞、收藏、评论、编辑与删除）\n",
+      "tree": {
+        "sha": "9c10e82cdaa7def738e82447db7188192a05d69d",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/git/trees/9c10e82cdaa7def738e82447db7188192a05d69d"
+      }
+    },
+    "author": null,
+    "committer": null,
+    "parents": [
+      {
+        "sha": "e2ff0ed3b614b51744603e464293789d2a165103",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/e2ff0ed3b614b51744603e464293789d2a165103"
+      }
+    ]
+  },
+  {
+    "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/e2ff0ed3b614b51744603e464293789d2a165103",
+    "sha": "e2ff0ed3b614b51744603e464293789d2a165103",
+    "html_url": "https://gitee.com/mo-xiqinger/acg-hifi-go/commit/e2ff0ed3b614b51744603e464293789d2a165103",
+    "comments_url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/e2ff0ed3b614b51744603e464293789d2a165103/comments",
+    "commit": {
+      "author": {
+        "name": "墨熙情",
+        "date": "2026-12-22T01:13:07+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "墨熙情",
+        "date": "2026-12-22T01:13:07+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "message": "Merge pull request: feature/search 搜索页\n",
+      "tree": {
+        "sha": "c99854c31a00d22ec572ae4af24b09d00cf7aee0",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/git/trees/c99854c31a00d22ec572ae4af24b09d00cf7aee0"
+      }
+    },
+    "author": null,
+    "committer": null,
+    "parents": [
+      {
+        "sha": "01130dccd3dab3860ab1e47a0938098067651063",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/01130dccd3dab3860ab1e47a0938098067651063"
+      },
+      {
+        "sha": "be1bc3078e58f2c13cccd3a405dbdc72095c3ec3",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/be1bc3078e58f2c13cccd3a405dbdc72095c3ec3"
+      }
+    ]
+  },
+  {
+    "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/01130dccd3dab3860ab1e47a0938098067651063",
+    "sha": "01130dccd3dab3860ab1e47a0938098067651063",
+    "html_url": "https://gitee.com/mo-xiqinger/acg-hifi-go/commit/01130dccd3dab3860ab1e47a0938098067651063",
+    "comments_url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/01130dccd3dab3860ab1e47a0938098067651063/comments",
+    "commit": {
+      "author": {
+        "name": "墨熙情",
+        "date": "2026-12-22T01:13:07+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "墨熙情",
+        "date": "2026-12-22T01:13:07+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "message": "Merge pull request: feature/album-list 唱片墙列表\n",
+      "tree": {
+        "sha": "b5a9c62cc66846747c373626c2bdbaabb4a35db2",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/git/trees/b5a9c62cc66846747c373626c2bdbaabb4a35db2"
+      }
+    },
+    "author": null,
+    "committer": null,
+    "parents": [
+      {
+        "sha": "57d0e4bbe3ede22e12fd31024b2912ce07d13397",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/57d0e4bbe3ede22e12fd31024b2912ce07d13397"
+      },
+      {
+        "sha": "65b61053f8f97d11b686d365b3ff91182ac8ccfc",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/65b61053f8f97d11b686d365b3ff91182ac8ccfc"
+      }
+    ]
+  },
+  {
+    "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/be1bc3078e58f2c13cccd3a405dbdc72095c3ec3",
+    "sha": "be1bc3078e58f2c13cccd3a405dbdc72095c3ec3",
+    "html_url": "https://gitee.com/mo-xiqinger/acg-hifi-go/commit/be1bc3078e58f2c13cccd3a405dbdc72095c3ec3",
+    "comments_url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/be1bc3078e58f2c13cccd3a405dbdc72095c3ec3/comments",
+    "commit": {
+      "author": {
+        "name": "墨熙情",
+        "date": "2026-12-22T01:13:07+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "墨熙情",
+        "date": "2026-12-22T01:13:07+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "message": "feat: 完成搜索页（关键词搜索、类型切换、历史热词、分页）\n",
+      "tree": {
+        "sha": "c99854c31a00d22ec572ae4af24b09d00cf7aee0",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/git/trees/c99854c31a00d22ec572ae4af24b09d00cf7aee0"
+      }
+    },
+    "author": null,
+    "committer": null,
+    "parents": [
+      {
+        "sha": "01130dccd3dab3860ab1e47a0938098067651063",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/01130dccd3dab3860ab1e47a0938098067651063"
+      }
+    ]
+  },
+  {
+    "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/57d0e4bbe3ede22e12fd31024b2912ce07d13397",
+    "sha": "57d0e4bbe3ede22e12fd31024b2912ce07d13397",
+    "html_url": "https://gitee.com/mo-xiqinger/acg-hifi-go/commit/57d0e4bbe3ede22e12fd31024b2912ce07d13397",
+    "comments_url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/57d0e4bbe3ede22e12fd31024b2912ce07d13397/comments",
+    "commit": {
+      "author": {
+        "name": "墨熙情",
+        "date": "2026-12-22T01:13:06+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "墨熙情",
+        "date": "2026-12-22T01:13:06+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "message": "Merge pull request: feature/gear-list 装备图鉴列表\n",
+      "tree": {
+        "sha": "9b43bbeadf3ddb1eca3a81edf8281a88502141f3",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/git/trees/9b43bbeadf3ddb1eca3a81edf8281a88502141f3"
+      }
+    },
+    "author": null,
+    "committer": null,
+    "parents": [
+      {
+        "sha": "38ba59289c39755a1ebd76097e327f22e9e37c0d",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/38ba59289c39755a1ebd76097e327f22e9e37c0d"
+      },
+      {
+        "sha": "ed886e55801936bd142b7cf60356b07059a66705",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/ed886e55801936bd142b7cf60356b07059a66705"
+      }
+    ]
+  },
+  {
+    "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/65b61053f8f97d11b686d365b3ff91182ac8ccfc",
+    "sha": "65b61053f8f97d11b686d365b3ff91182ac8ccfc",
+    "html_url": "https://gitee.com/mo-xiqinger/acg-hifi-go/commit/65b61053f8f97d11b686d365b3ff91182ac8ccfc",
+    "comments_url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/65b61053f8f97d11b686d365b3ff91182ac8ccfc/comments",
+    "commit": {
+      "author": {
+        "name": "墨熙情",
+        "date": "2026-12-22T01:13:06+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "墨熙情",
+        "date": "2026-12-22T01:13:06+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "message": "feat: 完成二次元唱片墙列表页（分类/年代筛选、排序、分页、下拉刷新）\n",
+      "tree": {
+        "sha": "b5a9c62cc66846747c373626c2bdbaabb4a35db2",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/git/trees/b5a9c62cc66846747c373626c2bdbaabb4a35db2"
+      }
+    },
+    "author": null,
+    "committer": null,
+    "parents": [
+      {
+        "sha": "57d0e4bbe3ede22e12fd31024b2912ce07d13397",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/57d0e4bbe3ede22e12fd31024b2912ce07d13397"
+      }
+    ]
+  },
+  {
+    "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/ed886e55801936bd142b7cf60356b07059a66705",
+    "sha": "ed886e55801936bd142b7cf60356b07059a66705",
+    "html_url": "https://gitee.com/mo-xiqinger/acg-hifi-go/commit/ed886e55801936bd142b7cf60356b07059a66705",
+    "comments_url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/ed886e55801936bd142b7cf60356b07059a66705/comments",
+    "commit": {
+      "author": {
+        "name": "墨熙情",
+        "date": "2026-12-22T01:13:06+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "墨熙情",
+        "date": "2026-12-22T01:13:06+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "message": "feat: 完成装备图鉴列表页（分类/价位筛选、排序、分页、下拉刷新）\n",
+      "tree": {
+        "sha": "9b43bbeadf3ddb1eca3a81edf8281a88502141f3",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/git/trees/9b43bbeadf3ddb1eca3a81edf8281a88502141f3"
+      }
+    },
+    "author": null,
+    "committer": null,
+    "parents": [
+      {
+        "sha": "38ba59289c39755a1ebd76097e327f22e9e37c0d",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/38ba59289c39755a1ebd76097e327f22e9e37c0d"
+      }
+    ]
+  },
+  {
+    "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/38ba59289c39755a1ebd76097e327f22e9e37c0d",
+    "sha": "38ba59289c39755a1ebd76097e327f22e9e37c0d",
+    "html_url": "https://gitee.com/mo-xiqinger/acg-hifi-go/commit/38ba59289c39755a1ebd76097e327f22e9e37c0d",
+    "comments_url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/38ba59289c39755a1ebd76097e327f22e9e37c0d/comments",
+    "commit": {
+      "author": {
+        "name": "墨熙情",
+        "date": "2026-12-22T01:13:05+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "墨熙情",
+        "date": "2026-12-22T01:13:05+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "message": "Merge pull request: feature/home 首页\n",
+      "tree": {
+        "sha": "1c8b7dbdf593a7a7412e7b5b0fcb1bf8cab61abf",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/git/trees/1c8b7dbdf593a7a7412e7b5b0fcb1bf8cab61abf"
+      }
+    },
+    "author": null,
+    "committer": null,
+    "parents": [
+      {
+        "sha": "3b40383e6c5c0e8683aa674bec40406a47d8e889",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/3b40383e6c5c0e8683aa674bec40406a47d8e889"
+      },
+      {
+        "sha": "f32e01a85c23a091afe6346f94e4bf40ca41d2a5",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/f32e01a85c23a091afe6346f94e4bf40ca41d2a5"
+      }
+    ]
+  },
+  {
+    "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/f32e01a85c23a091afe6346f94e4bf40ca41d2a5",
+    "sha": "f32e01a85c23a091afe6346f94e4bf40ca41d2a5",
+    "html_url": "https://gitee.com/mo-xiqinger/acg-hifi-go/commit/f32e01a85c23a091afe6346f94e4bf40ca41d2a5",
+    "comments_url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/f32e01a85c23a091afe6346f94e4bf40ca41d2a5/comments",
+    "commit": {
+      "author": {
+        "name": "墨熙情",
+        "date": "2026-12-22T01:13:05+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "墨熙情",
+        "date": "2026-12-22T01:13:05+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "message": "feat: 完成首页概览统计、热门装备/唱片榜单与搜索入口\n",
+      "tree": {
+        "sha": "1c8b7dbdf593a7a7412e7b5b0fcb1bf8cab61abf",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/git/trees/1c8b7dbdf593a7a7412e7b5b0fcb1bf8cab61abf"
+      }
+    },
+    "author": null,
+    "committer": null,
+    "parents": [
+      {
+        "sha": "3b40383e6c5c0e8683aa674bec40406a47d8e889",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/3b40383e6c5c0e8683aa674bec40406a47d8e889"
+      }
+    ]
+  },
+  {
+    "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/3b40383e6c5c0e8683aa674bec40406a47d8e889",
+    "sha": "3b40383e6c5c0e8683aa674bec40406a47d8e889",
+    "html_url": "https://gitee.com/mo-xiqinger/acg-hifi-go/commit/3b40383e6c5c0e8683aa674bec40406a47d8e889",
+    "comments_url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/3b40383e6c5c0e8683aa674bec40406a47d8e889/comments",
+    "commit": {
+      "author": {
+        "name": "墨熙情",
+        "date": "2026-12-22T01:12:58+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "墨熙情",
+        "date": "2026-12-22T01:12:58+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "message": "Merge pull request: feature/seed-data 种子数据与封面\n",
+      "tree": {
+        "sha": "d0215a4b6709a817a4ec70604f233b04647207a0",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/git/trees/d0215a4b6709a817a4ec70604f233b04647207a0"
+      }
+    },
+    "author": null,
+    "committer": null,
+    "parents": [
+      {
+        "sha": "4d2401820d41516119b7fec8744b6675b7df249c",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/4d2401820d41516119b7fec8744b6675b7df249c"
+      },
+      {
+        "sha": "2e1430b07f71346facdd461891647201e1dcff90",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/2e1430b07f71346facdd461891647201e1dcff90"
+      }
+    ]
+  },
+  {
+    "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/2e1430b07f71346facdd461891647201e1dcff90",
+    "sha": "2e1430b07f71346facdd461891647201e1dcff90",
+    "html_url": "https://gitee.com/mo-xiqinger/acg-hifi-go/commit/2e1430b07f71346facdd461891647201e1dcff90",
+    "comments_url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/2e1430b07f71346facdd461891647201e1dcff90/comments",
+    "commit": {
+      "author": {
+        "name": "墨熙情",
+        "date": "2026-12-22T01:12:58+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "墨熙情",
+        "date": "2026-12-22T01:12:58+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "message": "feat: 新增 28 件装备与 34 张唱片种子数据、封面及抓取脚本\n",
+      "tree": {
+        "sha": "d0215a4b6709a817a4ec70604f233b04647207a0",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/git/trees/d0215a4b6709a817a4ec70604f233b04647207a0"
+      }
+    },
+    "author": null,
+    "committer": null,
+    "parents": [
+      {
+        "sha": "4d2401820d41516119b7fec8744b6675b7df249c",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/4d2401820d41516119b7fec8744b6675b7df249c"
+      }
+    ]
+  },
+  {
+    "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/4d2401820d41516119b7fec8744b6675b7df249c",
+    "sha": "4d2401820d41516119b7fec8744b6675b7df249c",
+    "html_url": "https://gitee.com/mo-xiqinger/acg-hifi-go/commit/4d2401820d41516119b7fec8744b6675b7df249c",
+    "comments_url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/4d2401820d41516119b7fec8744b6675b7df249c/comments",
+    "commit": {
+      "author": {
+        "name": "墨熙情",
+        "date": "2026-12-22T01:12:57+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "墨熙情",
+        "date": "2026-12-22T01:12:57+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "message": "Merge pull request: feature/cloud-api 云函数与数据库设计\n",
+      "tree": {
+        "sha": "a880b88f3c302a067eba8122b746b61ba40ddcf8",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/git/trees/a880b88f3c302a067eba8122b746b61ba40ddcf8"
+      }
+    },
+    "author": null,
+    "committer": null,
+    "parents": [
+      {
+        "sha": "cdade3d09556ab2a3e6b917e1fc0f5b5b80bac7a",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/cdade3d09556ab2a3e6b917e1fc0f5b5b80bac7a"
+      },
+      {
+        "sha": "aaa62d140d8e23ad7c19102273c808a7a0193c64",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/aaa62d140d8e23ad7c19102273c808a7a0193c64"
+      }
+    ]
+  },
+  {
+    "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/aaa62d140d8e23ad7c19102273c808a7a0193c64",
+    "sha": "aaa62d140d8e23ad7c19102273c808a7a0193c64",
+    "html_url": "https://gitee.com/mo-xiqinger/acg-hifi-go/commit/aaa62d140d8e23ad7c19102273c808a7a0193c64",
+    "comments_url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/aaa62d140d8e23ad7c19102273c808a7a0193c64/comments",
+    "commit": {
+      "author": {
+        "name": "墨熙情",
+        "date": "2026-12-22T01:12:57+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "墨熙情",
+        "date": "2026-12-22T01:12:57+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "message": "feat: 实现统一云函数 api 与 gears/albums/comments/favorites 数据库 Schema\n",
+      "tree": {
+        "sha": "a880b88f3c302a067eba8122b746b61ba40ddcf8",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/git/trees/a880b88f3c302a067eba8122b746b61ba40ddcf8"
+      }
+    },
+    "author": null,
+    "committer": null,
+    "parents": [
+      {
+        "sha": "cdade3d09556ab2a3e6b917e1fc0f5b5b80bac7a",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/cdade3d09556ab2a3e6b917e1fc0f5b5b80bac7a"
+      }
+    ]
+  },
+  {
+    "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/cdade3d09556ab2a3e6b917e1fc0f5b5b80bac7a",
+    "sha": "cdade3d09556ab2a3e6b917e1fc0f5b5b80bac7a",
+    "html_url": "https://gitee.com/mo-xiqinger/acg-hifi-go/commit/cdade3d09556ab2a3e6b917e1fc0f5b5b80bac7a",
+    "comments_url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/cdade3d09556ab2a3e6b917e1fc0f5b5b80bac7a/comments",
+    "commit": {
+      "author": {
+        "name": "墨熙情",
+        "date": "2026-12-22T01:12:56+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "墨熙情",
+        "date": "2026-12-22T01:12:56+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "message": "Merge pull request: feature/ui-foundation 公共组件与工具模块\n",
+      "tree": {
+        "sha": "0d1c547a3b2cad93c75ea6f3982c7555dfddb909",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/git/trees/0d1c547a3b2cad93c75ea6f3982c7555dfddb909"
+      }
+    },
+    "author": null,
+    "committer": null,
+    "parents": [
+      {
+        "sha": "012a3444daed77f43f50613357121086a9453f9b",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/012a3444daed77f43f50613357121086a9453f9b"
+      },
+      {
+        "sha": "286b157163527ea00197dd0d95876308f2bfd935",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/286b157163527ea00197dd0d95876308f2bfd935"
+      }
+    ]
+  },
+  {
+    "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/286b157163527ea00197dd0d95876308f2bfd935",
+    "sha": "286b157163527ea00197dd0d95876308f2bfd935",
+    "html_url": "https://gitee.com/mo-xiqinger/acg-hifi-go/commit/286b157163527ea00197dd0d95876308f2bfd935",
+    "comments_url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/286b157163527ea00197dd0d95876308f2bfd935/comments",
+    "commit": {
+      "author": {
+        "name": "墨熙情",
+        "date": "2026-12-22T01:12:56+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "墨熙情",
+        "date": "2026-12-22T01:12:56+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "message": "feat: 引入 uni-ui 组件、全局暗色主题、通用组件与工具模块\n",
+      "tree": {
+        "sha": "0d1c547a3b2cad93c75ea6f3982c7555dfddb909",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/git/trees/0d1c547a3b2cad93c75ea6f3982c7555dfddb909"
+      }
+    },
+    "author": null,
+    "committer": null,
+    "parents": [
+      {
+        "sha": "012a3444daed77f43f50613357121086a9453f9b",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/012a3444daed77f43f50613357121086a9453f9b"
+      }
+    ]
+  },
+  {
+    "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/012a3444daed77f43f50613357121086a9453f9b",
+    "sha": "012a3444daed77f43f50613357121086a9453f9b",
+    "html_url": "https://gitee.com/mo-xiqinger/acg-hifi-go/commit/012a3444daed77f43f50613357121086a9453f9b",
+    "comments_url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/commits/012a3444daed77f43f50613357121086a9453f9b/comments",
+    "commit": {
+      "author": {
+        "name": "墨熙情",
+        "date": "2026-12-22T01:12:48+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "墨熙情",
+        "date": "2026-12-22T01:12:48+08:00",
+        "email": "mxq0130@users.noreply.github.com"
+      },
+      "message": "chore: 初始化 uni-app 工程骨架与 MITNC-1.0 许可\n",
+      "tree": {
+        "sha": "8b4a0b2a1aae84fd545de6c1aabc756d0b889e4d",
+        "url": "https://gitee.com/api/v5/repos/mo-xiqinger/acg-hifi-go/git/trees/8b4a0b2a1aae84fd545de6c1aabc756d0b889e4d"
+      }
+    },
+    "author": null,
+    "committer": null,
+    "parents": []
+  }
+]

@@ -21,3 +21,6 @@ npm-debug.log*
 
 # 课程作业原始文档（不入库）
 *.doc
+
+# 课程提交源码包（本地打包产物，不入库）
+独立组-uni-app期末项目-ACG-HIFI-GO.zip
